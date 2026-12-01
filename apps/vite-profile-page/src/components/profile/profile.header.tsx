@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { getLanguageOptions, getThemeOptions } from 'src/constants/constants.list.options';
 import { urls } from 'src/constants/constants.urls';
 import useTheme from 'src/hooks/hooks.use.theme';
-import profileBgImg from 'src/public/images/profile_bg.jpg';
+import profileBgImg from 'src/public/images/profile_bg.svg';
 import profile from 'src/public/images/profile_min.jpg';
 import { changeLanguage } from 'src/utils/utils.i18n';
 import { getLanguage } from 'src/utils/utils.local.storage';
