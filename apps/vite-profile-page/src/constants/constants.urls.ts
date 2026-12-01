@@ -54,6 +54,8 @@ export const urls = {
   awsViteJsDeployRepo: 'https://github.com/KlessitonRodrigues/aws-vitejs-deploy',
   awsNextJsStaticDeploy: 'https://github.com/KlessitonRodrigues/aws-nextjs-static-deploy',
   expoWebviewRelease: 'https://github.com/KlessitonRodrigues/expo-webview-release',
+  browserScreenRecorderApp: 'https://duehgmva0c8c4.cloudfront.net/',
+  browserScreenRecorderRepo: 'https://github.com/KlessitonRodrigues/browser-screen-recorder',
 };
 
 export const gistNotesLinks = {
