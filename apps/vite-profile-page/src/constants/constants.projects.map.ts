@@ -13,6 +13,7 @@ import nestAuthDiagramImg from 'src/public/images/nest_auth_diagram.svg';
 import nextjsDeployToAWSDiagramImg from 'src/public/images/nextjs_deploy_to_aws_diagram.svg';
 import profileImg from 'src/public/images/profile_frames.svg';
 import proxyApiDiagramImg from 'src/public/images/proxy_api_diagram.svg';
+import recordAppImg from 'src/public/images/record_app.png';
 import translationAppImg from 'src/public/images/translation_app.png';
 import viteJsDeployDiagramImg from 'src/public/images/vitejs_deploy_diagram.svg';
 import websiteTranlatorDiagramImg from 'src/public/images/website_translator_diagram.svg';
@@ -28,6 +29,15 @@ const projectsMap = [
     websiteUrl: urls.personalPage,
     githubUrl: urls.personalPageRep,
     imageSrc: profileImg,
+  },
+  {
+    title: 'extraworks_browser_screen_recorder',
+    description: 'extraworks_browser_screen_recorder_text',
+    technologies: 'extraworks_browser_screen_recorder_tech',
+    category: 'experience_category_app',
+    websiteUrl: urls.browserScreenRecorderApp,
+    githubUrl: urls.browserScreenRecorderRepo,
+    imageSrc: recordAppImg,
   },
   {
     title: 'extraworks_dayui_storybook',

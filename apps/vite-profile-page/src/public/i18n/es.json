@@ -212,5 +212,8 @@
   "extraworks_expo_build_docker_tech": "Android, IOS, React Native, Expo, Docker, Gradle.",
   "extraworks_aws_nextjs_static": "Deploy de aplicaciones Next.js para AWS Cloudfront",
   "extraworks_aws_nextjs_static_text": "Crear páginas usando SSR del Next.js y utiliza AWS Cloudfront para manipular rutas y caché. permitiendo crear aplicaciones serverless de carga rápida.",
-  "extraworks_aws_nextjs_static_tech": "React, Next.js, AWS Cloudfront, AWS S3."
+  "extraworks_aws_nextjs_static_tech": "React, Next.js, AWS Cloudfront, AWS S3.",
+  "extraworks_browser_screen_recorder": "Graba tu pantalla. Sin necesidad de internet.",
+  "extraworks_browser_screen_recorder_text": "Una sencilla grabadora de pantalla para el navegador que mantiene tus grabaciones privadas, en tu dispositivo. Tiempo de grabación ilimitado, pausa cuando lo necesites y exporta como MP4 o WebM.",
+  "extraworks_browser_screen_recorder_tech": "Next.js, React, TailwindCSS, DaisyUI."
 }

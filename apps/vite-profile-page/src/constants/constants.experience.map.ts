@@ -98,5 +98,6 @@ export const experienceMap: Record<ExperienceItemsTypes, ExperienceItem[]> = {
     { name: 'Claude', icon: 'claude' },
     { name: 'AWS Bedrock', icon: 'aws' },
     { name: 'Open Code', icon: 'openCode' },
+    { name: 'DeepSeek', icon: 'deepseek' },
   ],
 };
