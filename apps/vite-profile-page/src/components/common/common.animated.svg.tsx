@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import styled, { css } from 'styled-components';
+
+const HOST_CLASS = 'animated-svg-host';
 
 const STYLE_BLOCK = /<!--\s*style([\s\S]*?)-->/i;
 const SCRIPT_BLOCK = /<!--\s*script([\s\S]*?)-->/i;
@@ -24,19 +25,6 @@ const parseSvg = (raw: string) => {
 
   return { svg, style, script };
 };
-
-const Container = styled.div(
-  () => css`
-    width: 100%;
-    height: 100%;
-
-    svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-  `,
-);
 
 type IAnimatedSvgProps = {
   src: string;
@@ -80,10 +68,10 @@ const AnimatedSvg = (props: IAnimatedSvgProps) => {
   }, [script, onScriptError]);
 
   return (
-    <Container>
+    <div className={HOST_CLASS}>
       {style ? <style dangerouslySetInnerHTML={{ __html: style }} /> : null}
       <div dangerouslySetInnerHTML={{ __html: svg }} />
-    </Container>
+    </div>
   );
 };
 
