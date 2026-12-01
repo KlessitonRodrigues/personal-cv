@@ -43,19 +43,21 @@ export const Outdoor = styled.div<IStyledProps>(
   `,
 );
 
-export const OutdoorImage = styled.div<IStyledProps>(
-  ({ src }) => css`
+export const OutdoorImage = styled.div(
+  () => css`
     position: absolute;
     top: 0;
     left: 0;
     z-index: -1;
     width: 100%;
     height: ${cssSize(130)};
-    background-image: url(${src});
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    overflow: hidden;
     filter: brightness(0.7);
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
   `,
 );
 

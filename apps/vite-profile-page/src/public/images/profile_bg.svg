@@ -1,4 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="profile-bg-title profile-bg-desc">
+<!-- style
+    #profile-bg {
+        width: 100%;
+        height: 100%;
+        animation: bgFadeIn 1.4s ease-out both;
+    }
+
+    #profile-bg .clock-hour,
+    #profile-bg .clock-minute {
+        transform-box: view-box;
+        transform-origin: 475px 73px;
+        will-change: transform;
+    }
+
+    #profile-bg .clock-hour {
+        animation: clockSpin 120s linear infinite;
+    }
+
+    #profile-bg .clock-minute {
+        animation: clockSpin 10s linear infinite;
+    }
+
+    #profile-bg .plant-leaves {
+        transform-box: fill-box;
+        transform-origin: bottom center;
+        animation: sway 5s ease-in-out infinite alternate;
+        will-change: transform;
+    }
+
+    #profile-bg .plant-leaves-2 {
+        animation-duration: 6.5s;
+        animation-delay: -1.5s;
+    }
+
+    #profile-bg .light-beam {
+        animation: beamPulse 7s ease-in-out infinite;
+    }
+
+    #profile-bg .screen-glare {
+        animation: glare 4s ease-in-out infinite;
+    }
+
+    #profile-bg .steam {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        opacity: 0;
+        animation: steam 3.4s ease-in-out infinite;
+        will-change: transform, opacity;
+    }
+
+    #profile-bg .steam-2 {
+        animation-delay: 1.1s;
+    }
+
+    #profile-bg .steam-3 {
+        animation-delay: 2.2s;
+    }
+
+    #profile-bg .dust-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: drift 8s linear infinite;
+        will-change: transform, opacity;
+    }
+
+    @keyframes bgFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes clockSpin {
+        to { transform: rotate(360deg); }
+    }
+
+    @keyframes sway {
+        from { transform: rotate(-2.5deg); }
+        to { transform: rotate(2.5deg); }
+    }
+
+    @keyframes beamPulse {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.65; }
+    }
+
+    @keyframes glare {
+        0%, 100% { opacity: 0.05; }
+        50% { opacity: 0.28; }
+    }
+
+    @keyframes steam {
+        0% { opacity: 0; transform: translateY(6px) scale(0.85); }
+        30% { opacity: 0.55; }
+        70% { opacity: 0.35; }
+        100% { opacity: 0; transform: translateY(-18px) scale(1.1); }
+    }
+
+    @keyframes drift {
+        0% { opacity: 0; transform: translate3d(0, 0, 0); }
+        15% { opacity: 0.6; }
+        85% { opacity: 0.5; }
+        100% { opacity: 0; transform: translate3d(30px, -80px, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #profile-bg * {
+            animation: none !important;
+        }
+    }
+-->
+<!-- script
+    (() => {
+        const svg = document.getElementById('profile-bg');
+        if (!svg) return;
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const layer = svg.querySelector('.dust');
+        if (!layer) return;
+
+        const ns = 'http://www.w3.org/2000/svg';
+        const count = 30;
+
+        for (let i = 0; i < count; i++) {
+            const dot = document.createElementNS(ns, 'circle');
+            const size = 0.8 + Math.random() * 2.2;
+
+            dot.setAttribute('cx', (Math.random() * 1400).toFixed(1));
+            dot.setAttribute('cy', (Math.random() * 455).toFixed(1));
+            dot.setAttribute('r', size.toFixed(2));
+            dot.setAttribute('fill', '#fff7d6');
+            dot.setAttribute('class', 'dust-dot');
+            dot.style.animationDelay = `${(-Math.random() * 8).toFixed(2)}s`;
+            dot.style.animationDuration = `${(6 + Math.random() * 6).toFixed(2)}s`;
+
+            layer.appendChild(dot);
+        }
+    })()
+-->
+<svg id="profile-bg" xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="profile-bg-title profile-bg-desc">
   <title id="profile-bg-title">Creative office workspace</title>
   <desc id="profile-bg-desc">Editable vector illustration of a modern office with a desk, computer, chair, chalkboard and coffee station.</desc>
   <defs>
@@ -134,14 +272,14 @@
   </g>
 
   <g id="light-beam">
-    <polygon points="770,30 1020,30 980,455 560,455" fill="url(#beam)" opacity="0.55" />
+    <polygon class="light-beam" points="770,30 1020,30 980,455 560,455" fill="url(#beam)" opacity="0.55" />
   </g>
 
   <g id="clock">
     <rect x="436" y="34" width="78" height="78" rx="12" fill="#3f3350" />
     <circle cx="475" cy="73" r="28" fill="#cbbfe0" />
-    <line x1="475" y1="73" x2="475" y2="55" stroke="#5b6bd6" stroke-width="3" stroke-linecap="round" />
-    <line x1="475" y1="73" x2="490" y2="80" stroke="#5b6bd6" stroke-width="3" stroke-linecap="round" />
+    <line class="clock-minute" x1="475" y1="73" x2="475" y2="55" stroke="#5b6bd6" stroke-width="3" stroke-linecap="round" />
+    <line class="clock-hour" x1="475" y1="73" x2="490" y2="80" stroke="#5b6bd6" stroke-width="3" stroke-linecap="round" />
     <circle cx="475" cy="73" r="3" fill="#3f3350" />
   </g>
 
@@ -188,6 +326,9 @@
     <rect x="1350" y="272" width="26" height="8" rx="3" fill="#2f2838" />
     <rect x="1322" y="288" width="54" height="10" rx="3" fill="#9a91ac" />
     <path d="M1338 298 h20 v14 a6 6 0 0 1 -6 6 h-8 a6 6 0 0 1 -6 -6 z" fill="#d97a9a" />
+    <path class="steam" d="M1342 290 q-6 -9 0 -18 q6 -9 0 -16" fill="none" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round" />
+    <path class="steam steam-2" d="M1350 292 q-6 -8 0 -16 q6 -8 0 -14" fill="none" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round" />
+    <path class="steam steam-3" d="M1356 290 q-6 -9 0 -18 q6 -9 0 -16" fill="none" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round" />
     <rect x="1272" y="308" width="14" height="22" rx="3" fill="#e08a44" />
     <rect x="1252" y="314" width="14" height="16" rx="3" fill="#f09350" />
   </g>
@@ -206,8 +347,8 @@
   <g id="plant">
     <path d="M1130 306 h48 l-6 26 h-36 z" fill="#e07b39" />
     <rect x="1127" y="300" width="54" height="8" rx="3" fill="#f09350" />
-    <path d="M1154 300 q-30 -18 -34 -44 q24 8 34 30 q6 -30 26 -40 q-4 30 -26 54z" fill="#6aa84f" />
-    <path d="M1154 300 q-4 -26 6 -46 q10 20 6 46z" fill="#82b56a" />
+    <path class="plant-leaves" d="M1154 300 q-30 -18 -34 -44 q24 8 34 30 q6 -30 26 -40 q-4 30 -26 54z" fill="#6aa84f" />
+    <path class="plant-leaves plant-leaves-2" d="M1154 300 q-4 -26 6 -46 q10 20 6 46z" fill="#82b56a" />
   </g>
 
   <g id="filing-cabinet">
@@ -243,7 +384,7 @@
     <rect x="404" y="312" width="28" height="34" fill="#c3b5d6" />
     <rect x="330" y="204" width="178" height="118" rx="10" fill="#2c2436" />
     <rect x="340" y="213" width="158" height="100" rx="4" fill="url(#screen)" />
-    <polygon points="340,213 470,213 400,313 340,313" fill="#ffffff" opacity="0.05" />
+    <polygon class="screen-glare" points="340,213 470,213 400,313 340,313" fill="#ffffff" opacity="0.05" />
     <circle cx="419" cy="210" r="2.5" fill="#8f84a3" />
   </g>
 
@@ -293,6 +434,8 @@
     <path d="M202 424 l4 -10 h16 l4 10" fill="#7a86c7" />
     <rect x="196" y="440" width="36" height="6" rx="3" fill="#4c579a" opacity="0.6" />
   </g>
+
+  <g class="dust" pointer-events="none" />
 
   <rect width="1400" height="560" fill="url(#vignette)" pointer-events="none" />
 </svg>
