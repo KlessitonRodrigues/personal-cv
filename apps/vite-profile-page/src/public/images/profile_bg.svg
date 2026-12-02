@@ -47,6 +47,26 @@
         animation: beamPulse 7s ease-in-out infinite;
     }
 
+    #profile-bg .lamp-glow,
+    #profile-bg .lamp-halo {
+        transform-box: fill-box;
+        transform-origin: center;
+        will-change: transform, opacity;
+    }
+
+    #profile-bg .lamp-glow {
+        animation: lampGlow 3.2s ease-in-out infinite;
+    }
+
+    #profile-bg .lamp-halo {
+        animation: lampHalo 3.2s ease-in-out infinite;
+    }
+
+    #profile-bg .lamp-light {
+        animation: lampLight 3.2s ease-in-out infinite;
+        will-change: opacity;
+    }
+
     #profile-bg .screen-glare {
         animation: glare 4s ease-in-out infinite;
     }
@@ -93,6 +113,22 @@
         animation: scan 5s linear infinite;
         will-change: transform, opacity;
     }
+
+    #profile-bg .key {
+        animation: keyPress 1.8s ease-in-out infinite;
+        will-change: opacity;
+    }
+
+    #profile-bg .key-2 { animation-delay: 0.12s; }
+    #profile-bg .key-3 { animation-delay: 0.24s; }
+    #profile-bg .key-4 { animation-delay: 0.36s; }
+    #profile-bg .key-5 { animation-delay: 0.48s; }
+    #profile-bg .key-6 { animation-delay: 0.6s; }
+    #profile-bg .key-7 { animation-delay: 0.72s; }
+    #profile-bg .key-8 { animation-delay: 0.84s; }
+    #profile-bg .key-9 { animation-delay: 0.96s; }
+    #profile-bg .key-10 { animation-delay: 1.08s; }
+    #profile-bg .key-11 { animation-delay: 1.2s; }
 
     #profile-bg .window-sky {
         animation: skyTint 12s ease-in-out infinite;
@@ -185,6 +221,21 @@
         50% { opacity: 0.65; }
     }
 
+    @keyframes lampGlow {
+        0%, 100% { opacity: 0.6; transform: scale(0.9); }
+        50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes lampHalo {
+        0%, 100% { opacity: 0.25; transform: scale(0.9); }
+        50% { opacity: 0.55; transform: scale(1.1); }
+    }
+
+    @keyframes lampLight {
+        0%, 100% { opacity: 0.12; }
+        50% { opacity: 0.3; }
+    }
+
     @keyframes glare {
         0%, 100% { opacity: 0.05; }
         50% { opacity: 0.28; }
@@ -219,6 +270,12 @@
         10% { opacity: 0.45; }
         90% { opacity: 0.45; }
         100% { transform: translateY(100px); opacity: 0; }
+    }
+
+    @keyframes keyPress {
+        0%, 100% { opacity: 0.2; }
+        40% { opacity: 0.95; }
+        60% { opacity: 0.6; }
     }
 
     @keyframes skyTint {
@@ -333,6 +390,10 @@
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.5" />
       <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#fff3c4" stop-opacity="0" />
+    </radialGradient>
     <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#786b8c" />
       <stop offset="0.5" stop-color="#4c4160" />
@@ -375,7 +436,7 @@
       <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
     </radialGradient>
     <clipPath id="windowClip">
-      <rect x="768" y="0" width="252" height="460" />
+      <rect x="768" y="0" width="252" height="444" />
     </clipPath>
     <clipPath id="screenClip">
       <rect x="340" y="213" width="158" height="100" rx="4" />
@@ -428,10 +489,10 @@
   </g>
 
   <g id="window">
-    <rect x="758" y="-10" width="272" height="480" fill="#453452" />
-    <rect x="768" y="0" width="252" height="460" fill="url(#glass)" />
+    <rect x="758" y="-10" width="272" height="464" fill="#453452" />
+    <rect x="768" y="0" width="252" height="444" fill="url(#glass)" />
     <g clip-path="url(#windowClip)">
-      <rect class="window-sky" x="768" y="0" width="252" height="460" fill="#9fd4ff" opacity="0.18" />
+      <rect class="window-sky" x="768" y="0" width="252" height="444" fill="#9fd4ff" opacity="0.18" />
       <circle class="sun-glow" cx="940" cy="96" r="58" fill="#fff3c4" opacity="0.6" />
       <g class="cloud cloud-1" fill="#aebfdc" opacity="0.55">
         <ellipse cx="820" cy="150" rx="34" ry="14" />
@@ -458,13 +519,13 @@
         <path d="M860 260 q5 -5 10 0 q5 -5 10 0" />
       </g>
     </g>
-    <rect x="856" y="120" width="46" height="340" fill="#b9a7c9" opacity="0.18" />
-    <path d="M890 120 q30 0 30 60 v280 h-60 v-280 q0 -60 30 -60z" fill="#9d89b3" opacity="0.15" />
-    <rect class="window-shimmer" x="768" y="0" width="46" height="460" fill="url(#beam)" opacity="0.12" clip-path="url(#windowClip)" />
-    <rect x="842" y="0" width="8" height="460" fill="#4a3957" />
-    <rect x="942" y="0" width="8" height="460" fill="#4a3957" />
+    <rect x="856" y="120" width="46" height="324" fill="#b9a7c9" opacity="0.18" />
+    <path d="M890 120 q30 0 30 60 v264 h-60 v-264 q0 -60 30 -60z" fill="#9d89b3" opacity="0.15" />
+    <rect class="window-shimmer" x="768" y="0" width="46" height="444" fill="url(#beam)" opacity="0.12" clip-path="url(#windowClip)" />
+    <rect x="842" y="0" width="8" height="444" fill="#4a3957" />
+    <rect x="942" y="0" width="8" height="444" fill="#4a3957" />
     <rect x="768" y="176" width="252" height="8" fill="#4a3957" />
-    <rect x="768" y="0" width="252" height="460" fill="none" stroke="#4a3957" stroke-width="8" />
+    <rect x="768" y="0" width="252" height="444" fill="none" stroke="#4a3957" stroke-width="8" />
     <circle cx="890" cy="230" r="210" fill="url(#bloom)" />
   </g>
 
@@ -608,9 +669,11 @@
 
   <g id="desk-lamp">
     <ellipse cx="270" cy="338" rx="32" ry="8" fill="#241e30" />
+    <path class="lamp-light" d="M206 276 L120 356 L280 356 Z" fill="url(#lampGlow)" />
     <path d="M270 334 L258 300 L220 272" fill="none" stroke="#241e30" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M196 250 L236 262 L214 288 L184 274 Z" fill="#241e30" />
-    <circle cx="206" cy="276" r="9" fill="#fff3c4" opacity="0.75" />
+    <circle class="lamp-halo" cx="206" cy="276" r="44" fill="url(#lampGlow)" />
+    <circle class="lamp-glow" cx="206" cy="276" r="9" fill="#fff3c4" opacity="0.75" />
   </g>
 
   <g id="pencil-cup">
@@ -623,6 +686,19 @@
 
   <g id="keyboard">
     <rect x="356" y="344" width="128" height="12" rx="3" fill="#cfc4de" />
+    <g fill="#ffffff">
+      <rect class="key" x="360" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-2" x="371" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-3" x="382" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-4" x="393" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-5" x="404" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-6" x="415" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-7" x="426" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-8" x="437" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-9" x="448" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-10" x="459" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-11" x="470" y="347" width="8" height="4" rx="1.5" />
+    </g>
   </g>
 
   <g id="mug">
