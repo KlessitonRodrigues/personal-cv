@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { getLanguageOptions, getThemeOptions } from 'src/constants/constants.list.options';
 import { urls } from 'src/constants/constants.urls';
 import useTheme from 'src/hooks/hooks.use.theme';
-import profileBgImg from 'src/public/images/profile_bg.jpg';
+import profileHeaderSvg from 'src/public/images/profile_bg.svg';
 import profile from 'src/public/images/profile_min.jpg';
 import { changeLanguage } from 'src/utils/utils.i18n';
 import { getLanguage } from 'src/utils/utils.local.storage';
 
+import AnimatedSvg from '../common/common.animated.svg';
 import LinkAndIcon from '../common/common.link.and.icon';
 import OptionList from '../common/common.option.list';
 import Text from '../common/common.text';
@@ -25,7 +26,9 @@ const ProfileHeaderSection = () => {
   return (
     <Section>
       <Outdoor>
-        <OutdoorImage src={profileBgImg} />
+        <OutdoorImage>
+          <AnimatedSvg src={profileHeaderSvg} />
+        </OutdoorImage>
         <OutdoorContent>
           <AvatarBig src={profile} />
           <Row between>
