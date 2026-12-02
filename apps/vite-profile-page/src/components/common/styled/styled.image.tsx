@@ -32,7 +32,7 @@ export const Outdoor = styled.div<IStyledProps>(
     border-radius: ${theme.radius.md};
     position: relative;
     background-color: ${theme.colors.bg1};
-    padding-top: ${cssSize(70)};
+    padding-top: ${cssSize(75)};
     z-index: 0;
     box-shadow: ${theme.shadow.sm};
     transition: 0.3s;
