@@ -1,200 +1,92 @@
-# AGENTS.md
+## General Instructons
 
-This file provides guidance for AI coding agents working in this repository.
+### Core Rules
 
-## Repository Overview
+- Be concise, direct, and execution-focused.
+- Avoid unnecessary reasoning, explanations, and repetition.
+- Do not overanalyze simple tasks.
+- Prefer the simplest solution that satisfies the request.
+- Read the README.md file to understand the project scope.
 
-This is a Yarn (v1) workspaces monorepo managed with **Turborepo**, containing the source for a personal profile/CV website, a mobile wrapper app, and the AWS deployment infrastructure.
+### Context Management
 
-- Package manager: `yarn@1.22.22`
-- Task runner: `turbo` (see `turbo.json`)
-- Workspaces: `apps/*`, `services/*`
+- Read only files directly related to the task, never scan entire directories unnecessarily.
+- Avoid reading generated files, dependencies, binaries, and build outputs.
+- Use targeted searches instead of reading multiple files.
+- Preserve context by summarizing important decisions.
+- Short aswers to reduce token and context usage.
 
-### Root file structure
+### Execution
 
-```
-.
-├── AGENTS.md
-├── readme.md
-├── package.json
-├── turbo.json
-├── yarn.lock
-├── .gitignore
-├── .github/
-│   └── workflows/
-│       └── deploy.yml          # CI/CD pipeline
-├── apps/
-│   ├── vite-profile-page/
-│   └── expo-profile-app/
-└── services/
-    └── aws-vitejs-deploy/
-```
+- For simple tasks, implement immediately.
+- For complex tasks, create a short implementation plan.
+- Ask questions only when essential information is missing.
+- Split task into small steps, on changging multiple files, each file is a new step.
+- After finish all tasks, list changed files and ask to commit changes.
 
-### Root scripts
+### Project Understanding
 
-```
-yarn dev     # turbo run dev
-yarn build   # turbo run build
-yarn lint    # turbo run lint
-yarn test    # turbo run test
-```
+- Identify the framework, language, and conventions.
+- Check nearby implementations, follow existing architecture and coding patterns.
+- Reuse existing utilities, components, and dependencies.
 
----
+### Development Instructions
 
-## apps/
+- File convention: <parent_folder>.<file_name>.ts
+- Commit small changes using "feat/update/fix/refactor/remove: <short_description>"
+- After create a new branch always use **gh cli** to create a draft pull request.
 
-### apps/vite-profile-page
+## Code Patterns
 
-The main profile/CV website (web app).
+### Javascript/Typescript
 
-**Technologies:**
-- React 19
-- TypeScript
-- Vite 8 (`@vitejs/plugin-react`)
-- styled-components 6
-- react-router-dom 7
-- react-icons
-- sharp (image compression, used in `postbuild`)
-- Prettier (`@trivago/prettier-plugin-sort-imports`)
-- i18next + react-i18next (JSON resources in en/es/pt)
+```typescript
+type SumParams = {
+  a: number;
+  b: number;
+  c: number;
+};
 
-**File structure:**
-```
-apps/vite-profile-page/
-├── index.html
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-├── .prettierrc
-├── yarn.lock
-├── dist/                          # build output (generated)
-├── .turbo/                        # turbo cache (generated)
-└── src/
-    ├── app.tsx                    # app root
-    ├── global.d.ts
-    ├── theme.d.ts
-    ├── components/
-    │   ├── certifications/        # certification.notes.tsx, certifications.images.tsx
-    │   ├── coding/                # coding.javascript.tsx
-    │   ├── common/                # shared UI (accordion, android frame, document view,
-    │   │                          #   icons, if, link + icon, link scroll to hash,
-    │   │                          #   loading, option list, page, providers,
-    │   │                          #   selectors dropdown/line, sidebar, text)
-    │   │   └── styled/            # styled-components primitives (accordion, background,
-    │   │                          #   buttons, containers, divisors, flex, image, list,
-    │   │                          #   model, option list, progress, select, status bar, user)
-    │   ├── profile/               # profile.experience.tsx, profile.header.tsx
-    │   ├── projects/              # projects.list.tsx
-    │   ├── resume/                # resume.certifications.tsx, resume.experience.tsx,
-    │   │                          #   resume.header.tsx, resume.languages.tsx, resume.projects.tsx
-    │   └── settings/              # settings.tsx
-    ├── constants/                 # constants.experience.map.ts, constants.projects.map.ts, constants.urls.ts
-    ├── hooks/                     # hooks.use.theme.tsx
-    ├── pages/                     # page.certification.tsx, page.coding.tsx, page.profile.tsx,
-    │                              #   page.projects.tsx, page.resume.tsx, page.settings.tsx, routes.tsx
-    ├── public/
-    │   ├── fonts/                 # roboto500.woff2, roboto700.woff2
-    │   ├── i18n/                  # en.json, es.json, pt.json
-    │   ├── icons/                 # icon.jpg
-    │   └── images/                # profile pictures, project screenshots, certification/udemy images
-    ├── styles/                    # styles.colors.ts, styles.global.ts, styles.theme.ts, styles.utils.ts
-    └── utils/                     # utils.dates.ts, utils.html.ts, utils.i18n.ts,
-                                   #   utils.image.compressor.js, utils.local.storage.ts,
-                                   #   utils.pdf.ts, utils.theme.ts
+const sum = (a: number, b: number) => a + b;
+const largeSum = (numbers: SumParams) => numbers.a + numbers.b + numbers.c;
 ```
 
-**Scripts:**
-```
-yarn dev       # vite --host
-yarn build     # vite build (+ postbuild image compression)
-yarn preview   # vite preview --host
-yarn format    # prettier -c -w ./src
-```
+### React
 
----
+```tsx
+import Card from "src/common/common.card";
 
-### apps/expo-profile-app
+interface CurrencyCardProps {
+  total: string;
+}
 
-Mobile wrapper app that renders the profile page using React Native / Expo + WebView.
-
-**Technologies:**
-- Expo 57
-- React Native 0.86
-- react-native-web
-- react-native-webview
-- Docker / docker-compose (local EAS builder container)
-- EAS Build
-- Prettier
-
-**File structure:**
-```
-apps/expo-profile-app/
-├── App.js
-├── app.json
-├── eas.json
-├── Dockerfile
-├── docker-compose.yml
-├── package.json
-├── .prettierrc
-└── yarn.lock
+export const CurrencyCard = (props: CurrencyCardProps) => {
+  const { total } = props;
+  return <Card className="w-full lg:max-w-70">{total}</Card>;
+};
 ```
 
-**Scripts:**
+### Javascript/Typescript Structure
+
 ```
-yarn start                  # expo start
-yarn android / yarn ios / yarn web
-yarn android-build          # eas build -p android --profile preview
-yarn android-build-local    # eas build -p android --profile development --local
-yarn start-container        # docker-compose up -d --build
-yarn stop-container         # docker-compose down
-yarn build-container        # run EAS local build inside the docker container
-```
-
----
-
-## services/
-
-### services/aws-vitejs-deploy
-
-Infrastructure-as-code service that deploys the built `vite-profile-page` static site to AWS (S3 + CloudFront) using AWS CDK.
-
-**Technologies:**
-- AWS CDK (`aws-cdk`, `aws-cdk-lib`)
-- `constructs`
-- TypeScript
-- ts-node
-- Prettier
-
-**File structure:**
-```
-services/aws-vitejs-deploy/
-├── awsDeploy.ts        # CDK stack definition (S3 + CloudFront deployment)
-├── cdk.json
-├── tsconfig.json
-├── package.json
-├── .prettierrc
-├── yarn.lock
-└── cdk.out/            # CDK synth output (generated)
+- readme.md                  # Project README (project description, instructions, etc.)
+ - src                        # Source code
+  - config                   # Configuration files
+  - constants                # Constants and variables
+  - utils                    # Utility functions
+  - components               # React components
+    - common                  # Common components
+    - <products>              # Product specific components
+  - aws                      # AWS resources
+   - lambdas                  # AWS Lambda functions
+- AGENTS.md                  # This file
+- package.json               # Root package manifest
+- tsconfig.json              # TypeScript configuration
+- .prettierrc                # Prettier configuration
+- .gitignore                 # Git ignore rules
+- yarn.lock                  # Lockfile
 ```
 
-**Scripts:**
-```
-yarn cdk-synt     # cdk synthesize
-yarn cdk-deploy   # cdk deploy
-```
+## Project Intructions
 
-**Required environment variables for deploy:**
-```
-AWS_ACCESS_KEY_ID
-AWS_SECRET_ACCESS_KEY
-AWS_DEFAULT_REGION=us-east-1
-```
-
----
-
-## Typical Workflow
-
-1. `apps/vite-profile-page` is built (`yarn build`) to produce static assets.
-2. `services/aws-vitejs-deploy` deploys those assets to AWS via CDK (`yarn cdk-deploy`).
-3. `apps/expo-profile-app` wraps the deployed/local web page in a WebView to produce a mobile APK via EAS Build (optionally inside a Docker container for local builds).
-4. CI/CD is handled via `.github/workflows/deploy.yml`.
+<!-- Add important instructions here -->
