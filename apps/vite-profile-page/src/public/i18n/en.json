@@ -213,7 +213,7 @@
   "extraworks_aws_nextjs_static": "Deploy of Next.js applications to AWS Cloudfront",
   "extraworks_aws_nextjs_static_text": "Create pages using Next.js SSR and utilize AWS Cloudfront to manipulate routes and cache, allowing you to create fast-loading serverless applications.",
   "extraworks_aws_nextjs_static_tech": "React, Next.js, AWS Cloudfront, AWS S3.",
-  "extraworks_browser_screen_recorder": "Record your screen. No internet required.",
+  "extraworks_browser_screen_recorder": "Record your screen. Nothing to download.",
   "extraworks_browser_screen_recorder_text": "A simple browser screen recorder that keeps your recordings private, on your device. Unlimited recording time, pause when needed, and export as MP4 or WebM.",
   "extraworks_browser_screen_recorder_tech": "Next.js, React, TailwindCSS, DaisyUI."
 }

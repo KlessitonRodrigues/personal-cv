@@ -52,7 +52,7 @@ export const OutdoorImage = styled.div(
     width: 100%;
     height: ${cssSize(130)};
     overflow: hidden;
-    filter: brightness(0.7);
+    filter: brightness(0.85);
 
     svg {
       display: block;

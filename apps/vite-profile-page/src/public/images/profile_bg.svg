@@ -1,324 +1,24 @@
-<!-- style
-    .animated-svg-host,
-    .animated-svg-host > div {
-        width: 100%;
-        height: 100%;
-    }
-
-    .animated-svg-host svg,
-    #profile-bg {
-        display: block;
-        width: 100%;
-        height: 100%;
-    }
-
-    #profile-bg {
-        animation: bgFadeIn 1.4s ease-out both;
-    }
-
-    #profile-bg .clock-hour,
-    #profile-bg .clock-minute {
-        transform-box: view-box;
-        transform-origin: 475px 73px;
-        will-change: transform;
-    }
-
-    #profile-bg .clock-hour {
-        animation: clockSpin 120s linear infinite;
-    }
-
-    #profile-bg .clock-minute {
-        animation: clockSpin 10s linear infinite;
-    }
-
-    #profile-bg .plant-leaves {
-        transform-box: fill-box;
-        transform-origin: bottom center;
-        animation: sway 5s ease-in-out infinite alternate;
-        will-change: transform;
-    }
-
-    #profile-bg .plant-leaves-2 {
-        animation-duration: 6.5s;
-        animation-delay: -1.5s;
-    }
-
-    #profile-bg .light-beam {
-        animation: beamPulse 7s ease-in-out infinite;
-    }
-
-    #profile-bg .screen-glare {
-        animation: glare 4s ease-in-out infinite;
-    }
-
-    #profile-bg .steam {
-        transform-box: fill-box;
-        transform-origin: center bottom;
-        opacity: 0;
-        animation: steam 3.4s ease-in-out infinite;
-        will-change: transform, opacity;
-    }
-
-    #profile-bg .steam-2 {
-        animation-delay: 1.1s;
-    }
-
-    #profile-bg .steam-3 {
-        animation-delay: 2.2s;
-    }
-
-    #profile-bg .dust-dot {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: drift 8s linear infinite;
-        will-change: transform, opacity;
-    }
-
-    #profile-bg .code-line {
-        animation: codeBlink 3.6s ease-in-out infinite;
-        will-change: opacity;
-    }
-
-    #profile-bg .code-line-2 { animation-delay: 0.35s; }
-    #profile-bg .code-line-3 { animation-delay: 0.7s; }
-    #profile-bg .code-line-4 { animation-delay: 1.05s; }
-    #profile-bg .code-line-5 { animation-delay: 1.4s; }
-
-    #profile-bg .screen-cursor {
-        animation: cursorBlink 1.1s steps(1, end) infinite;
-    }
-
-    #profile-bg .screen-scan {
-        transform-box: fill-box;
-        animation: scan 5s linear infinite;
-        will-change: transform, opacity;
-    }
-
-    #profile-bg .window-sky {
-        animation: skyTint 12s ease-in-out infinite;
-    }
-
-    #profile-bg .sun-glow {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: sunPulse 6s ease-in-out infinite;
-        will-change: transform, opacity;
-    }
-
-    #profile-bg .cloud {
-        animation: cloudDrift 26s linear infinite;
-        will-change: transform;
-    }
-
-    #profile-bg .cloud-2 {
-        animation-duration: 34s;
-        animation-delay: -8s;
-    }
-
-    #profile-bg .cloud-3 {
-        animation-duration: 42s;
-        animation-delay: -16s;
-    }
-
-    #profile-bg .bird {
-        animation: birdFly 18s linear infinite;
-        will-change: transform;
-    }
-
-    #profile-bg .bird-2 {
-        animation-duration: 24s;
-        animation-delay: -7s;
-    }
-
-    #profile-bg .bird-3 {
-        animation-duration: 30s;
-        animation-delay: -13s;
-    }
-
-    #profile-bg .window-shimmer {
-        animation: shimmer 7s ease-in-out infinite;
-    }
-
-    #profile-bg .chalk-title {
-        animation: chalkGlow 6s ease-in-out infinite;
-        will-change: opacity;
-    }
-
-    #profile-bg .chalk-line {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-        animation: chalkDraw 7s ease-in-out infinite;
-        will-change: stroke-dashoffset, opacity;
-    }
-
-    #profile-bg .chalk-point {
-        transform-box: fill-box;
-        transform-origin: center;
-        opacity: 0;
-        animation: chalkPoint 3s ease-in-out infinite;
-        will-change: transform, opacity;
-    }
-
-    #profile-bg .chalk-point-2 { animation-delay: 0.4s; }
-    #profile-bg .chalk-point-3 { animation-delay: 0.8s; }
-    #profile-bg .chalk-point-4 { animation-delay: 1.2s; }
-    #profile-bg .chalk-point-5 { animation-delay: 1.6s; }
-    #profile-bg .chalk-point-6 { animation-delay: 2s; }
-    #profile-bg .chalk-point-7 { animation-delay: 2.4s; }
-
-    @keyframes bgFadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-
-    @keyframes clockSpin {
-        to { transform: rotate(360deg); }
-    }
-
-    @keyframes sway {
-        from { transform: rotate(-2.5deg); }
-        to { transform: rotate(2.5deg); }
-    }
-
-    @keyframes beamPulse {
-        0%, 100% { opacity: 0.35; }
-        50% { opacity: 0.65; }
-    }
-
-    @keyframes glare {
-        0%, 100% { opacity: 0.05; }
-        50% { opacity: 0.28; }
-    }
-
-    @keyframes steam {
-        0% { opacity: 0; transform: translateY(6px) scale(0.85); }
-        30% { opacity: 0.55; }
-        70% { opacity: 0.35; }
-        100% { opacity: 0; transform: translateY(-18px) scale(1.1); }
-    }
-
-    @keyframes drift {
-        0% { opacity: 0; transform: translate3d(0, 0, 0); }
-        15% { opacity: 0.6; }
-        85% { opacity: 0.5; }
-        100% { opacity: 0; transform: translate3d(30px, -80px, 0); }
-    }
-
-    @keyframes codeBlink {
-        0%, 100% { opacity: 0.2; }
-        50% { opacity: 0.9; }
-    }
-
-    @keyframes cursorBlink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-    }
-
-    @keyframes scan {
-        0% { transform: translateY(0); opacity: 0; }
-        10% { opacity: 0.45; }
-        90% { opacity: 0.45; }
-        100% { transform: translateY(100px); opacity: 0; }
-    }
-
-    @keyframes skyTint {
-        0%, 100% { opacity: 0.18; }
-        50% { opacity: 0.32; }
-    }
-
-    @keyframes sunPulse {
-        0%, 100% { opacity: 0.45; transform: scale(0.95); }
-        50% { opacity: 0.85; transform: scale(1.08); }
-    }
-
-    @keyframes cloudDrift {
-        0% { transform: translateX(-140px); }
-        100% { transform: translateX(320px); }
-    }
-
-    @keyframes birdFly {
-        0% { transform: translate3d(-90px, 0, 0); }
-        45% { transform: translate3d(160px, -14px, 0); }
-        100% { transform: translate3d(390px, 6px, 0); }
-    }
-
-    @keyframes shimmer {
-        0%, 100% { opacity: 0.08; transform: translateX(0); }
-        50% { opacity: 0.22; transform: translateX(20px); }
-    }
-
-    @keyframes chalkGlow {
-        0%, 100% { opacity: 0.7; }
-        50% { opacity: 1; }
-    }
-
-    @keyframes chalkDraw {
-        0% { stroke-dashoffset: 1; opacity: 0.3; }
-        20%, 85% { stroke-dashoffset: 0; opacity: 1; }
-        100% { stroke-dashoffset: 0; opacity: 0.3; }
-    }
-
-    @keyframes chalkPoint {
-        0%, 100% { opacity: 0.35; transform: scale(0.7); }
-        50% { opacity: 1; transform: scale(1.2); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        #profile-bg * {
-            animation: none !important;
-        }
-    }
--->
-<!-- script
-    (() => {
-        const svg = document.getElementById('profile-bg');
-        if (!svg) return;
-
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        const layer = svg.querySelector('.dust');
-        if (!layer) return;
-
-        const ns = 'http://www.w3.org/2000/svg';
-        const count = 30;
-
-        for (let i = 0; i < count; i++) {
-            const dot = document.createElementNS(ns, 'circle');
-            const size = 0.8 + Math.random() * 2.2;
-
-            dot.setAttribute('cx', (Math.random() * 1400).toFixed(1));
-            dot.setAttribute('cy', (Math.random() * 455).toFixed(1));
-            dot.setAttribute('r', size.toFixed(2));
-            dot.setAttribute('fill', '#fff7d6');
-            dot.setAttribute('class', 'dust-dot');
-            dot.style.animationDelay = `${(-Math.random() * 8).toFixed(2)}s`;
-            dot.style.animationDuration = `${(6 + Math.random() * 6).toFixed(2)}s`;
-
-            layer.appendChild(dot);
-        }
-    })()
--->
 <svg id="profile-bg" xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="profile-bg-title profile-bg-desc">
   <title id="profile-bg-title">Creative office workspace</title>
   <desc id="profile-bg-desc">Editable vector illustration of a modern office with a desk, computer, chair, chalkboard and coffee station.</desc>
   <defs>
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#c9a3d6" />
-      <stop offset="0.55" stop-color="#bd93cd" />
-      <stop offset="1" stop-color="#a97cbb" />
+      <stop offset="0" stop-color="#adb6d5" />
+      <stop offset="0.55" stop-color="#929fc8" />
+      <stop offset="1" stop-color="#7184b0" />
     </linearGradient>
     <linearGradient id="wallLight" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
       <stop offset="1" stop-color="#ffffff" stop-opacity="0.5" />
     </linearGradient>
     <pattern id="bricks" width="120" height="48" patternUnits="userSpaceOnUse">
-      <rect width="120" height="48" fill="#c19bcd" />
-      <path d="M0 0 H120 M0 24 H120 M0 48 H120" stroke="#b085c1" stroke-width="2" />
-      <path d="M0 0 V24 M60 24 V48 M120 0 V24" stroke="#b085c1" stroke-width="2" />
+      <rect width="120" height="48" fill="#a9afd0" />
+      <path d="M0 0 H120 M0 24 H120 M0 48 H120" stroke="#8997bf" stroke-width="2" />
+      <path d="M0 0 V24 M60 24 V48 M120 0 V24" stroke="#8997bf" stroke-width="2" />
     </pattern>
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d2c9e6" />
-      <stop offset="1" stop-color="#a89bc4" />
+      <stop offset="0" stop-color="#d2dbea" />
+      <stop offset="1" stop-color="#98a8c8" />
     </linearGradient>
     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffffff" />
@@ -331,6 +31,15 @@
     </radialGradient>
     <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#fff3c4" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="screenShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#9cecff" stop-opacity="0.35" />
       <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
@@ -375,7 +84,7 @@
       <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
     </radialGradient>
     <clipPath id="windowClip">
-      <rect x="768" y="0" width="252" height="460" />
+      <rect x="768" y="0" width="252" height="444" />
     </clipPath>
     <clipPath id="screenClip">
       <rect x="340" y="213" width="158" height="100" rx="4" />
@@ -385,6 +94,7 @@
   <g id="room-backdrop">
     <rect width="1400" height="560" fill="url(#wall)" />
     <rect x="0" y="0" width="780" height="455" fill="url(#bricks)" />
+    <rect x="1020" y="0" width="380" height="455" fill="url(#bricks)" />
     <rect x="600" y="0" width="200" height="455" fill="url(#wallLight)" />
     <g id="floor">
       <rect x="0" y="455" width="1400" height="105" fill="url(#floor)" />
@@ -428,10 +138,10 @@
   </g>
 
   <g id="window">
-    <rect x="758" y="-10" width="272" height="480" fill="#453452" />
-    <rect x="768" y="0" width="252" height="460" fill="url(#glass)" />
+    <rect x="758" y="-10" width="272" height="464" fill="#453452" />
+    <rect x="768" y="0" width="252" height="444" fill="url(#glass)" />
     <g clip-path="url(#windowClip)">
-      <rect class="window-sky" x="768" y="0" width="252" height="460" fill="#9fd4ff" opacity="0.18" />
+      <rect class="window-sky" x="768" y="0" width="252" height="444" fill="#9fd4ff" opacity="0.18" />
       <circle class="sun-glow" cx="940" cy="96" r="58" fill="#fff3c4" opacity="0.6" />
       <g class="cloud cloud-1" fill="#aebfdc" opacity="0.55">
         <ellipse cx="820" cy="150" rx="34" ry="14" />
@@ -458,13 +168,13 @@
         <path d="M860 260 q5 -5 10 0 q5 -5 10 0" />
       </g>
     </g>
-    <rect x="856" y="120" width="46" height="340" fill="#b9a7c9" opacity="0.18" />
-    <path d="M890 120 q30 0 30 60 v280 h-60 v-280 q0 -60 30 -60z" fill="#9d89b3" opacity="0.15" />
-    <rect class="window-shimmer" x="768" y="0" width="46" height="460" fill="url(#beam)" opacity="0.12" clip-path="url(#windowClip)" />
-    <rect x="842" y="0" width="8" height="460" fill="#4a3957" />
-    <rect x="942" y="0" width="8" height="460" fill="#4a3957" />
+    <rect x="856" y="120" width="46" height="324" fill="#b9a7c9" opacity="0.18" />
+    <path d="M890 120 q30 0 30 60 v264 h-60 v-264 q0 -60 30 -60z" fill="#9d89b3" opacity="0.15" />
+    <rect class="window-shimmer" x="768" y="0" width="46" height="444" fill="url(#beam)" opacity="0.12" clip-path="url(#windowClip)" />
+    <rect x="842" y="0" width="8" height="444" fill="#4a3957" />
+    <rect x="942" y="0" width="8" height="444" fill="#4a3957" />
     <rect x="768" y="176" width="252" height="8" fill="#4a3957" />
-    <rect x="768" y="0" width="252" height="460" fill="none" stroke="#4a3957" stroke-width="8" />
+    <rect x="768" y="0" width="252" height="444" fill="none" stroke="#4a3957" stroke-width="8" />
     <circle cx="890" cy="230" r="210" fill="url(#bloom)" />
   </g>
 
@@ -472,11 +182,51 @@
     <polygon class="light-beam" points="770,30 1020,30 980,455 560,455" fill="url(#beam)" opacity="0.55" />
   </g>
 
+
+  <g id="wall-status-panel">
+    <rect x="548" y="42" width="174" height="122" rx="12" fill="#263248" opacity="0.18" transform="translate(0 5)" />
+    <rect x="544" y="36" width="174" height="122" rx="12" fill="#263248" stroke="#d8e5f5" stroke-opacity="0.7" stroke-width="1.5" />
+    <rect x="551" y="43" width="160" height="108" rx="8" fill="#29344d" />
+    <path d="M554 49 H708" stroke="#94dce8" stroke-opacity="0.55" stroke-width="1" />
+    <circle cx="563" cy="57" r="3" fill="#83e2d0" />
+    <text x="573" y="60" fill="#edf5ff" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.2">WORKSPACE / LIVE</text>
+    <text x="558" y="78" fill="#91a4c2" font-family="Arial, sans-serif" font-size="6.5" letter-spacing="1">FOCUS SESSION</text>
+    <text id="live-time" x="558" y="101" fill="#f4f7ff" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.35">08:43:24</text>
+    <text x="646" y="100" fill="#8de2d6" font-family="Arial, sans-serif" font-size="6.2" letter-spacing="0.5">LIVE</text>
+    <text id="live-date" x="558" y="110" fill="#b8c8e1" font-family="Arial, sans-serif" font-size="6.3" letter-spacing="0.35">WED, 02 DEC 2026</text>
+    <g transform="translate(558 120)">
+      <rect width="140" height="5" rx="2.5" fill="#46536d" />
+      <rect class="status-progress" width="102" height="5" rx="2.5" fill="#8de2d6" />
+    </g>
+    <g fill="#7c91b4" font-family="Arial, sans-serif" font-size="6.3">
+      <text x="558" y="143">PLAN</text><text x="610" y="143">BUILD</text><text x="662" y="143">SHIP</text>
+    </g>
+    <g class="status-indicators">
+      <circle cx="585" cy="141" r="2.1" fill="#8de2d6" />
+      <circle cx="637" cy="141" r="2.1" fill="#8de2d6" />
+      <circle cx="689" cy="141" r="2.1" fill="#f5c77a" />
+    </g>
+    <path class="panel-sheen" d="M551 47 H620 L584 149 H551 Z" fill="#ffffff" opacity="0.035" />
+  </g>
+
+  <g id="wall-art" class="wall-art">
+    <rect x="190" y="43" width="194" height="128" rx="8" fill="#35415d" opacity="0.16" transform="translate(0 5)" />
+    <rect x="186" y="38" width="194" height="128" rx="8" fill="#e2e8f4" stroke="#66799f" stroke-width="3" />
+    <rect x="194" y="46" width="178" height="112" rx="4" fill="#36435f" />
+    <circle cx="278" cy="101" r="40" fill="#596e9d" opacity="0.8" />
+    <circle class="art-orbit" cx="278" cy="101" r="29" fill="none" stroke="#91e0df" stroke-width="1.5" stroke-dasharray="3 5" />
+    <path d="M242 126 L276 67 L311 126 Z" fill="#d98da6" opacity="0.9" />
+    <path d="M257 126 L291 80 L328 126 Z" fill="#f0c37d" opacity="0.88" />
+    <circle cx="322" cy="69" r="9" fill="#8fdfd7" />
+    <path d="M207 145 H359" stroke="#d7e1f2" stroke-opacity="0.45" stroke-width="1" />
+  </g>
+
   <g id="clock">
     <rect x="436" y="34" width="78" height="78" rx="12" fill="#3f3350" />
     <circle cx="475" cy="73" r="28" fill="#cbbfe0" />
-    <line class="clock-minute" x1="475" y1="73" x2="475" y2="55" stroke="#5b6bd6" stroke-width="3" stroke-linecap="round" />
-    <line class="clock-hour" x1="475" y1="73" x2="490" y2="80" stroke="#5b6bd6" stroke-width="3" stroke-linecap="round" />
+    <line id="clock-minute" class="clock-minute" x1="475" y1="73" x2="475" y2="57" stroke="#5b6bd6" stroke-width="3" stroke-linecap="round" />
+    <line id="clock-hour" class="clock-hour" x1="475" y1="73" x2="475" y2="62" stroke="#5b6bd6" stroke-width="3" stroke-linecap="round" />
+    <line id="clock-second" x1="475" y1="73" x2="475" y2="49" stroke="#d783a7" stroke-width="1" stroke-linecap="round" />
     <circle cx="475" cy="73" r="3" fill="#3f3350" />
   </g>
 
@@ -531,7 +281,7 @@
     <rect x="1341" y="256" width="8" height="16" fill="#3b3348" />
     <rect x="1350" y="272" width="26" height="8" rx="3" fill="#2f2838" />
     <rect x="1322" y="288" width="54" height="10" rx="3" fill="#9a91ac" />
-    <path d="M1338 298 h20 v14 a6 6 0 0 1 -6 6 h-8 a6 6 0 0 1 -6 -6 z" fill="#d97a9a" />
+    <path d="M1338 298 h20 v14 a6 6 0 0 1 -6 6 h-8 a6 6 0 0 1 -6 -6 z" fill="#d47e9a" />
     <path class="steam" d="M1342 290 q-6 -9 0 -18 q6 -9 0 -16" fill="none" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round" />
     <path class="steam steam-2" d="M1350 292 q-6 -8 0 -16 q6 -8 0 -14" fill="none" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round" />
     <path class="steam steam-3" d="M1356 290 q-6 -9 0 -18 q6 -9 0 -16" fill="none" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round" />
@@ -591,27 +341,71 @@
     <rect x="330" y="204" width="178" height="118" rx="10" fill="#2c2436" />
     <rect x="340" y="213" width="158" height="100" rx="4" fill="url(#screen)" />
     <g clip-path="url(#screenClip)">
-      <rect class="code-line code-line-1" x="352" y="228" width="54" height="4" rx="2" fill="#8be9fd" opacity="0.7" />
-      <rect class="code-line code-line-2" x="412" y="228" width="30" height="4" rx="2" fill="#ff79c6" opacity="0.7" />
-      <rect class="code-line code-line-3" x="362" y="240" width="82" height="4" rx="2" fill="#f1fa8c" opacity="0.6" />
-      <rect class="code-line code-line-4" x="362" y="252" width="46" height="4" rx="2" fill="#50fa7b" opacity="0.6" />
-      <rect class="code-line code-line-5" x="372" y="264" width="68" height="4" rx="2" fill="#bd93f9" opacity="0.6" />
-      <rect class="code-line code-line-1" x="372" y="276" width="38" height="4" rx="2" fill="#8be9fd" opacity="0.55" />
-      <rect class="code-line code-line-2" x="362" y="288" width="90" height="4" rx="2" fill="#f1fa8c" opacity="0.5" />
-      <rect class="code-line code-line-3" x="352" y="300" width="42" height="4" rx="2" fill="#ff79c6" opacity="0.5" />
-      <rect class="screen-cursor" x="398" y="299" width="4" height="7" fill="#8be9fd" />
+      <rect x="340" y="213" width="158" height="100" fill="#282338" />
+      <rect class="screen-topbar" x="340" y="213" width="158" height="13" fill="#211d31" />
+      <circle cx="348" cy="219.5" r="2" fill="#ff6b83" />
+      <circle cx="355" cy="219.5" r="2" fill="#f6c66a" />
+      <circle cx="362" cy="219.5" r="2" fill="#7bd8a5" />
+      <text x="371" y="221.5" fill="#b9b0d0" font-family="Arial, sans-serif" font-size="4.8" letter-spacing="0.35">PROFILE / app.tsx</text>
+      <circle class="screen-live-dot" cx="489" cy="219.5" r="2" fill="#8be9fd" />
+
+      <rect x="344" y="229" width="17" height="78" rx="2" fill="#302940" />
+      <g fill="#8f85a8" opacity="0.85">
+        <circle cx="349" cy="237" r="1.5" /><circle cx="349" cy="246" r="1.5" />
+        <circle cx="349" cy="255" r="1.5" /><circle cx="349" cy="264" r="1.5" />
+        <circle cx="349" cy="273" r="1.5" /><circle cx="349" cy="282" r="1.5" />
+      </g>
+      <rect x="353" y="235" width="5" height="3" rx="1" fill="#8be9fd" />
+      <rect x="353" y="244" width="5" height="3" rx="1" fill="#bd93f9" />
+      <rect x="353" y="253" width="5" height="3" rx="1" fill="#50fa7b" />
+
+      <rect class="screen-focus" x="365" y="232" width="81" height="8" rx="2" fill="#8be9fd" opacity="0.08" />
+      <g class="screen-code">
+        <rect class="code-line code-line-1" x="369" y="234" width="24" height="3" rx="1.5" fill="#8be9fd" />
+        <rect class="code-line code-line-2" x="397" y="234" width="34" height="3" rx="1.5" fill="#ff79c6" />
+        <rect class="code-line code-line-3" x="375" y="243" width="18" height="3" rx="1.5" fill="#f1fa8c" />
+        <rect class="code-line code-line-4" x="396" y="243" width="45" height="3" rx="1.5" fill="#50fa7b" />
+        <rect class="code-line code-line-5" x="375" y="252" width="37" height="3" rx="1.5" fill="#bd93f9" />
+        <rect class="code-line code-line-6" x="417" y="252" width="25" height="3" rx="1.5" fill="#8be9fd" />
+        <rect class="code-line code-line-7" x="381" y="261" width="54" height="3" rx="1.5" fill="#ff79c6" />
+        <rect class="code-line code-line-8" x="381" y="270" width="33" height="3" rx="1.5" fill="#f1fa8c" />
+        <rect class="code-line code-line-9" x="418" y="270" width="24" height="3" rx="1.5" fill="#50fa7b" />
+        <rect class="code-line code-line-10" x="375" y="279" width="47" height="3" rx="1.5" fill="#8be9fd" />
+        <rect class="code-line code-line-11" x="375" y="288" width="28" height="3" rx="1.5" fill="#bd93f9" />
+        <rect class="code-line code-line-12" x="408" y="288" width="35" height="3" rx="1.5" fill="#50fa7b" />
+        <rect class="code-line code-line-13" x="369" y="297" width="48" height="3" rx="1.5" fill="#f1fa8c" />
+        <rect class="screen-cursor" x="420" y="295" width="2.5" height="6" rx="1" fill="#8be9fd" />
+      </g>
+
+      <rect x="450" y="230" width="43" height="69" rx="3" fill="#352d48" stroke="#625675" stroke-width="0.7" />
+      <text x="455" y="239" fill="#b7accd" font-family="Arial, sans-serif" font-size="4.5" letter-spacing="0.45">BUILD</text>
+      <circle class="screen-build-dot" cx="484" cy="237" r="2" fill="#7bd8a5" />
+      <path d="M455 246 H488" stroke="#635875" stroke-width="0.7" />
+      <text x="455" y="254" fill="#8f85a8" font-family="Arial, sans-serif" font-size="4.2">CPU</text>
+      <rect x="455" y="257" width="32" height="3" rx="1.5" fill="#514763" />
+      <rect class="screen-meter meter-1" x="455" y="257" width="22" height="3" rx="1.5" fill="#8be9fd" />
+      <text x="455" y="267" fill="#8f85a8" font-family="Arial, sans-serif" font-size="4.2">TASKS</text>
+      <rect x="455" y="270" width="32" height="3" rx="1.5" fill="#514763" />
+      <rect class="screen-meter meter-2" x="455" y="270" width="27" height="3" rx="1.5" fill="#bd93f9" />
+      <path class="screen-wave" d="M455 289 L460 285 L465 287 L470 278 L475 282 L480 276 L487 280" fill="none" stroke="#7bd8a5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      <g class="screen-bars" fill="#ff79c6">
+        <rect class="screen-bar bar-1" x="456" y="292" width="3" height="4" rx="1" />
+        <rect class="screen-bar bar-2" x="462" y="290" width="3" height="6" rx="1" />
+        <rect class="screen-bar bar-3" x="468" y="287" width="3" height="9" rx="1" />
+        <rect class="screen-bar bar-4" x="474" y="291" width="3" height="5" rx="1" />
+        <rect class="screen-bar bar-5" x="480" y="284" width="3" height="12" rx="1" />
+        <rect class="screen-bar bar-6" x="486" y="288" width="3" height="8" rx="1" />
+      </g>
+      <rect x="340" y="304" width="158" height="9" fill="#211d31" />
+      <circle class="terminal-ready" cx="347" cy="308.5" r="1.4" fill="#7bd8a5" />
+      <text x="352" y="310.5" fill="#a99fbd" font-family="Arial, sans-serif" font-size="4.2">$ npm run dev  ·  ready</text>
       <rect class="screen-scan" x="340" y="213" width="158" height="3" fill="#7dd3fc" opacity="0.45" />
+      <rect class="screen-sweep" x="340" y="213" width="28" height="100" fill="url(#screenShine)" opacity="0.35" />
     </g>
     <polygon class="screen-glare" points="340,213 470,213 400,313 340,313" fill="#ffffff" opacity="0.05" />
     <circle cx="419" cy="210" r="2.5" fill="#8f84a3" />
   </g>
 
-  <g id="desk-lamp">
-    <ellipse cx="270" cy="338" rx="32" ry="8" fill="#241e30" />
-    <path d="M270 334 L258 300 L220 272" fill="none" stroke="#241e30" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M196 250 L236 262 L214 288 L184 274 Z" fill="#241e30" />
-    <circle cx="206" cy="276" r="9" fill="#fff3c4" opacity="0.75" />
-  </g>
 
   <g id="pencil-cup">
     <path d="M300 306 h34 l-4 30 h-26 z" fill="#e88a4a" />
@@ -623,12 +417,34 @@
 
   <g id="keyboard">
     <rect x="356" y="344" width="128" height="12" rx="3" fill="#cfc4de" />
+    <g fill="#ffffff">
+      <rect class="key" x="360" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-2" x="371" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-3" x="382" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-4" x="393" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-5" x="404" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-6" x="415" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-7" x="426" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-8" x="437" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-9" x="448" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-10" x="459" y="347" width="8" height="4" rx="1.5" />
+      <rect class="key key-11" x="470" y="347" width="8" height="4" rx="1.5" />
+    </g>
   </g>
 
-  <g id="mug">
-    <path d="M588 308 h34 v22 a6 6 0 0 1 -6 6 h-22 a6 6 0 0 1 -6 -6 z" fill="#6fb7c9" />
-    <ellipse cx="605" cy="308" rx="17" ry="5" fill="#8fd0df" />
-    <path d="M622 314 q14 0 14 9 q0 9 -14 9" fill="none" stroke="#6fb7c9" stroke-width="4" />
+
+  <g id="mouse-and-deskmat">
+    <rect x="497" y="340" width="82" height="15" rx="7.5" fill="#8b91ae" opacity="0.28" />
+    <rect x="501" y="338" width="76" height="13" rx="6.5" fill="#354058" opacity="0.88" />
+    <path d="M535 333 C524 333 519 340 519 347 C519 353 525 357 535 357 C545 357 551 353 551 347 C551 340 546 333 535 333 Z" fill="#dce6f1" stroke="#9eabc3" stroke-width="1.2" />
+    <path d="M535 334 V344" stroke="#8f9db7" stroke-width="1.2" />
+    <path d="M535 334 C533 334 532 337 532 340" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1" fill="none" />
+  </g>
+
+  <g id="mug" transform="translate(-355 0)">
+    <path d="M588 308 h34 v22 a6 6 0 0 1 -6 6 h-22 a6 6 0 0 1 -6 -6 z" fill="#58bdd0" />
+    <ellipse cx="605" cy="308" rx="17" ry="5" fill="#8be0e8" />
+    <path d="M622 314 q14 0 14 9 q0 9 -14 9" fill="none" stroke="#58bdd0" stroke-width="4" />
   </g>
 
   <g id="chair">
@@ -646,6 +462,23 @@
     <path d="M636 384 q64 -18 128 0 q10 4 8 16 q-72 18 -144 0 q-4 -12 8 -16z" fill="url(#seat)" />
   </g>
 
+  <g id="desk-lamp" transform="translate(320 0)">
+    <ellipse cx="272" cy="338" rx="35" ry="8" fill="#241e30" />
+    <ellipse cx="272" cy="334" rx="35" ry="8" fill="#3a3149" />
+    <ellipse cx="272" cy="334" rx="25" ry="5" fill="#4a3f5c" opacity="0.7" />
+    <circle cx="272" cy="330" r="6" fill="#3f3550" />
+    <path d="M272 330 L248 294" fill="none" stroke="#241e30" stroke-width="9" stroke-linecap="round" />
+    <circle cx="248" cy="294" r="6.5" fill="#3f3550" />
+    <circle cx="248" cy="294" r="2.5" fill="#5b4f70" />
+    <path d="M248 294 L221 268" fill="none" stroke="#241e30" stroke-width="8" stroke-linecap="round" />
+    <circle cx="221" cy="268" r="5.5" fill="#3f3550" />
+    <path class="lamp-light" d="M208 303 L120 358 L300 358 L182 275 Z" fill="url(#lampGlow)" />
+    <circle class="lamp-halo" cx="195" cy="289" r="46" fill="url(#lampGlow)" />
+    <path d="M215 262 L208 303 L182 275 L224 274 Z" fill="#241e30" stroke="#332b42" stroke-width="2" stroke-linejoin="round" />
+    <ellipse cx="195" cy="289" rx="15" ry="6" transform="rotate(47 195 289)" fill="#fff3c4" opacity="0.6" />
+    <circle class="lamp-glow" cx="195" cy="289" r="9" fill="#fff3c4" opacity="0.75" />
+  </g>
+
   <g id="trash-bin">
     <path d="M188 428 h52 l-6 68 h-40 z" fill="#5f6bb0" />
     <rect x="184" y="424" width="60" height="9" rx="4" fill="#7a86c7" />
@@ -653,7 +486,159 @@
     <rect x="196" y="440" width="36" height="6" rx="3" fill="#4c579a" opacity="0.6" />
   </g>
 
-  <g class="dust" pointer-events="none" />
+
+  <g id="ambient-particles" class="dust" pointer-events="none">
+    <circle class="dust-dot dust-1" cx="165" cy="72" r="1.6" fill="#fff8df" style="--delay:-1.2s" />
+    <circle class="dust-dot dust-2" cx="408" cy="145" r="1.2" fill="#fff8df" style="--delay:-3.4s" />
+    <circle class="dust-dot dust-3" cx="520" cy="190" r="1.8" fill="#fff8df" style="--delay:-2.5s" />
+    <circle class="dust-dot dust-4" cx="735" cy="95" r="1.4" fill="#fff8df" style="--delay:-4.2s" />
+    <circle class="dust-dot dust-5" cx="748" cy="256" r="1.1" fill="#fff8df" style="--delay:-5.1s" />
+    <circle class="dust-dot dust-6" cx="692" cy="285" r="1.5" fill="#fff8df" style="--delay:-1.8s" />
+    <circle class="dust-dot dust-7" cx="920" cy="42" r="1.4" fill="#fff8df" style="--delay:-4.7s" />
+    <circle class="dust-dot dust-8" cx="1035" cy="300" r="1.3" fill="#fff8df" style="--delay:-2.2s" />
+    <circle class="dust-dot dust-9" cx="1186" cy="300" r="1.5" fill="#fff8df" style="--delay:-3.7s" />
+    <circle class="dust-dot dust-10" cx="1270" cy="118" r="1.1" fill="#fff8df" style="--delay:-5.5s" />
+    <circle class="dust-dot dust-11" cx="905" cy="382" r="1.7" fill="#fff8df" style="--delay:-2.9s" />
+    <circle class="dust-dot dust-12" cx="290" cy="240" r="1.1" fill="#fff8df" style="--delay:-1.7s" />
+    <circle class="dust-dot dust-13" cx="460" cy="410" r="1.4" fill="#fff8df" style="--delay:-3.3s" />
+    <circle class="dust-dot dust-14" cx="780" cy="400" r="1.2" fill="#fff8df" style="--delay:-4.1s" />
+    <circle class="dust-dot dust-15" cx="1060" cy="80" r="1.3" fill="#fff8df" style="--delay:-2.6s" />
+  </g>
 
   <rect width="1400" height="560" fill="url(#vignette)" pointer-events="none" />
+
+  <style>
+    #profile-bg { isolation:isolate; overflow:hidden; }
+    #profile-bg * { vector-effect:non-scaling-stroke; }
+    #profile-bg .clock-hour, #profile-bg .clock-minute, #profile-bg #clock-second { animation:none; }
+    #profile-bg .plant-leaves { transform-box:fill-box; transform-origin:bottom center; animation:leafSway 5.8s ease-in-out infinite alternate; }
+    #profile-bg .plant-leaves-2 { animation-duration:7s; animation-delay:-2s; }
+    #profile-bg .light-beam { animation:beamPulse 8s ease-in-out infinite; }
+    #profile-bg .lamp-glow, #profile-bg .lamp-halo { transform-box:fill-box; transform-origin:center; }
+    #profile-bg .lamp-glow { animation:lampGlow 3.4s ease-in-out infinite; }
+    #profile-bg .lamp-halo { animation:lampHalo 3.4s ease-in-out infinite; }
+    #profile-bg .lamp-light { animation:lampLight 3.4s ease-in-out infinite; }
+    #profile-bg .screen-glare { animation:glare 5.5s ease-in-out infinite; }
+    #profile-bg .screen-focus { animation:focusSweep 4.8s ease-in-out infinite; }
+    #profile-bg .screen-sweep { animation:screenSweep 6.5s ease-in-out infinite; }
+    #profile-bg .screen-live-dot, #profile-bg .screen-build-dot, #profile-bg .terminal-ready { animation:screenPulse 1.8s ease-in-out infinite; }
+    #profile-bg .screen-meter { transform-box:fill-box; transform-origin:left center; animation:meterPulse 3.4s ease-in-out infinite; }
+    #profile-bg .meter-2 { animation-delay:-1.2s; }
+    #profile-bg .screen-wave { stroke-dasharray:48; stroke-dashoffset:48; animation:waveDraw 3.4s ease-in-out infinite; }
+    #profile-bg .screen-bar { transform-box:fill-box; transform-origin:center bottom; animation:barBounce 1.7s ease-in-out infinite alternate; }
+    #profile-bg .bar-2 { animation-delay:-.25s; } #profile-bg .bar-3 { animation-delay:-.5s; }
+    #profile-bg .bar-4 { animation-delay:-.75s; } #profile-bg .bar-5 { animation-delay:-1s; }
+    #profile-bg .bar-6 { animation-delay:-1.25s; }
+    #profile-bg .steam { transform-box:fill-box; transform-origin:center bottom; opacity:0; animation:steam 3.8s ease-in-out infinite; }
+    #profile-bg .steam-2 { animation-delay:1.25s; }
+    #profile-bg .steam-3 { animation-delay:2.5s; }
+    #profile-bg .dust-dot { animation:particleDrift 9s ease-in-out infinite; animation-delay:var(--delay,0s); opacity:0; }
+    #profile-bg .code-line { transform-box:fill-box; transform-origin:left center; animation:codeType 3.8s ease-in-out infinite; }
+    #profile-bg .code-line-2 { animation-delay:.16s; } #profile-bg .code-line-3 { animation-delay:.32s; }
+    #profile-bg .code-line-4 { animation-delay:.48s; } #profile-bg .code-line-5 { animation-delay:.64s; }
+    #profile-bg .code-line-6 { animation-delay:.8s; } #profile-bg .code-line-7 { animation-delay:.96s; }
+    #profile-bg .code-line-8 { animation-delay:1.12s; } #profile-bg .code-line-9 { animation-delay:1.28s; }
+    #profile-bg .code-line-10 { animation-delay:1.44s; } #profile-bg .code-line-11 { animation-delay:1.6s; }
+    #profile-bg .code-line-12 { animation-delay:1.76s; } #profile-bg .code-line-13 { animation-delay:1.92s; }
+    #profile-bg .screen-cursor { animation:cursorBlink 1.1s steps(1,end) infinite; }
+    #profile-bg .screen-scan { transform-box:fill-box; animation:scan 5.8s linear infinite; }
+    #profile-bg .key { animation:keyPress 2.4s ease-in-out infinite; }
+    #profile-bg .key-2 { animation-delay:.12s; } #profile-bg .key-3 { animation-delay:.24s; }
+    #profile-bg .key-4 { animation-delay:.36s; } #profile-bg .key-5 { animation-delay:.48s; }
+    #profile-bg .key-6 { animation-delay:.6s; } #profile-bg .key-7 { animation-delay:.72s; }
+    #profile-bg .key-8 { animation-delay:.84s; } #profile-bg .key-9 { animation-delay:.96s; }
+    #profile-bg .key-10 { animation-delay:1.08s; } #profile-bg .key-11 { animation-delay:1.2s; }
+    #profile-bg .window-sky { animation:skyTint 14s ease-in-out infinite; }
+    #profile-bg .sun-glow { transform-box:fill-box; transform-origin:center; animation:sunPulse 7s ease-in-out infinite; }
+    #profile-bg .cloud { animation:cloudDrift 34s ease-in-out infinite alternate; }
+    #profile-bg .cloud-2 { animation-duration:42s; animation-delay:-11s; }
+    #profile-bg .cloud-3 { animation-duration:50s; animation-delay:-19s; }
+    #profile-bg .bird { animation:birdFly 22s ease-in-out infinite alternate; }
+    #profile-bg .bird-2 { animation-duration:28s; animation-delay:-8s; }
+    #profile-bg .bird-3 { animation-duration:32s; animation-delay:-14s; }
+    #profile-bg .window-shimmer { animation:shimmer 8s ease-in-out infinite; }
+    #profile-bg .chalk-title { animation:chalkGlow 6s ease-in-out infinite; }
+    #profile-bg .chalk-line { stroke-dasharray:1; stroke-dashoffset:1; animation:chalkDraw 8s ease-in-out infinite; }
+    #profile-bg .chalk-point { transform-box:fill-box; transform-origin:center; opacity:0; animation:chalkPoint 3.2s ease-in-out infinite; }
+    #profile-bg .chalk-point-2 { animation-delay:.4s; } #profile-bg .chalk-point-3 { animation-delay:.8s; }
+    #profile-bg .chalk-point-4 { animation-delay:1.2s; } #profile-bg .chalk-point-5 { animation-delay:1.6s; }
+    #profile-bg .chalk-point-6 { animation-delay:2s; } #profile-bg .chalk-point-7 { animation-delay:2.4s; }
+    #profile-bg .floating-panel { transform-box:fill-box; transform-origin:center; animation:panelFloat 7s ease-in-out infinite; }
+    #profile-bg .status-progress { transform-box:fill-box; transform-origin:left center; animation:progressPulse 5s ease-in-out infinite; }
+    #profile-bg .status-indicators circle { animation:statusBlink 3s ease-in-out infinite; }
+    #profile-bg .status-indicators circle:nth-child(2) { animation-delay:.55s; }
+    #profile-bg .status-indicators circle:nth-child(3) { animation-delay:1.1s; }
+    #profile-bg .panel-sheen { animation:panelSheen 8s ease-in-out infinite; }
+    #profile-bg .art-orbit { transform-box:fill-box; transform-origin:center; animation:orbit 18s linear infinite; }
+    @keyframes clockSpin { to {transform:rotate(360deg)} }
+    @keyframes leafSway { from {transform:rotate(-2deg)} to {transform:rotate(2.4deg)} }
+    @keyframes beamPulse { 0%,100% {opacity:.3} 50% {opacity:.58} }
+    @keyframes lampGlow { 0%,100% {opacity:.58;transform:scale(.92)} 50% {opacity:.95;transform:scale(1.12)} }
+    @keyframes lampHalo { 0%,100% {opacity:.2;transform:scale(.92)} 50% {opacity:.48;transform:scale(1.1)} }
+    @keyframes lampLight { 0%,100% {opacity:.1} 50% {opacity:.27} }
+    @keyframes glare { 0%,100% {opacity:.04} 50% {opacity:.2} }
+    @keyframes steam { 0% {opacity:0;transform:translateY(5px) scale(.85)} 30% {opacity:.55} 70% {opacity:.3} 100% {opacity:0;transform:translateY(-20px) scale(1.1)} }
+    @keyframes particleDrift { 0% {opacity:0;transform:translate(0,0)} 20% {opacity:.55} 75% {opacity:.42} 100% {opacity:0;transform:translate(13px,-27px)} }
+    @keyframes codePulse { 0%,100% {opacity:.28} 50% {opacity:.88} }
+    @keyframes codeType { 0%,12% {opacity:.25;transform:scaleX(.45)} 38%,76% {opacity:.95;transform:scaleX(1)} 100% {opacity:.42;transform:scaleX(.82)} }
+    @keyframes focusSweep { 0%,100% {opacity:.04;transform:translateY(0)} 48% {opacity:.2;transform:translateY(18px)} }
+    @keyframes screenSweep { 0% {transform:translateX(-35px);opacity:0} 18% {opacity:.55} 72% {opacity:.32} 100% {transform:translateX(175px);opacity:0} }
+    @keyframes screenPulse { 0%,100% {opacity:.45} 50% {opacity:1} }
+    @keyframes meterPulse { 0%,100% {transform:scaleX(.7);opacity:.7} 50% {transform:scaleX(1);opacity:1} }
+    @keyframes waveDraw { 0%,10% {stroke-dashoffset:48;opacity:.2} 60%,90% {stroke-dashoffset:0;opacity:1} 100% {stroke-dashoffset:-48;opacity:.2} }
+    @keyframes barBounce { from {transform:scaleY(.45);opacity:.55} to {transform:scaleY(1);opacity:1} }
+    @keyframes cursorBlink { 0%,49% {opacity:1} 50%,100% {opacity:0} }
+    @keyframes scan { 0% {transform:translateY(0);opacity:0} 10%,90% {opacity:.36} 100% {transform:translateY(96px);opacity:0} }
+    @keyframes keyPress { 0%,100% {opacity:.32} 40% {opacity:.92} 60% {opacity:.62} }
+    @keyframes skyTint { 0%,100% {opacity:.16} 50% {opacity:.31} }
+    @keyframes sunPulse { 0%,100% {opacity:.42;transform:scale(.95)} 50% {opacity:.8;transform:scale(1.08)} }
+    @keyframes cloudDrift { from {transform:translateX(-10px)} to {transform:translateX(18px)} }
+    @keyframes birdFly { from {transform:translate(-8px,2px)} to {transform:translate(18px,-7px)} }
+    @keyframes shimmer { 0%,100% {opacity:.06;transform:translateX(0)} 50% {opacity:.2;transform:translateX(18px)} }
+    @keyframes chalkGlow { 0%,100% {opacity:.72} 50% {opacity:1} }
+    @keyframes chalkDraw { 0% {stroke-dashoffset:1;opacity:.35} 20%,85% {stroke-dashoffset:0;opacity:1} 100% {stroke-dashoffset:0;opacity:.4} }
+    @keyframes chalkPoint { 0%,100% {opacity:.35;transform:scale(.72)} 50% {opacity:1;transform:scale(1.2)} }
+    @keyframes panelFloat { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-3px)} }
+    @keyframes progressPulse { 0%,100% {transform:scaleX(.9);opacity:.8} 50% {transform:scaleX(1);opacity:1} }
+    @keyframes statusBlink { 0%,100% {opacity:.5} 50% {opacity:1} }
+    @keyframes panelSheen { 0%,100% {opacity:.02;transform:translateX(-4px)} 50% {opacity:.09;transform:translateX(8px)} }
+    @keyframes orbit { to {transform:rotate(360deg)} }
+    @media (prefers-reduced-motion:reduce) {
+      #profile-bg, #profile-bg * { animation:none !important; transition:none !important; }
+    }
+  </style>
+
+  <!-- script -->
+  <script type="application/ecmascript"><![CDATA[
+    (() => {
+      const byId = (id) => document.getElementById(id);
+      const pad = (value) => String(value).padStart(2, "0");
+      const updateLiveClock = () => {
+        const now = new Date();
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+        const timeNode = byId("live-time");
+        const dateNode = byId("live-date");
+        if (timeNode) timeNode.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+        if (dateNode) {
+          dateNode.textContent = new Intl.DateTimeFormat(undefined, {
+            weekday: "short", day: "2-digit", month: "short", year: "numeric"
+          }).format(now).toUpperCase();
+        }
+        const minuteAngle = (minutes + seconds / 60) * 6;
+        const hourAngle = ((hours % 12) + minutes / 60 + seconds / 3600) * 30;
+        const secondAngle = seconds * 6;
+        const minuteHand = byId("clock-minute");
+        const hourHand = byId("clock-hour");
+        const secondHand = byId("clock-second");
+        if (minuteHand) minuteHand.setAttribute("transform", `rotate(${minuteAngle} 475 73)`);
+        if (hourHand) hourHand.setAttribute("transform", `rotate(${hourAngle} 475 73)`);
+        if (secondHand) secondHand.setAttribute("transform", `rotate(${secondAngle} 475 73)`);
+      };
+      updateLiveClock();
+      window.setInterval(updateLiveClock, 1000);
+    })();
+  ]]></script>
+
 </svg>
