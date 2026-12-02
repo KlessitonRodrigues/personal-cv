@@ -54,11 +54,18 @@ export const OutdoorImage = styled.div(
     overflow: hidden;
     filter: brightness(0.85);
 
+    > div,
+    > div > div {
+      width: 100%;
+      height: 100%;
+    }
+
     svg {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
   `,
 );
