@@ -11,7 +11,7 @@ import landingPageTemplateImg from 'src/public/images/landing_page_template.png'
 import multistepFormImg from 'src/public/images/multistep_form.png';
 import nestAuthDiagramImg from 'src/public/images/nest_auth_diagram.svg';
 import nextjsDeployToAWSDiagramImg from 'src/public/images/nextjs_deploy_to_aws_diagram.svg';
-import profileImg from 'src/public/images/profile_frames.svg';
+import profileImg from 'src/public/images/profile_img.png';
 import proxyApiDiagramImg from 'src/public/images/proxy_api_diagram.svg';
 import recordAppImg from 'src/public/images/record_app.png';
 import translationAppImg from 'src/public/images/translation_app.png';

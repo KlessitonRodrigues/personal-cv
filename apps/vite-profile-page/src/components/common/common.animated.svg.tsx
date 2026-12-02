@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const HOST_CLASS = 'animated-svg-host';
+const SCRIPT_HOOK_DELAY = 1000;
 
 const SCRIPT_TAG = /<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi;
 const SCRIPT_MARKER = /<!--\s*script\s*-->/gi;
@@ -107,7 +108,7 @@ const AnimatedSvg = ({ src, className, onScriptError }: IAnimatedSvgProps) => {
     errorCallbackRef.current = onScriptError;
   }, [onScriptError]);
 
-  // Load SVG.
+  // Load SVG after the image is rendered and cached by the browser.
   useEffect(() => {
     if (!src) return;
 
@@ -115,26 +116,31 @@ const AnimatedSvg = ({ src, className, onScriptError }: IAnimatedSvgProps) => {
 
     setContent({ svg: '', script: '' });
 
-    fetch(src, { signal: controller.signal })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`Failed to load SVG (${response.status})`);
-        }
+    const timer = window.setTimeout(() => {
+      fetch(src, { signal: controller.signal })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`Failed to load SVG (${response.status})`);
+          }
 
-        return response.text();
-      })
-      .then(raw => {
-        if (!controller.signal.aborted) {
-          setContent(parseSvg(raw));
-        }
-      })
-      .catch(error => {
-        if (controller.signal.aborted) return;
+          return response.text();
+        })
+        .then(raw => {
+          if (!controller.signal.aborted) {
+            setContent(parseSvg(raw));
+          }
+        })
+        .catch(error => {
+          if (controller.signal.aborted) return;
 
-        console.error('AnimatedSvg fetch error:', error);
-      });
+          console.error('AnimatedSvg fetch error:', error);
+        });
+    }, SCRIPT_HOOK_DELAY);
 
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [src]);
 
   // Execute SVG JavaScript after inserting its markup.
@@ -153,7 +159,21 @@ const AnimatedSvg = ({ src, className, onScriptError }: IAnimatedSvgProps) => {
 
   return (
     <div className={[HOST_CLASS, className].filter(Boolean).join(' ')}>
-      <div ref={containerRef} dangerouslySetInnerHTML={{ __html: content.svg }} />
+      {content.svg ? (
+        <div ref={containerRef} dangerouslySetInnerHTML={{ __html: content.svg }} />
+      ) : (
+        <img
+          src={src}
+          alt=""
+          style={{
+            display: 'block',
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+          }}
+        />
+      )}
     </div>
   );
 };
