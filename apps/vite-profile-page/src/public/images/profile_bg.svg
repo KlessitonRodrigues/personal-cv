@@ -188,12 +188,10 @@
     <rect x="544" y="36" width="174" height="122" rx="12" fill="#263248" stroke="#d8e5f5" stroke-opacity="0.7" stroke-width="1.5" />
     <rect x="551" y="43" width="160" height="108" rx="8" fill="#29344d" />
     <path d="M554 49 H708" stroke="#94dce8" stroke-opacity="0.55" stroke-width="1" />
-    <circle cx="563" cy="57" r="3" fill="#83e2d0" />
-    <text x="573" y="60" fill="#edf5ff" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.2">WORKSPACE / LIVE</text>
-    <text x="558" y="78" fill="#91a4c2" font-family="Arial, sans-serif" font-size="6.5" letter-spacing="1">FOCUS SESSION</text>
-    <text id="live-time" x="558" y="101" fill="#f4f7ff" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.35">08:43:24</text>
-    <text x="646" y="100" fill="#8de2d6" font-family="Arial, sans-serif" font-size="6.2" letter-spacing="0.5">LIVE</text>
-    <text id="live-date" x="558" y="110" fill="#b8c8e1" font-family="Arial, sans-serif" font-size="6.3" letter-spacing="0.35">WED, 02 DEC 2026</text>
+    <circle cx="563" cy="62.5" r="3" fill="#83e2d0" />
+    <text id="live-date" x="573" y="66" fill="#edf5ff" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">WED, 02 DEC 2026</text>
+    <text id="live-time" x="558" y="101" fill="#f4f7ff" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0.35">08:43:24</text>
+    <text x="666" y="100" fill="#8de2d6" font-family="Arial, sans-serif" font-size="6.2" letter-spacing="0.5">LIVE</text>
     <g transform="translate(558 120)">
       <rect width="140" height="5" rx="2.5" fill="#46536d" />
       <rect class="status-progress" width="102" height="5" rx="2.5" fill="#8de2d6" />
