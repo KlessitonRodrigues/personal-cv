@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const HOST_CLASS = 'animated-svg-host';
-const SCRIPT_HOOK_DELAY = 1000;
+const RETRY_DELAY = 3000;
 
 const SCRIPT_TAG = /<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi;
 const SCRIPT_MARKER = /<!--\s*script\s*-->/gi;
@@ -108,15 +108,16 @@ const AnimatedSvg = ({ src, className, onScriptError }: IAnimatedSvgProps) => {
     errorCallbackRef.current = onScriptError;
   }, [onScriptError]);
 
-  // Load SVG after the image is rendered and cached by the browser.
+  // Load the SVG and retry a few seconds later if the fetch fails.
   useEffect(() => {
     if (!src) return;
 
     const controller = new AbortController();
+    let retryTimer: number | undefined;
 
     setContent({ svg: '', script: '' });
 
-    const timer = window.setTimeout(() => {
+    const load = () => {
       fetch(src, { signal: controller.signal })
         .then(response => {
           if (!response.ok) {
@@ -134,12 +135,15 @@ const AnimatedSvg = ({ src, className, onScriptError }: IAnimatedSvgProps) => {
           if (controller.signal.aborted) return;
 
           console.error('AnimatedSvg fetch error:', error);
+          retryTimer = window.setTimeout(load, RETRY_DELAY);
         });
-    }, SCRIPT_HOOK_DELAY);
+    };
+
+    load();
 
     return () => {
-      window.clearTimeout(timer);
       controller.abort();
+      if (retryTimer) window.clearTimeout(retryTimer);
     };
   }, [src]);
 
@@ -159,21 +163,7 @@ const AnimatedSvg = ({ src, className, onScriptError }: IAnimatedSvgProps) => {
 
   return (
     <div className={[HOST_CLASS, className].filter(Boolean).join(' ')}>
-      {content.svg ? (
-        <div ref={containerRef} dangerouslySetInnerHTML={{ __html: content.svg }} />
-      ) : (
-        <img
-          src={src}
-          alt=""
-          style={{
-            display: 'block',
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'center',
-          }}
-        />
-      )}
+      <div ref={containerRef} dangerouslySetInnerHTML={{ __html: content.svg }} />
     </div>
   );
 };
