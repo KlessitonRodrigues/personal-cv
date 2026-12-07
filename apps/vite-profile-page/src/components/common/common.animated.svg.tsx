@@ -1,9 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 
+/**
+ * Creating a new animated SVG
+ *
+ * 1. Add the file under `images` and give the root `<svg>` a unique `id`.
+ * 2. Add CSS animations inside a `<style>` tag placed after an `<!-- ANIMATION_HOOK -->`
+ *    marker. Scope every selector with the root id (e.g. `#my-svg .leaf`) and end the
+ *    block with a `prefers-reduced-motion` override.
+ * 3. Add JS side effects inside a `<script type="application/ecmascript"><![CDATA[ ... ]]></script>`
+ *    tag placed after a `<!-- SCRIPT_HOOK -->` marker. The script runs through
+ *    `new Function`, so it is not a module: no imports/exports or top-level await.
+ * 4. Use the scoped runtime the loader provides:
+ *    - `document` = { getElementById, querySelector, querySelectorAll } (SVG subtree only)
+ *    - `window`   = { setInterval, clearInterval } (timers auto-cleared on unmount)
+ *    - `root`     = the root `<SVGSVGElement>`
+ * 5. For transforms on SVG shapes set `transform-box: fill-box; transform-origin: ...`,
+ *    otherwise rotation/scale happens around the SVG origin (0,0).
+ * 6. Render with `<AnimatedSvg src={mySvg} />`. Hook markers are stripped at runtime and
+ *    the component receives the `animated-svg-host` class on its wrapping element.
+ */
+
 const HOST_CLASS = 'animated-svg-host';
 const RETRY_DELAY = 3000;
 const SCRIPT_TAG = /<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi;
-const SCRIPT_MARKER = /<!--\s*script\s*-->/gi;
+const HOOK_MARKER = /<!--(?:(?!-->)[\s\S])*?(?:SCRIPT_HOOK|ANIMATION_HOOK)(?:(?!-->)[\s\S])*?-->/gi;
 
 type ParsedSvg = {
   svg: string;
@@ -20,7 +40,7 @@ const parseSvg = (raw: string): ParsedSvg => {
   const scripts = [...raw.matchAll(SCRIPT_TAG)].map(([, source]) =>
     source.replace(/^\s*<!\[CDATA\[|\]\]>\s*$/g, '').trim(),
   );
-  const svg = raw.replace(SCRIPT_TAG, '').replace(SCRIPT_MARKER, '').trim();
+  const svg = raw.replace(SCRIPT_TAG, '').replace(HOOK_MARKER, '').trim();
 
   return { svg, script: scripts.filter(Boolean).join('\n') };
 };

@@ -4,14 +4,12 @@
 
 - Be concise, direct, and execution-focused.
 - Avoid unnecessary reasoning, explanations, and repetition.
-- Do not overanalyze simple tasks.
 - Prefer the simplest solution that satisfies the request.
 - Read the README.md file to understand the project scope.
 
 ### Context Management
 
-- Read only files directly related to the task, never scan entire directories unnecessarily.
-- Avoid reading generated files, dependencies, binaries, and build outputs.
+- Read only files directly related to the task.
 - Use targeted searches instead of reading multiple files.
 - Preserve context by summarizing important decisions.
 - Short aswers to reduce token and context usage.
@@ -20,21 +18,23 @@
 
 - For simple tasks, implement immediately.
 - For complex tasks, create a short implementation plan.
-- Ask questions only when essential information is missing.
-- Split task into small steps, on changging multiple files, each file is a new step.
-- After finish all tasks, list changed files and ask to commit changes.
+- Split tasks into small steps. Each file is a new step.
+- After finish all tasks, list changed files
+  - ask to commit changes and update PR description.
 
-### Project Understanding
+### Project
 
 - Identify the framework, language, and conventions.
 - Check nearby implementations, follow existing architecture and coding patterns.
 - Reuse existing utilities, components, and dependencies.
 
-### Development Instructions
+### Development
 
 - File convention: <parent_folder>.<file_name>.ts
-- Commit small changes using "feat/update/fix/refactor/remove: <short_description>"
-- After create a new branch always use **gh cli** to create a draft pull request.
+- New branchs should by default target updated main/master branch.
+- Commit changes using "feat/update/fix/refactor/remove: <short_description>"
+  - Avoid commits on main/master branch.
+- Use **gh cli** to create/update draft pull requests.
 
 ## Code Patterns
 
