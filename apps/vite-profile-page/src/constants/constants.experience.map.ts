@@ -94,10 +94,9 @@ export const experienceMap: Record<ExperienceItemsTypes, ExperienceItem[]> = {
     { name: 'ClickUp', icon: 'clickup' },
   ],
   ai_tools: [
-    { name: 'Copilot', icon: 'copilot' },
-    { name: 'Claude', icon: 'claude' },
-    { name: 'AWS Bedrock', icon: 'aws' },
     { name: 'Open Code', icon: 'openCode' },
-    { name: 'DeepSeek', icon: 'deepseek' },
+    { name: 'Claude Code', icon: 'claude' },
+    { name: 'Codex', icon: 'openAI' },
+    { name: 'AWS Bedrock', icon: 'aws' },
   ],
 };
