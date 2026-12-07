@@ -1,4 +1,144 @@
 <svg id="profile-bg" xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="profile-bg-title profile-bg-desc">
+  <!-- AnimatedSvg Component
+    "SCRIPT_HOOK": Code here will run on component side to create js side effects.
+    "ANIMATION_HOOK": <style/> tag to create styles, keyframes and animations.
+    ".animated-svg-host" references to the host element of the svg.
+   -->
+
+  <!-- SCRIPT_HOOK -->
+  <script type="application/ecmascript"><![CDATA[
+    (() => {
+      const byId = (id) => document.getElementById(id);
+      const pad = (value) => String(value).padStart(2, "0");
+      const updateLiveClock = () => {
+        const now = new Date();
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+        const timeNode = byId("live-time");
+        const dateNode = byId("live-date");
+        if (timeNode) timeNode.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+        if (dateNode) {
+          dateNode.textContent = new Intl.DateTimeFormat(undefined, {
+            weekday: "short", day: "2-digit", month: "short", year: "numeric"
+          }).format(now).toUpperCase();
+        }
+        const minuteAngle = (minutes + seconds / 60) * 6;
+        const hourAngle = ((hours % 12) + minutes / 60 + seconds / 3600) * 30;
+        const secondAngle = seconds * 6;
+        const minuteHand = byId("clock-minute");
+        const hourHand = byId("clock-hour");
+        const secondHand = byId("clock-second");
+        if (minuteHand) minuteHand.setAttribute("transform", `rotate(${minuteAngle} 475 73)`);
+        if (hourHand) hourHand.setAttribute("transform", `rotate(${hourAngle} 475 73)`);
+        if (secondHand) secondHand.setAttribute("transform", `rotate(${secondAngle} 475 73)`);
+      };
+      updateLiveClock();
+      window.setInterval(updateLiveClock, 1000);
+    })();
+  ]]></script>
+
+  <!-- ANIMATION_HOOK -->
+  <style>
+    #profile-bg { isolation:isolate; overflow:hidden; }
+    #profile-bg * { vector-effect:non-scaling-stroke; }
+    #profile-bg .clock-hour, #profile-bg .clock-minute, #profile-bg #clock-second { animation:none; }
+    #profile-bg .plant-leaves { transform-box:fill-box; transform-origin:bottom center; animation:leafSway 5.8s ease-in-out infinite alternate; }
+    #profile-bg .plant-leaves-2 { animation-duration:7s; animation-delay:-2s; }
+    #profile-bg .light-beam { animation:beamPulse 8s ease-in-out infinite; }
+    #profile-bg .lamp-glow, #profile-bg .lamp-halo { transform-box:fill-box; transform-origin:center; }
+    #profile-bg .lamp-glow { animation:lampGlow 3.4s ease-in-out infinite; }
+    #profile-bg .lamp-halo { animation:lampHalo 3.4s ease-in-out infinite; }
+    #profile-bg .lamp-light { animation:lampLight 3.4s ease-in-out infinite; }
+    #profile-bg .screen-glare { animation:glare 5.5s ease-in-out infinite; }
+    #profile-bg .screen-focus { animation:focusSweep 4.8s ease-in-out infinite; }
+    #profile-bg .screen-sweep { animation:screenSweep 6.5s ease-in-out infinite; }
+    #profile-bg .screen-live-dot, #profile-bg .screen-build-dot, #profile-bg .terminal-ready { animation:screenPulse 1.8s ease-in-out infinite; }
+    #profile-bg .screen-meter { transform-box:fill-box; transform-origin:left center; animation:meterPulse 3.4s ease-in-out infinite; }
+    #profile-bg .meter-2 { animation-delay:-1.2s; }
+    #profile-bg .screen-wave { stroke-dasharray:48; stroke-dashoffset:48; animation:waveDraw 3.4s ease-in-out infinite; }
+    #profile-bg .screen-bar { transform-box:fill-box; transform-origin:center bottom; animation:barBounce 1.7s ease-in-out infinite alternate; }
+    #profile-bg .bar-2 { animation-delay:-.25s; } #profile-bg .bar-3 { animation-delay:-.5s; }
+    #profile-bg .bar-4 { animation-delay:-.75s; } #profile-bg .bar-5 { animation-delay:-1s; }
+    #profile-bg .bar-6 { animation-delay:-1.25s; }
+    #profile-bg .steam { transform-box:fill-box; transform-origin:center bottom; opacity:0; animation:steam 3.8s ease-in-out infinite; }
+    #profile-bg .steam-2 { animation-delay:1.25s; }
+    #profile-bg .steam-3 { animation-delay:2.5s; }
+    #profile-bg .dust-dot { animation:particleDrift 9s ease-in-out infinite; animation-delay:var(--delay,0s); opacity:0; }
+    #profile-bg .code-line { transform-box:fill-box; transform-origin:left center; animation:codeType 3.8s ease-in-out infinite; }
+    #profile-bg .code-line-2 { animation-delay:.16s; } #profile-bg .code-line-3 { animation-delay:.32s; }
+    #profile-bg .code-line-4 { animation-delay:.48s; } #profile-bg .code-line-5 { animation-delay:.64s; }
+    #profile-bg .code-line-6 { animation-delay:.8s; } #profile-bg .code-line-7 { animation-delay:.96s; }
+    #profile-bg .code-line-8 { animation-delay:1.12s; } #profile-bg .code-line-9 { animation-delay:1.28s; }
+    #profile-bg .code-line-10 { animation-delay:1.44s; } #profile-bg .code-line-11 { animation-delay:1.6s; }
+    #profile-bg .code-line-12 { animation-delay:1.76s; } #profile-bg .code-line-13 { animation-delay:1.92s; }
+    #profile-bg .screen-cursor { animation:cursorBlink 1.1s steps(1,end) infinite; }
+    #profile-bg .screen-scan { transform-box:fill-box; animation:scan 5.8s linear infinite; }
+    #profile-bg .key { animation:keyPress 2.4s ease-in-out infinite; }
+    #profile-bg .key-2 { animation-delay:.12s; } #profile-bg .key-3 { animation-delay:.24s; }
+    #profile-bg .key-4 { animation-delay:.36s; } #profile-bg .key-5 { animation-delay:.48s; }
+    #profile-bg .key-6 { animation-delay:.6s; } #profile-bg .key-7 { animation-delay:.72s; }
+    #profile-bg .key-8 { animation-delay:.84s; } #profile-bg .key-9 { animation-delay:.96s; }
+    #profile-bg .key-10 { animation-delay:1.08s; } #profile-bg .key-11 { animation-delay:1.2s; }
+    #profile-bg .window-sky { animation:skyTint 14s ease-in-out infinite; }
+    #profile-bg .sun-glow { transform-box:fill-box; transform-origin:center; animation:sunPulse 7s ease-in-out infinite; }
+    #profile-bg .cloud { animation:cloudDrift 34s ease-in-out infinite alternate; }
+    #profile-bg .cloud-2 { animation-duration:42s; animation-delay:-11s; }
+    #profile-bg .cloud-3 { animation-duration:50s; animation-delay:-19s; }
+    #profile-bg .bird { animation:birdFly 22s ease-in-out infinite alternate; }
+    #profile-bg .bird-2 { animation-duration:28s; animation-delay:-8s; }
+    #profile-bg .bird-3 { animation-duration:32s; animation-delay:-14s; }
+    #profile-bg .window-shimmer { animation:shimmer 8s ease-in-out infinite; }
+    #profile-bg .chalk-title { animation:chalkGlow 6s ease-in-out infinite; }
+    #profile-bg .chalk-line { stroke-dasharray:1; stroke-dashoffset:1; animation:chalkDraw 8s ease-in-out infinite; }
+    #profile-bg .chalk-point { transform-box:fill-box; transform-origin:center; opacity:0; animation:chalkPoint 3.2s ease-in-out infinite; }
+    #profile-bg .chalk-point-2 { animation-delay:.4s; } #profile-bg .chalk-point-3 { animation-delay:.8s; }
+    #profile-bg .chalk-point-4 { animation-delay:1.2s; } #profile-bg .chalk-point-5 { animation-delay:1.6s; }
+    #profile-bg .chalk-point-6 { animation-delay:2s; } #profile-bg .chalk-point-7 { animation-delay:2.4s; }
+    #profile-bg .floating-panel { transform-box:fill-box; transform-origin:center; animation:panelFloat 7s ease-in-out infinite; }
+    #profile-bg .status-progress { transform-box:fill-box; transform-origin:left center; animation:progressPulse 5s ease-in-out infinite; }
+    #profile-bg .status-indicators circle { animation:statusBlink 3s ease-in-out infinite; }
+    #profile-bg .status-indicators circle:nth-child(2) { animation-delay:.55s; }
+    #profile-bg .status-indicators circle:nth-child(3) { animation-delay:1.1s; }
+    #profile-bg .panel-sheen { animation:panelSheen 8s ease-in-out infinite; }
+    #profile-bg .art-orbit { transform-box:fill-box; transform-origin:center; animation:orbit 18s linear infinite; }
+    @keyframes clockSpin { to {transform:rotate(360deg)} }
+    @keyframes leafSway { from {transform:rotate(-2deg)} to {transform:rotate(2.4deg)} }
+    @keyframes beamPulse { 0%,100% {opacity:.3} 50% {opacity:.58} }
+    @keyframes lampGlow { 0%,100% {opacity:.58;transform:scale(.92)} 50% {opacity:.95;transform:scale(1.12)} }
+    @keyframes lampHalo { 0%,100% {opacity:.2;transform:scale(.92)} 50% {opacity:.48;transform:scale(1.1)} }
+    @keyframes lampLight { 0%,100% {opacity:.1} 50% {opacity:.27} }
+    @keyframes glare { 0%,100% {opacity:.04} 50% {opacity:.2} }
+    @keyframes steam { 0% {opacity:0;transform:translateY(5px) scale(.85)} 30% {opacity:.55} 70% {opacity:.3} 100% {opacity:0;transform:translateY(-20px) scale(1.1)} }
+    @keyframes particleDrift { 0% {opacity:0;transform:translate(0,0)} 20% {opacity:.55} 75% {opacity:.42} 100% {opacity:0;transform:translate(13px,-27px)} }
+    @keyframes codePulse { 0%,100% {opacity:.28} 50% {opacity:.88} }
+    @keyframes codeType { 0%,12% {opacity:.25;transform:scaleX(.45)} 38%,76% {opacity:.95;transform:scaleX(1)} 100% {opacity:.42;transform:scaleX(.82)} }
+    @keyframes focusSweep { 0%,100% {opacity:.04;transform:translateY(0)} 48% {opacity:.2;transform:translateY(18px)} }
+    @keyframes screenSweep { 0% {transform:translateX(-35px);opacity:0} 18% {opacity:.55} 72% {opacity:.32} 100% {transform:translateX(175px);opacity:0} }
+    @keyframes screenPulse { 0%,100% {opacity:.45} 50% {opacity:1} }
+    @keyframes meterPulse { 0%,100% {transform:scaleX(.7);opacity:.7} 50% {transform:scaleX(1);opacity:1} }
+    @keyframes waveDraw { 0%,10% {stroke-dashoffset:48;opacity:.2} 60%,90% {stroke-dashoffset:0;opacity:1} 100% {stroke-dashoffset:-48;opacity:.2} }
+    @keyframes barBounce { from {transform:scaleY(.45);opacity:.55} to {transform:scaleY(1);opacity:1} }
+    @keyframes cursorBlink { 0%,49% {opacity:1} 50%,100% {opacity:0} }
+    @keyframes scan { 0% {transform:translateY(0);opacity:0} 10%,90% {opacity:.36} 100% {transform:translateY(96px);opacity:0} }
+    @keyframes keyPress { 0%,100% {opacity:.32} 40% {opacity:.92} 60% {opacity:.62} }
+    @keyframes skyTint { 0%,100% {opacity:.16} 50% {opacity:.31} }
+    @keyframes sunPulse { 0%,100% {opacity:.42;transform:scale(.95)} 50% {opacity:.8;transform:scale(1.08)} }
+    @keyframes cloudDrift { from {transform:translateX(-10px)} to {transform:translateX(18px)} }
+    @keyframes birdFly { from {transform:translate(-8px,2px)} to {transform:translate(18px,-7px)} }
+    @keyframes shimmer { 0%,100% {opacity:.06;transform:translateX(0)} 50% {opacity:.2;transform:translateX(18px)} }
+    @keyframes chalkGlow { 0%,100% {opacity:.72} 50% {opacity:1} }
+    @keyframes chalkDraw { 0% {stroke-dashoffset:1;opacity:.35} 20%,85% {stroke-dashoffset:0;opacity:1} 100% {stroke-dashoffset:0;opacity:.4} }
+    @keyframes chalkPoint { 0%,100% {opacity:.35;transform:scale(.72)} 50% {opacity:1;transform:scale(1.2)} }
+    @keyframes panelFloat { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-3px)} }
+    @keyframes progressPulse { 0%,100% {transform:scaleX(.9);opacity:.8} 50% {transform:scaleX(1);opacity:1} }
+    @keyframes statusBlink { 0%,100% {opacity:.5} 50% {opacity:1} }
+    @keyframes panelSheen { 0%,100% {opacity:.02;transform:translateX(-4px)} 50% {opacity:.09;transform:translateX(8px)} }
+    @keyframes orbit { to {transform:rotate(360deg)} }
+    @media (prefers-reduced-motion:reduce) {
+      #profile-bg, #profile-bg * { animation:none !important; transition:none !important; }
+    }
+  </style>
   <title id="profile-bg-title">Creative office workspace</title>
   <desc id="profile-bg-desc">Editable vector illustration of a modern office with a desk, computer, chair, chalkboard and coffee station.</desc>
   <defs>
@@ -504,139 +644,4 @@
   </g>
 
   <rect width="1400" height="560" fill="url(#vignette)" pointer-events="none" />
-
-  <style>
-    #profile-bg { isolation:isolate; overflow:hidden; }
-    #profile-bg * { vector-effect:non-scaling-stroke; }
-    #profile-bg .clock-hour, #profile-bg .clock-minute, #profile-bg #clock-second { animation:none; }
-    #profile-bg .plant-leaves { transform-box:fill-box; transform-origin:bottom center; animation:leafSway 5.8s ease-in-out infinite alternate; }
-    #profile-bg .plant-leaves-2 { animation-duration:7s; animation-delay:-2s; }
-    #profile-bg .light-beam { animation:beamPulse 8s ease-in-out infinite; }
-    #profile-bg .lamp-glow, #profile-bg .lamp-halo { transform-box:fill-box; transform-origin:center; }
-    #profile-bg .lamp-glow { animation:lampGlow 3.4s ease-in-out infinite; }
-    #profile-bg .lamp-halo { animation:lampHalo 3.4s ease-in-out infinite; }
-    #profile-bg .lamp-light { animation:lampLight 3.4s ease-in-out infinite; }
-    #profile-bg .screen-glare { animation:glare 5.5s ease-in-out infinite; }
-    #profile-bg .screen-focus { animation:focusSweep 4.8s ease-in-out infinite; }
-    #profile-bg .screen-sweep { animation:screenSweep 6.5s ease-in-out infinite; }
-    #profile-bg .screen-live-dot, #profile-bg .screen-build-dot, #profile-bg .terminal-ready { animation:screenPulse 1.8s ease-in-out infinite; }
-    #profile-bg .screen-meter { transform-box:fill-box; transform-origin:left center; animation:meterPulse 3.4s ease-in-out infinite; }
-    #profile-bg .meter-2 { animation-delay:-1.2s; }
-    #profile-bg .screen-wave { stroke-dasharray:48; stroke-dashoffset:48; animation:waveDraw 3.4s ease-in-out infinite; }
-    #profile-bg .screen-bar { transform-box:fill-box; transform-origin:center bottom; animation:barBounce 1.7s ease-in-out infinite alternate; }
-    #profile-bg .bar-2 { animation-delay:-.25s; } #profile-bg .bar-3 { animation-delay:-.5s; }
-    #profile-bg .bar-4 { animation-delay:-.75s; } #profile-bg .bar-5 { animation-delay:-1s; }
-    #profile-bg .bar-6 { animation-delay:-1.25s; }
-    #profile-bg .steam { transform-box:fill-box; transform-origin:center bottom; opacity:0; animation:steam 3.8s ease-in-out infinite; }
-    #profile-bg .steam-2 { animation-delay:1.25s; }
-    #profile-bg .steam-3 { animation-delay:2.5s; }
-    #profile-bg .dust-dot { animation:particleDrift 9s ease-in-out infinite; animation-delay:var(--delay,0s); opacity:0; }
-    #profile-bg .code-line { transform-box:fill-box; transform-origin:left center; animation:codeType 3.8s ease-in-out infinite; }
-    #profile-bg .code-line-2 { animation-delay:.16s; } #profile-bg .code-line-3 { animation-delay:.32s; }
-    #profile-bg .code-line-4 { animation-delay:.48s; } #profile-bg .code-line-5 { animation-delay:.64s; }
-    #profile-bg .code-line-6 { animation-delay:.8s; } #profile-bg .code-line-7 { animation-delay:.96s; }
-    #profile-bg .code-line-8 { animation-delay:1.12s; } #profile-bg .code-line-9 { animation-delay:1.28s; }
-    #profile-bg .code-line-10 { animation-delay:1.44s; } #profile-bg .code-line-11 { animation-delay:1.6s; }
-    #profile-bg .code-line-12 { animation-delay:1.76s; } #profile-bg .code-line-13 { animation-delay:1.92s; }
-    #profile-bg .screen-cursor { animation:cursorBlink 1.1s steps(1,end) infinite; }
-    #profile-bg .screen-scan { transform-box:fill-box; animation:scan 5.8s linear infinite; }
-    #profile-bg .key { animation:keyPress 2.4s ease-in-out infinite; }
-    #profile-bg .key-2 { animation-delay:.12s; } #profile-bg .key-3 { animation-delay:.24s; }
-    #profile-bg .key-4 { animation-delay:.36s; } #profile-bg .key-5 { animation-delay:.48s; }
-    #profile-bg .key-6 { animation-delay:.6s; } #profile-bg .key-7 { animation-delay:.72s; }
-    #profile-bg .key-8 { animation-delay:.84s; } #profile-bg .key-9 { animation-delay:.96s; }
-    #profile-bg .key-10 { animation-delay:1.08s; } #profile-bg .key-11 { animation-delay:1.2s; }
-    #profile-bg .window-sky { animation:skyTint 14s ease-in-out infinite; }
-    #profile-bg .sun-glow { transform-box:fill-box; transform-origin:center; animation:sunPulse 7s ease-in-out infinite; }
-    #profile-bg .cloud { animation:cloudDrift 34s ease-in-out infinite alternate; }
-    #profile-bg .cloud-2 { animation-duration:42s; animation-delay:-11s; }
-    #profile-bg .cloud-3 { animation-duration:50s; animation-delay:-19s; }
-    #profile-bg .bird { animation:birdFly 22s ease-in-out infinite alternate; }
-    #profile-bg .bird-2 { animation-duration:28s; animation-delay:-8s; }
-    #profile-bg .bird-3 { animation-duration:32s; animation-delay:-14s; }
-    #profile-bg .window-shimmer { animation:shimmer 8s ease-in-out infinite; }
-    #profile-bg .chalk-title { animation:chalkGlow 6s ease-in-out infinite; }
-    #profile-bg .chalk-line { stroke-dasharray:1; stroke-dashoffset:1; animation:chalkDraw 8s ease-in-out infinite; }
-    #profile-bg .chalk-point { transform-box:fill-box; transform-origin:center; opacity:0; animation:chalkPoint 3.2s ease-in-out infinite; }
-    #profile-bg .chalk-point-2 { animation-delay:.4s; } #profile-bg .chalk-point-3 { animation-delay:.8s; }
-    #profile-bg .chalk-point-4 { animation-delay:1.2s; } #profile-bg .chalk-point-5 { animation-delay:1.6s; }
-    #profile-bg .chalk-point-6 { animation-delay:2s; } #profile-bg .chalk-point-7 { animation-delay:2.4s; }
-    #profile-bg .floating-panel { transform-box:fill-box; transform-origin:center; animation:panelFloat 7s ease-in-out infinite; }
-    #profile-bg .status-progress { transform-box:fill-box; transform-origin:left center; animation:progressPulse 5s ease-in-out infinite; }
-    #profile-bg .status-indicators circle { animation:statusBlink 3s ease-in-out infinite; }
-    #profile-bg .status-indicators circle:nth-child(2) { animation-delay:.55s; }
-    #profile-bg .status-indicators circle:nth-child(3) { animation-delay:1.1s; }
-    #profile-bg .panel-sheen { animation:panelSheen 8s ease-in-out infinite; }
-    #profile-bg .art-orbit { transform-box:fill-box; transform-origin:center; animation:orbit 18s linear infinite; }
-    @keyframes clockSpin { to {transform:rotate(360deg)} }
-    @keyframes leafSway { from {transform:rotate(-2deg)} to {transform:rotate(2.4deg)} }
-    @keyframes beamPulse { 0%,100% {opacity:.3} 50% {opacity:.58} }
-    @keyframes lampGlow { 0%,100% {opacity:.58;transform:scale(.92)} 50% {opacity:.95;transform:scale(1.12)} }
-    @keyframes lampHalo { 0%,100% {opacity:.2;transform:scale(.92)} 50% {opacity:.48;transform:scale(1.1)} }
-    @keyframes lampLight { 0%,100% {opacity:.1} 50% {opacity:.27} }
-    @keyframes glare { 0%,100% {opacity:.04} 50% {opacity:.2} }
-    @keyframes steam { 0% {opacity:0;transform:translateY(5px) scale(.85)} 30% {opacity:.55} 70% {opacity:.3} 100% {opacity:0;transform:translateY(-20px) scale(1.1)} }
-    @keyframes particleDrift { 0% {opacity:0;transform:translate(0,0)} 20% {opacity:.55} 75% {opacity:.42} 100% {opacity:0;transform:translate(13px,-27px)} }
-    @keyframes codePulse { 0%,100% {opacity:.28} 50% {opacity:.88} }
-    @keyframes codeType { 0%,12% {opacity:.25;transform:scaleX(.45)} 38%,76% {opacity:.95;transform:scaleX(1)} 100% {opacity:.42;transform:scaleX(.82)} }
-    @keyframes focusSweep { 0%,100% {opacity:.04;transform:translateY(0)} 48% {opacity:.2;transform:translateY(18px)} }
-    @keyframes screenSweep { 0% {transform:translateX(-35px);opacity:0} 18% {opacity:.55} 72% {opacity:.32} 100% {transform:translateX(175px);opacity:0} }
-    @keyframes screenPulse { 0%,100% {opacity:.45} 50% {opacity:1} }
-    @keyframes meterPulse { 0%,100% {transform:scaleX(.7);opacity:.7} 50% {transform:scaleX(1);opacity:1} }
-    @keyframes waveDraw { 0%,10% {stroke-dashoffset:48;opacity:.2} 60%,90% {stroke-dashoffset:0;opacity:1} 100% {stroke-dashoffset:-48;opacity:.2} }
-    @keyframes barBounce { from {transform:scaleY(.45);opacity:.55} to {transform:scaleY(1);opacity:1} }
-    @keyframes cursorBlink { 0%,49% {opacity:1} 50%,100% {opacity:0} }
-    @keyframes scan { 0% {transform:translateY(0);opacity:0} 10%,90% {opacity:.36} 100% {transform:translateY(96px);opacity:0} }
-    @keyframes keyPress { 0%,100% {opacity:.32} 40% {opacity:.92} 60% {opacity:.62} }
-    @keyframes skyTint { 0%,100% {opacity:.16} 50% {opacity:.31} }
-    @keyframes sunPulse { 0%,100% {opacity:.42;transform:scale(.95)} 50% {opacity:.8;transform:scale(1.08)} }
-    @keyframes cloudDrift { from {transform:translateX(-10px)} to {transform:translateX(18px)} }
-    @keyframes birdFly { from {transform:translate(-8px,2px)} to {transform:translate(18px,-7px)} }
-    @keyframes shimmer { 0%,100% {opacity:.06;transform:translateX(0)} 50% {opacity:.2;transform:translateX(18px)} }
-    @keyframes chalkGlow { 0%,100% {opacity:.72} 50% {opacity:1} }
-    @keyframes chalkDraw { 0% {stroke-dashoffset:1;opacity:.35} 20%,85% {stroke-dashoffset:0;opacity:1} 100% {stroke-dashoffset:0;opacity:.4} }
-    @keyframes chalkPoint { 0%,100% {opacity:.35;transform:scale(.72)} 50% {opacity:1;transform:scale(1.2)} }
-    @keyframes panelFloat { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-3px)} }
-    @keyframes progressPulse { 0%,100% {transform:scaleX(.9);opacity:.8} 50% {transform:scaleX(1);opacity:1} }
-    @keyframes statusBlink { 0%,100% {opacity:.5} 50% {opacity:1} }
-    @keyframes panelSheen { 0%,100% {opacity:.02;transform:translateX(-4px)} 50% {opacity:.09;transform:translateX(8px)} }
-    @keyframes orbit { to {transform:rotate(360deg)} }
-    @media (prefers-reduced-motion:reduce) {
-      #profile-bg, #profile-bg * { animation:none !important; transition:none !important; }
-    }
-  </style>
-
-  <!-- script -->
-  <script type="application/ecmascript"><![CDATA[
-    (() => {
-      const byId = (id) => document.getElementById(id);
-      const pad = (value) => String(value).padStart(2, "0");
-      const updateLiveClock = () => {
-        const now = new Date();
-        const hours = now.getHours();
-        const minutes = now.getMinutes();
-        const seconds = now.getSeconds();
-        const timeNode = byId("live-time");
-        const dateNode = byId("live-date");
-        if (timeNode) timeNode.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-        if (dateNode) {
-          dateNode.textContent = new Intl.DateTimeFormat(undefined, {
-            weekday: "short", day: "2-digit", month: "short", year: "numeric"
-          }).format(now).toUpperCase();
-        }
-        const minuteAngle = (minutes + seconds / 60) * 6;
-        const hourAngle = ((hours % 12) + minutes / 60 + seconds / 3600) * 30;
-        const secondAngle = seconds * 6;
-        const minuteHand = byId("clock-minute");
-        const hourHand = byId("clock-hour");
-        const secondHand = byId("clock-second");
-        if (minuteHand) minuteHand.setAttribute("transform", `rotate(${minuteAngle} 475 73)`);
-        if (hourHand) hourHand.setAttribute("transform", `rotate(${hourAngle} 475 73)`);
-        if (secondHand) secondHand.setAttribute("transform", `rotate(${secondAngle} 475 73)`);
-      };
-      updateLiveClock();
-      window.setInterval(updateLiveClock, 1000);
-    })();
-  ]]></script>
-
 </svg>
