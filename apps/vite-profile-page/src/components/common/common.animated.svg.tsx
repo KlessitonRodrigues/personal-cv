@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 /**
  * Creating a new animated SVG
  *
- * 1. Add the file under `src/public/images` and give the root `<svg>` a unique `id`.
+ * 1. Add the file under `images` and give the root `<svg>` a unique `id`.
  * 2. Add CSS animations inside a `<style>` tag placed after an `<!-- ANIMATION_HOOK -->`
  *    marker. Scope every selector with the root id (e.g. `#my-svg .leaf`) and end the
  *    block with a `prefers-reduced-motion` override.
