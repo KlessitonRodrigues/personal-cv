@@ -11,23 +11,28 @@ This is a [Yarn (v1) workspaces](https://classic.yarnpkg.com/en/docs/workspaces/
 ```
 .
 ├── apps/
-│   ├── vite-profile-page/     # Web app (React + Vite)
-│   └── expo-profile-app/      # Mobile wrapper (Expo + WebView)
+│   └── vite-profile-page/         # Web app (React + Vite)
 └── services/
-    └── aws-vitejs-deploy/ # Infra-as-code (AWS CDK, S3 + CloudFront)
+    ├── aws-vitejs-deploy/         # Infra-as-code (AWS CDK, S3 + CloudFront)
+    ├── aws-website-translator/    # i18n translation generator (AWS Bedrock)
+    └── expo-webview-release/      # Mobile wrapper (Expo + WebView)
 ```
 
 | Workspace | Description | Stack |
 | --- | --- | --- |
 | [`apps/vite-profile-page`](./apps/vite-profile-page) | The CV/profile website | React 19, TypeScript, Vite, styled-components |
-| [`apps/expo-profile-app`](./apps/expo-profile-app) | Mobile app that wraps the website in a WebView | Expo, React Native |
 | [`services/aws-vitejs-deploy`](./services/aws-vitejs-deploy) | Deploys the built website to AWS | AWS CDK (S3 + CloudFront) |
+| [`services/aws-website-translator`](./services/aws-website-translator) | Generates translated i18n content | TypeScript, AWS Bedrock |
+| [`services/expo-webview-release`](./services/expo-webview-release) | Mobile app that wraps the website in a WebView | Expo, React Native |
+
+The services under `services/` are Git submodules.
 
 ## 🚀 Getting Started
 
-Requires Node.js and Yarn `1.22.22` (see `packageManager` in `package.json`).
+Requires Node.js (CI uses Node 24) and Yarn `1.22.22` (see `packageManager` in `package.json`).
 
 ```bash
+git submodule update --init --recursive
 yarn install
 ```
 
@@ -49,32 +54,41 @@ yarn workspace @apps/vite-profile-page dev
 ## 🌐 Web App — `apps/vite-profile-page`
 
 ```bash
-yarn workspace @apps/vite-profile-page dev       # start dev server (vite --host)
-yarn workspace @apps/vite-profile-page build      # production build (+ image compression)
-yarn workspace @apps/vite-profile-page preview    # preview the production build
-yarn workspace @apps/vite-profile-page format     # format source with Prettier
+yarn workspace @apps/vite-profile-page dev                  # start dev server (vite --host)
+yarn workspace @apps/vite-profile-page build                # production build (+ image compression)
+yarn workspace @apps/vite-profile-page preview              # preview the production build
+yarn workspace @apps/vite-profile-page format               # format source with Prettier
+yarn workspace @apps/vite-profile-page generate:background   # generate background assets
 ```
 
-i18n content lives under `src/public/i18n/` (`en`, `es`, `pt`).
+i18n content lives under `src/public/i18n/` (`en.json`, `es.json`, `pt.json`).
 
-## 📱 Mobile App — `apps/expo-profile-app`
+## 📱 Mobile App — `services/expo-webview-release`
 
-Renders the deployed/local web page inside a React Native WebView.
+Renders the web page inside a React Native WebView.
 
 ```bash
-yarn workspace @apps/expo-profile-app start             # expo start
-yarn workspace @apps/expo-profile-app android            # expo start --android
-yarn workspace @apps/expo-profile-app ios                # expo start --ios
-yarn workspace @apps/expo-profile-app web                # expo start --web
-yarn workspace @apps/expo-profile-app android-build       # EAS build (preview profile)
+yarn workspace @services/expo-webview-release start       # expo start
+yarn workspace @services/expo-webview-release android     # expo start --android
+yarn workspace @services/expo-webview-release ios         # expo start --ios
+yarn workspace @services/expo-webview-release web         # expo start --web
 ```
 
-### Local EAS build (via Docker)
+### Local Android build (via Docker)
 
 ```bash
-yarn workspace @apps/expo-profile-app start-container     # build & start the local EAS builder container
-yarn workspace @apps/expo-profile-app build-container      # run the local EAS build inside the container
-yarn workspace @apps/expo-profile-app stop-container       # stop the container
+yarn workspace @services/expo-webview-release start-container   # build & start the local EAS builder container
+yarn workspace @services/expo-webview-release build:apk         # build the APK inside the container
+yarn workspace @services/expo-webview-release stop-container    # stop the container
+```
+
+## 🌍 Translator — `services/aws-website-translator`
+
+Generates i18n translations for the profile page using AWS Bedrock. Requires AWS credentials with Bedrock access.
+
+```bash
+yarn workspace aws-website-translator translate
+yarn workspace aws-website-translator format
 ```
 
 ## ☁️ Deployment — `services/aws-vitejs-deploy`
@@ -104,7 +118,7 @@ Deploys the built `vite-profile-page` static site to AWS (S3 + CloudFront) using
 
 ### CI/CD
 
-Pushes to `master` trigger [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml), which builds the web app and runs `cdk deploy` automatically using the `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` repository secrets.
+Pushes to `master` trigger [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml), which initializes submodules, installs dependencies, builds the web app and runs `cdk deploy` automatically using the `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` repository secrets. It also filters for changes to `apps/vite-profile-page/src/public/i18n/pt.json` across runs.
 
 ## 🤖 For AI Agents
 
