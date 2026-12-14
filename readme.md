@@ -90,10 +90,10 @@ Deploys the built `vite-profile-page` static site to AWS (S3 + CloudFront) using
 2. Export AWS credentials:
 
    ```bash
-   export AWS_ACCESS_KEY_ID=
-   export AWS_SECRET_ACCESS_KEY=
-   export AWS_DEFAULT_REGION=us-east-1
-   ```
+    export AWS_ACCESS_KEY_ID=
+    export AWS_SECRET_ACCESS_KEY=
+    export AWS_DEFAULT_REGION=us-east-1
+    ```
 
 3. Synthesize / deploy the CDK stack:
 
