@@ -1,0 +1,857 @@
+## Introdução ao Scrum
+
+### Falhas de projeto
+
+> **Por que?**
+
+#### 01. FALHA NA TRIADE
+
+- Custo
+- Prazo
+- Qualidade
+
+#### 02. CUSTO
+
+Por não haver uma estratégia bem definida de gerenciamento
+de projeto de software, ás vezes o custo para entregar
+dentro do prazo mais rápido ou dentro do prazo estabelecido
+aumenta esponecialmente.
+
+#### 03. PRAZO
+
+Principal fator de falha de um projeto, raros projetos
+são entregues dentro do prazo.
+
+#### 04. QUALIDADE
+
+Fator mais comum, a falha do projeto na qualidade ocorrente
+da tentativa de manter a entrega dentro do prazo e dentro
+do custo aceitável.
+Acaretando em uma péssima experiência para o usuário.
+
+#### 05. CLIENTE DISTANTE
+
+A concepção errônea do cliente como vilão do projeto,
+uma vez que a pouca ou quase nenhuma participação
+ativa no projeto gera um distanciamento de opniões
+ao qual acarreta na má qualiade do produto final.
+
+O não atendiemnto das reais necessidades do
+cliente ou uma má expreriência ao usuário final,
+acarreta em insastisfação por parte do cliente e
+problemas futuros.
+
+#### 06. DESENVOLVIMENTO AUTORAL
+
+Ocorre quando o desenvolvimento é realizado com base
+na opnião e visão do desenvolvedor, por achar que detém
+propriedade sobre o produto ou domínio sobre o andamento
+e objetivo do projeto.
+
+#### 07. CÓDIGO SEM TESTE
+
+É comum uma lógica mau implementada ou propícia a falhas
+passe despercebida aos olhos do desenvolvedor, e que
+futuramente ocasione falha no projeto.
+
+Com isso, se torna necessário a refatoração do código,
+e uma vez que já realizado a estimaiva de prazo final
+(deadline), o surgimento de uma nova demanda não prevista
+gera problemas ao ciclo do projeto.
+
+#### 08. ESTIMATIVAS IRREAIS
+
+Ocorre devido a falta de maturidade para avaliar
+e mensurar o tempo que será gasto no desenvolvimento
+do projeto. Ou um estimativa de tempo realizada sem
+o consentimento a equipe de desenvolvimento.
+
+## Manifesto Ágil
+
+#### 1. METODOLOGIAS ÁGEIS
+
+Uma forma de trazer um novo conceito mais efetivo
+de gerênciamento de projetos.
+
+#### 2. HISTÓRIA DO MANIFESTO ÁGIL
+
+- Quando?
+  surgiu em FEV de 2021
+- Onde?
+  (Utah, USA)
+- Quem?
+  em uma reunião com os principais nomes do setor
+  de software.
+- Motivo?
+  insatisfação com os fracassos nos modelos de entrega
+  de software
+
+#### 3. MODELO TRADICIONAL OU CASCATA (WATERFALL)
+
+Muitos projetos da época que se utilizavam do modelo
+tradicional tinha problemas em atender a triade de
+escopo de gerenciamento (Custo, Tempo, Qualidade).
+
+> **Padrões**
+
+#### 4. PADRÕES DO MANIFESTO ÁGIL
+
+##### Foco na Satisfação do Cliente
+
+Entender quais são as necessiades e desejos do cliente,
+para poder focar na SATISFAÇÂO a APROXIMAÇÂO com o
+cliente.
+
+##### Entregas Rápidas
+
+Uma vez que o cliente está arcando com os custos do
+projeto, ficar a espera de um retorno do seu
+investimento pode gerar insatisfação de sua parte,
+pois, ele não tem uma visão da evolução do projeto.
+
+##### Ritmo Constante
+
+Evitar os problemas de falta de engajamento da equipe,
+pois é comum um projeto ser iniciado com engajamento
+máximo e ir perdendo ritmo apartir de certo ponto.
+
+##### Tirar Vantagem das Mudanças
+
+No modelo tradicional realizar mudanças era um
+processo extremante trabalhoso, pois só se era
+percebida a necessidade de uma mudança quando já
+existia toda uma cadeia de funcionaliades que
+dependiam umas das outras.
+
+Com o Ciclo de Entregas e possível administrar as
+mudanças antes de uma implementação final.
+
+Pessoal
+-> Total Integração Entre as Pessoas Envolvidas.
+-> Quebra de Autoritarismo.
+-> Prioridade na Comunicação Pessoal.
+
+> **Valores**
+
+#### 5. VALORES DO MANIFESTO ÁGIL
+
+##### INDÍVIDUOS E INTERAÇÕES MAIS DO QUE PROCESSOS E FERRAMENTAS
+
+Priorizar a comunicação pessoal para gerenciar o
+projeto e utilizar ferramentas de gerenciamento
+de projeto apenas como um complemento.
+
+##### SOFTWARE EM FUNCIONAMENTO MAIS DO QUE DOCUMENTAÇÃO ABRANGENTE
+
+Não é do interesse do cliente saber se o software
+está bem documentado, seu interesse real é a evolução
+e andamento do produto.
+
+##### COLABORAÇÃO COM O CLIENTE MAIS DO QUE NEGOCIAÇÃO DE CONTRATOS.
+
+Priorizar a aproximação e satisfação do cliente
+para torná-lo mais favorável a suguestões.
+
+##### RESPONDER A MUDANÇAS MAIS DO QUE SEGUIR UM PLANO
+
+Dá prioriade a encontrar os motivos de uma mudança e
+como abordá-la, ou invés, de seguir as cegas um plano
+pré estabelecido.
+
+## Scrum
+
+> Abordagem
+
+#### 1. O QUE O SCRUM ABORDA
+
+> Mudanças
+
+- flexibilidade a mudanças
+
+> Fracassos
+
+- Fracasse rápido para ter a solução mais rápido
+- Não desperdiçar tempo lapidando coisas que poderão
+  ser descartadas no futuro
+
+> Respostas
+
+- Descubra novas maneiras de gerar o produto
+
+> Planejamento
+
+- Não adivinhe, planeje!
+
+> Desempenho
+
+- Avaliação periodica da equipe
+
+> Transcedência
+
+- Focar na entrega e no cliente
+- Focar sempre na experiência do usuário
+
+> Autonomia
+
+- Liberdade nas funções dos envolvidos
+
+> Multifuncional
+
+- A diversidade de Skills da equipe
+
+> Quantidade
+
+- Equipes pequenas trabalham mais rápido
+- Equipes maiores tendem a ter problemas de
+  comunicação
+
+> Tempo
+
+- Cerimônias timeboxed
+
+> Entregas
+
+- Fazer pela metade não é fazer
+- funcionalidades incompletas não agregam
+  ao cliente.
+
+> Reuniões
+
+- Reuniões desnecessárias são um cancer para
+  o projeto
+
+## Papéis
+
+#### 2. QUEM É O PRODUCT OWNER (P.O.)?
+
+> Dono do Projeto
+
+- A ponte entre:
+
+- Scrum master / Equipe de Desenvolvimento
+- Stakeholders (pessoas que vão utilizar o produto)
+
+- Stakeholders <-- Product Owner --> Eq. Desenv.
+
+> Conhecimento do Negócio
+
+- Profundo Conhecimento do Negócio
+- Conhece as espectativas do cliente
+
+> Autoridade
+
+- Autoridade sobre o que é necessário ao produto
+
+> Habilidade com pessoas
+
+- boa capacidade de comunicação
+
+> Responsabilidade
+
+- de asegurar a qualidade do produto final
+
+#### 3. RESPONSABILIDADE DO P.O.
+
+> Definir critérios de aceitação
+
+- evitar as espectativas do usuário em
+  um produto utopico
+
+> Participação no Planejamento
+
+- definição de Prazo/Entregas/Possibilidades
+
+> Colaborar com a equipe de Desenvolvimento
+
+- fornecer informações detalhadas de como esse
+  produto pode ser desenvolvido
+
+> Colaborar com o restante da empresa
+
+- fornecer relatórios de custos/prazos
+
+> Grooming do Product Backlog
+
+- Refinamento dos requisitos realizados pelo cliente
+
+### 4. RESPONSABILIDADE DO SCRUM MASTER
+
+> Coach
+
+- Aplicar e orientar a equipe sobre as requisições do
+  scrum de forma efetiva
+
+> Líder servidor
+
+- O scrum master não é chefe
+- Colabora com a equipe
+
+> Autoridade no processo
+
+- Por que conhece todos os processos evolutivos do scrum
+
+> Escudo contra interferência
+
+- Mantém a moral da equipe em alta
+- Protege a equipe de problemas corporativos
+- Protege a equipe de problemas com o cliente
+  não relacionados ao projeto
+
+> Removedor de Impediemento
+
+- Colaborar na solução de problemas que imterrompam o
+  desenvolvimento contínuo do projeto
+
+> Agente de mudança
+
+- Mantém o time atualizado quanto as práticas mais
+  atuais e efetivas de gerenciamento de projeto
+
+#### 5. O QUE O SCRUM MASTER NÃO É?
+
+- Não é chefe
+- Não é Gerente de projeto
+- Não delega tarefa
+- Não diz como deve ser feito (exceto quanto ao scrum)
+- Não força o time
+
+#### 6. DEV TEAM E SCRUM TEAM
+
+> Dev Team
+
+- Tamanho específico (geralmente entre 3 a 7)
+- evitar dificuldade de comunicação
+- evitar dificuldade de tomada de dicisão
+
+> Multifuncional
+
+- Ao menos uma pessoa que seja hábel em cada área
+  do desenvolvimento (back, front, testes, UX, etc..)
+
+> Auto-Organizado
+
+- Ter liberdade para se organzar e definir o seu
+  fluxo de trabalho
+- não existe um chefe
+
+> Comunicação
+
+- ter comunicação diária
+- para manter a transparência de necessidades
+  e dificuldades de cada menbro da equipe
+
+> Scrum Team
+
+- Product Owner
+- Scrum Master
+- Scrum Dev Team
+
+## Life Cycle
+
+#### 1. CICLO DE VIDA SCRUM
+
+Stakeholders <-> Product Owner -> Product Backlog
+|
+Dev Team <-> Sprint Planning
+|
+Sprint Backlog
+|
+Sprint -> Daily Scrum <-> Scrum Master/ Dev Team
+|
+|-^
+Incremento
+|
+Sprint Review
+|
+Sprint Retrospective
+
+## Backlog
+
+#### 1. PRODUCT BACKLOG
+
+- Resultado de uma série de reuniões com o
+  stakeholders para levantamento dos requisitos
+
+Stakeholders <--> Product Owner\* -> Product Backlog
+
+- Em caso de requisitos técnicos o Product Owner
+  pode pedir auxílio para o Dev Team, principalmente
+  a especialistas em (prótotipo, UX)
+
+* Quando?
+  Após a reunião de levantamento com os stakeholders
+* Quem?
+  P.O. (mas pode haver colaborações)
+* Como?
+  Levantar features (definindo valor de entrega a cada uma)
+* Motivo?
+  Mensurar as necessidades no cliente e gerar a visão
+  do produto
+
+#### 2. PRODUCT BACKLOG PRIORIZADO
+
+> Product Backlog Refinement
+
+- estabelecer uma lista de features do sistema
+- análisar e julgar quais destas features são
+  auto dependentes
+- análisar quais são as dependencias de uma
+  determinada feature
+- alencar de forma prioritaria as features mais
+  importantes para o cliente ou que sejam
+  pré-requisitos de outras features.
+
+## Sprint Planning
+
+#### 1. SPRINT PLANNING (cerimônia)
+
+Product Backlog -> Sprint Planning
+
+> Time-Boxed
+
+- duração total de 8 horas, é dividida em duas partes.
+
+> PRIMEIRA PARTE (4h)
+
+Product Owner <--> (Dev Team - Scrum Master) -> Sprint Backlog
+
+> O P.O. apresenta a Product Backlog
+
+- são discutidos todos os requisitos e funcionalidades
+  levantadas.
+- o Dev Team pode re-alencar as prioridades ou questionar
+  dependências e dúvidas.
+- as primeiras 4h resultam na Sprint Backlog
+
+> SEGUNDA PARTE (4h)
+
+Dev Team <--> Sprint Backlog
+
+- Análise Técnica da Sprint Backlog.
+- Definição de Tecnologias, Arquitetura, divisão de
+  equipes, etc.
+- Scrum Master e P.O. auxiliam.
+- Limite de 4 horas, mas pode ser encerrada antes.
+
+## Sprint Backlog
+
+#### 1. SPRINT BACKLOG (Artefato)
+
+Sprint Planning -> Spring Backlog
+
+- lista de requisitos e funcionalidades ligada ao story\*
+
+story: lista das funcionalidades de forma
+detalhada (passo a passo) e priorizada, com
+estimativas de prazo para desenvolvimento.
+
+#### Sprint
+
+#### 1. SPRINT
+
+Sprint Backlog -> Sprint
+
+> TIME-BOXED
+
+- de 1 até no máximo 4 semanas
+
+> Iterativa
+
+- Repetição das sprints se dá até entrega do
+  produto final
+
+> Incremental
+
+- A cada iteração sempre há uma nova adição ao
+  produto
+
+> MVP
+
+- Produto Mínimo Viável
+
+#### 2. PROCESSO ITERATIVO E INCREMENTAL
+
+Dev-Team -> Sprint 1
+|
+Retrospective -> Sprint 2
+|
+Retrospective -> Sprint 3
+|
+Retrospective ->
+
+## Daily Scrum
+
+#### 1. DAILY-SCRUM (Daily-meeting/ Daily-sprint)
+
+Sprint -> Daily-scrum
+
+- Inspeção, Transparência e Adaptação
+- TIME-BOXED (apenas 15 minutos)
+- Dev Team e Scrum Master
+- mesmo local e horário diariamente
+- de preferência em pé.
+
+> Questão 1:
+
+- O que foi realizado desde a última reunião diária?
+
+> Questão 2:
+
+- O que vai ser realizado antes da próxima reunião diária?
+
+> Questão 3:
+
+- Quais os obstáculos estão em seu caminho?
+
+## Sprint Review
+
+#### 1. SPRINT REVIEW
+
+Sprint -> Incremento -> Sprint Review <--> Product Owner
+
+Product Owner <--> Stakeholders
+
+- TIME-BOXED: 4/3/2/1 hora(s) (propocional ao tempo da sprint)
+- Dev Team apresenta o incremento ao P.O (e/ou Stakeholders).
+- O P.O. verifica se o produto está de acordo com a
+  lista de requisitos e as expectativas do cliente.
+
+- O P.O. apresenta o incremento aos Stakeholders
+
+## Sprint Retrospective
+
+#### 1. SPRINT RETROSPECTIVE
+
+- revisão do PROCESSO de criação do produto
+- tem como objetivo apontar falhas e problemas
+  durante o ciclo de desenvolvimento.
+- propor melhorias para o próximo ciclo.
+
+## Técnicas Ageis
+
+#### 1. MVP (Minimum Viable Product)
+
+-> Minimum
+
+- Base mais rudimentar e simples da solução
+
+-> Viable
+
+- Suficiente para os primeiros usuários
+
+-> Product
+
+- Algo tangível que os clientes podem tocar ou sentir
+
+- A cada sprint deve ser entregue algo viável para
+  o cliente
+
+#### 2. USER STORIES
+
+> USER STORIES
+
+- uma maneira mais humana de visualisar uma funcionalidade
+- como (Quem?)
+- eu quero (O quê?)
+- para (por quê?)
+
+EX:
+
+- Consultar Estoque
+  Como um vendedor, gostaria de consultar o estoque de um
+  determinado produto para oferecer a um cliente.
+
+- Acopanhamento de Vendas
+  Como um diretor, gostaria de obter o volume de vendas
+  do mês para acompanhar o atingimento de metas.
+
+- Lista de Opções de Planos
+  Como um cliente, eu gostaria de visualizar os planos
+  existentes para decidir qual plano eu devo comprar.
+
+> FRAGMENTAÇÃO DE USER STORIES
+
+- fragmentar funcionalidades complexas em pequenas
+  histórias de usuário
+
+> Cadastrar Alunos
+
+- Como funcionário, eu quero listar todos os alunos,
+  para saber se minha base de alunos aumentou.
+
+- Como funcionário, eu quero procurar um determinado
+  aluno por nome ou número da matrícula, para editar
+  seus dados pessoais.
+
+- Como administrador, eu quero desativar um aluno,
+  após dois meses de atraso, para controlar quais
+  alunos ativos eu possuo.
+
+#### 3. PLANNING POKER
+
+- Técnica gamificada para estimativas de prazo
+  de desenvolvimento
+
+> utilizando a sequência de Fibonacci
+
+- (0, 1, 1, 2, 3, 5, 8, 13, 21 ..)
+- Alinhar as prioridades ao prazo das atividades por pontos
+
+> Na prática
+
+- Cada desenvolvedor da a sua pontuação
+
+- Em caso de pontuações aproximadas a equipe
+  chega a um consenso dentre os valores selecionados.
+
+- Em caso de variações, aqueles que apresentaram um
+  valor cima ou abaixo da media irão expor seus
+  argumentos para tal decisão.
+
+- Se o argumento apresentado for valido uma nova
+  rodada é realizada, caso contrário, este desenvolvedor
+  ira rever a sua nota.
+
+#### 4. BURNDOWN CHART
+
+> BURNDOWN CHART (gráfico de burndown)
+
+- realizado pelo P.O.
+- controlar de forma gráfica como as funcionalidades
+  estão sendo desenvolvidas dentro do ciclo da sprint.
+
+> Na Prática
+
+- O número total de pontos da planning poker é somado
+  e dividido pelo período da sprint
+
+- A cada funcionalidade desenvolvida, por ordem de
+  prioridade, sua pontuação é subtraida do total como o
+  objetivo de que se chegue a zero até o final da sprinnt.
+
+#### 5. DOD
+
+> DEFINITION OF DONE
+
+- Requisitos para que se possa definir uma
+  funcionalidade como pronta.
+
+- 1. Código Revisado
+- 2. Passou nos Testes
+- 3. Versionado
+- 4. Homologado pelo P.O.
+
+#### 6. KANBAN
+
+> KANBAN BOARD (TASK BOARD)
+
+- Quadro de progresso de atividades
+
+- KANBAN Simples
+  To Do -> Doing -> Done
+
+- KANBAN Scrum
+  -> Backlog
+  -> Design
+  -> Desenvolvimento
+  -> Testes
+  -> Deploy
+  -> Pronto
+
+- KANBAN Scrum (fazendo/ pronto)
+  -> Backlog
+  -> Design (Fazendo -> Pronto)
+  -> Desenvolvimento (Fazendo -> Pronto)
+  -> Testes (Fazendo -> Pronto)
+  -> Deploy
+  -> Pronto
+
+- KANBAN card
+  -> Indentificador
+  -> Resumo
+  -> Prazo
+  -> Responsável
+  -> Flag (indica prioridade)
+
+#### 7. QUADRO DE DEPENDÊNCIA
+
+- forma de se entender de forma visual quais são
+  as dependências de cada user story a ser desenvolvida
+  para entender-se quais devem ser desenvolvidas primeiro
+
+- um quadro com 4 vertices (ou mais) onde cada uma representa
+  uma categoria (back, front, UX, DB)
+
+- para indicar dependência, uma tarefa que dependa somente UX
+  ficará diretamente sob o vértice de UX, quanto a uma tarefa que
+  dependa de UX e front-end ficará sob a linha que conecta os
+  vértices.
+
+#### 8. PAIR PROGRAMMING
+
+- duas pessoas desenvolvem em um único
+  computador, para evitar distrações
+  casuais
+
+-> Especificidade
+
+- quando o par é especialista na mesma área
+- mais produtividade
+
+-> Senioridade
+
+- quando o ambos são "senior"
+- agrega velocidade a tarefas complexas
+
+-> Apredizado
+
+- colocar uma pessoas com menos experiência
+  com uma mais experiênte.
+- acelera o aprendizado
+
+## DevTeam
+
+> Goals
+
+#### 1. AUTO ORGANIZADO
+
+- sem gerente/chefe de projeto
+- o time tem liberdade para escolher como
+  será a abordagem de construção do software.
+
+- ocasionalmente se elege um "lider ténico"
+  para ser referência na tamada de decisões.
+
+#### 2. COMUNICAÇÃO FREQUENTE
+
+- Para que não seje necessário realizar reuniões
+  para reporte de estado.
+
+- Evitar refatoração no código devido a conflitos
+  de visão do projeto.
+
+#### 3. COMUNICAÇÃO TRANSPARENTE
+
+- Como não a figura de um gerente de projetos para
+  espercionar o progresso individual, é necessário
+  transparência nas atividades realizadas.
+
+- Qualquer posibilidade de riscos ou problemas ao
+  projeto deve ser devidademnete reportado.
+
+#### 4. TAMANHO CERTO
+
+- scrum (3 - 9) pessoas
+- comum (5 - 7) pessoas
+
+#### 5. FOCADO E COMPROMETIDO
+
+- Buscar estratégias para manter a motivação da
+  equipe em alta do começo ao fim do projeto.
+
+#### 6. ENTROSAMENTO
+
+- Quando existe um conhecimento mútuo das
+  habilidades e dificuldades de cada um, o
+  desenvolvimento do projeto se distribuir de
+  forma natural de acordo com a especificidade
+  de cada um.
+
+#### 7. RITMO SUSTENTÁVEL
+
+- A interação de Sprints visa manter a ritmo do
+  projeto por meio de pequenos ciclos, entraga
+  contínua, e feedback constante.
+
+#### 8. ATITUDE MOSQUETEIRA
+
+    "Um por todos, todos por um."
+
+#### 9. T-SHAPED
+
+- O balanço entre profissionais generalistas
+  (horizontais) e especialistas (verticais).
+
+#### 10. MULTI-FUNCIONAL
+
+- Balanço entre profissionais para cada área
+  do projeto (front, back, tests, UX, etc..)
+
+#### 11. EVOLUÇÃO ÁGIL
+
+-> 01. Entregas constantes em ciclos curtos
+|-> 02. Priorização do R.O.I. (Return Over Investment)
+|-> 03. Aproximação da Liderança
+|-> 04. Melhoria nas decisões
+|-> 05. Melhoria Contínua
+|-> 06. Aumento da Confiança
+|-> 07. Maior Colaboração
+|-> 08. Menor Rotatividade
+|-> 09. Aprendizado Rápido
+|-> 10. Maior Produtividade
+
+## Life Cycle
+
+#### 1. DEVTEAM NO PRODUCT BACKLOG
+
+    -> PROTÓTIPAÇÃO:
+
+- contribui para uma visão mais refinada
+  dos requisitos e fucionalidades levantadas pelo P.O.
+
+#### 2. DEVTEAM NA SPRINT PLANNING
+
+    -> SPRINT GOAL:
+
+- uma meta para a sprint, ela descreve o
+  que o time deve alcançar durante a sprint.
+- uma visão resumida do que o cliente precisa na sprint.
+- limita o escopo de funcionalidades a serem escolhidas
+  para a sprint.
+- Dá dinamismo a sprint planning.
+
+EX:
+
+- Implementar um carrinho de compras básico, incluindo
+  adicionar, atualizar e remover quantidades.
+- Desenvolver o cadastro de clientes, podendo criar mais
+  de uma conta.
+
+-> CONDUTA
+
+- evitar entra em detalhes técnicos (nada de código).
+- não tente prever todos os cenários de erros.
+
+#### 3. DEVTEAM NA SPRINT
+
+- liberdade de escolha de processos desde que não quebre
+  o scrum.
+- não espere nenhum outro papel motivar a equipem
+  motivem-se a si mesmo.
+- cultura do líder técnico e as decisões por especialidades
+
+#### 4. DEVTEAM NA DAILY SCRUM
+
+- não se reporta o foi realizado no dia anterior e no
+  seguinte para o Scrum master, mas sim para o resto do time.
+
+- local e horário bem definidos para a realizar daily scrum
+
+- reportar com clareza as atividades realizadas no dia
+  anterior e os impedimentos.
+
+- não discultir problemas ou dificuldades durante a daily scrum
+
+#### 5. DEVTEAM NA SPRINT REVIEW
+
+- não apenas entregar, mas apresentar o incremento.
+
+- crie um ambiente de feedback com o cliente.
+
+#### 6. DEVTEAM NA SPRINT RETROSPECTIVE
+
+- Mapeamento do processo sob a ótica do Scrum Master.
+
+- Mapeamento do processo sob a ótica do Desenvolvedor.
+
+- Evite externar insatisfações pessoais neste momento.

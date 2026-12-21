@@ -1,0 +1,776 @@
+### **REACTJS**
+
+#### **CLASS COMPONENT**
+
+```javascript
+import React, { Component } from 'react';
+
+export default class MyComponent extends Component {
+  constructor(props) {
+    super(props);
+  }
+
+  // Mounting methods
+  componentWillMount() {} // before render
+  componentDidMount() {} // after render, change make re-render
+
+  // Updating methods
+  componentWillReceiveProps() {} // after render and changing props
+  shouldComponentUpdate() {} // prevent re-rendering
+  componentWillUpdate() {} // before re-rendering
+  componentDidUpdate() {} // after re-rendering
+
+  // Unmounting methods
+  componentWillUnmount() {} // before destroy
+
+  render() {
+    return <div>Hello!</div>;
+  }
+}
+```
+
+#### **CLASS COMPONENT STATE**
+
+```javascript
+import React, { Component } from 'react';
+
+interface MyComponentProps {
+  initialValue?: string;
+}
+
+interface MyComponentState {
+  value: string;
+}
+
+export default class MyComponent extends Component<MyComponentProps, MyComponentState> {
+  static defaultProps = {
+    initialValue: 'Default Value',
+  };
+
+  static displayName = 'MyCustomComponent';
+
+  constructor(props: MyComponentProps) {
+    super(props);
+    this.state = { value: props.initialValue || 'Default Value' };
+  }
+
+  onClick = () => {
+    this.setState({ value: 'Clicked!' });
+  };
+
+  render() {
+    return <button onClick={this.onClick}>{this.state.value}</button>;
+  }
+}
+```
+
+### **REACT 16+**
+
+#### **USE STATE**
+
+```javascript
+import { useState } from "react";
+
+const Component = () => {
+  // create a controlled state for the component
+  const [num, setNum] = useState(0);
+
+  return (
+    <div>
+      <div>{num}</div>
+      <button onClick={() => setNum(num + 1)}>Increment</button>
+      <button onClick={() => setNum(num - 1)}>Decrement</button>
+    </div>
+  );
+};
+```
+
+#### **USE EFFECT**
+
+```javascript
+import { useEffect } from "react";
+
+const Component = () => {
+  // useEffect(EffectCallback, DependencyList),
+  // runs a callback function whenever any value in the DependencyList changes
+  useEffect(() => {
+    console.log("userEffect");
+  }, []); // Empty dependency array means it runs once after initial render
+
+  return <div>useEffect</div>;
+};
+```
+
+#### **USE REF**
+
+```javascript
+import { useRef, useEffect } from "react";
+
+const Component = () => {
+  // create a reference to a component that can be accessed by ref.current
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (!inputRef.current) return;
+    console.log('ref hook', inputRef);
+  }, [inputRef?.current]); // Dependency array watches changes to the ref value
+
+  return (
+    <div>
+      <input ref={inputRef} />
+      {/* This demonstrates passing a ref as a prop */}
+      <input ref={(ref) => console.log('ref prop', ref)} />
+    </div>
+  );
+};
+```
+
+#### **USE CALLBACK**
+
+```javascript
+import { useState, useCallback } from "react";
+
+const Component = () => {
+  const [count, setCount] = useState(0);
+
+  // keep function reference on render a new version of the component
+  const increment = useCallback(() => {
+    setCount(current => current + 1);
+  }, [setCount]);
+
+  return (
+    <div>
+      <div>{count}</div>
+      <button onClick={increment}>Increment</button>
+    </div>
+  );
+};
+```
+
+#### **USE MEMO**
+
+```javascript
+import { useMemo } from "react";
+
+const Component = ({ items }) => {
+  // save values to avoid expensive calculations
+  const totalPrice = useMemo(() => {
+    return items.reduce((acc, item) => acc + item.price, 0);
+  }, [items]); // Recalculates only when 'items' changes
+};
+```
+
+#### **REACT.MEMO**
+
+```javascript
+import React from "react";
+
+// Only re-render when props values change
+const Component = React.memo(({ onClick, label }) => {
+  return <button onClick={onClick}>{label}</button>;
+});
+```
+
+### **CONTEXT API**
+
+#### **Example Setup (UseContext.jsx)**
+
+```javascript
+import React, { useState } from "react";
+
+export const data = {
+  number: 123,
+  text: "Context API"
+};
+
+// create a context that can be sent through the component tree
+export const DataCtx = React.createContext(data);
+
+export const ContextProvider = ({ children }) => {
+  const contextState = useState(data);
+  return <DataCtx value={contextState}>{children}</DataCtx>;
+};
+
+export const useContext = React.useContext(DataCtx);
+```
+
+#### **App Setup (App.jsx)**
+
+```javascript
+import { ContextProvider } from "./DataContext.js";
+
+const App = ({ children }) => {
+  return (
+    <ContextProvider>
+      {children}
+    </ContextProvider>
+  );
+};
+```
+
+#### **Component Usage (Component.jsx)**
+
+```javascript
+import { useContext } from "react";
+
+const Component = () => {
+  const [state, setState] = useContext();
+  return <div>{state.number} {state.text}</div>;
+};
+```
+
+### **USE REDUCER**
+
+#### **Reducer Logic Example (Focusing on the logic)**
+
+The notes describe how Redux reducers work: functions that take the current state and an action, and return the new state based on the `ACTION_TYPE`.
+
+```javascript
+// Initial state of the application
+const initialState = {
+  min: "",
+  max: ""
+};
+
+function numbersReducer(state = initialState, action) {
+  switch (action.type) {
+    case "ALTER_MIN":
+      return { ...state, min: action.payload };
+    case "ALTER_MAX":
+      return { ...state, max: action.payload };
+    default:
+      return state;
+  }
+}
+
+export default numbersReducer;
+```
+
+#### **Redux Store Setup**
+
+```javascript
+import { createStore, combineReducers } from "redux";
+import numbersReducer from "./reducers/numbers";
+
+const reducers = combineReducers({
+  numbers: numbersReducer
+});
+
+const storeConfig = () => createStore(reducers);
+
+export default storeConfig;
+```
+
+#### **Connected Component Example (Using `connect`)**
+
+This example shows how to map state and dispatch actions to a component.
+
+```javascript
+import React from "react";
+import { connect } from "react-redux";
+import { alterMin, alterMax } from "../store/actions/numbers";
+
+const Interval = (props) => (
+  <div className="card card-interval">
+    <div className="card-title">
+      <h3>intervalo</h3>
+    </div>
+    <div className="card-body">
+      <label>
+        min
+        <input
+          type="number"
+          value={props.min}
+          placeholder="0"
+          onChange={(e) => props.setMin(+e.target.value)}
+        />
+      </label>
+      <label>
+        max
+        <input
+          type="number"
+          value={props.max}
+          placeholder="0"
+          onChange={(e) => props.setMax(+e.target.value)}
+        />
+      </label>
+    </div>
+  </div>
+);
+
+// Map state from Redux store to component props
+const mapStateToProps = (state) => ({
+  min: state.numbers.min,
+  max: state.numbers.max,
+});
+
+// Map dispatch functions from Redux store to component props
+const mapDispatchToProps = (dispatch) => ({
+  setMin(min) {
+    // ACTION CREATOR -> ACTION
+    dispatch(alterMin(min));
+  },
+  setMax(max) {
+    dispatch(alterMax(max));
+  },
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(Interval);
+```
+
+### **CUSTOM HOOK**
+
+#### **useCounter Hook Example**
+
+```javascript
+import { useState, useCallback } from "react";
+
+export const useCounter = (initialValue = 100) => {
+  const [count, setCount] = useState(initialValue);
+
+  const inc = useCallback(() => setCount(count + 1), [setCount]);
+  const dec = useCallback(() => setCount(count - 1), [setCount]);
+
+  return [count, inc, dec];
+};
+```
+
+#### **Component Usage Example**
+
+```javascript
+import { useCounter } from "./useCounter";
+
+const Component = () => {
+  const [count, inc, dec] = useCounter();
+  return (
+    <>
+      <p>Count: {count}</p>
+      <button onClick={inc}>+</button>
+      <button onClick={dec}>-</button>
+    </>
+  );
+};
+```
+
+### **CUSTOM HOOK 2**
+
+#### **useFetch Hook Example (Data Fetching)**
+
+```javascript
+import { useState, useEffect } from "react";
+
+export const useFetch = (url, method = "get") => {
+  const [response, setResponse] = useState({
+    data: null,
+    loading: true
+  });
+
+  useEffect(function () {
+    fetch(url, { method })
+      .then(resp => resp.json())
+      .then(json => setResponse({
+        data: json,
+        loading: false
+      }));
+  }, [url, method]); // Effect runs when URL or method changes
+
+  return response;
+};
+```
+
+#### **Component Usage Example**
+
+This example demonstrates using the custom hook to fetch data and display it.
+
+```javascript
+import { useFetch } from "./useFetch";
+
+const url = "http://files. ... .json"; // Assume this URL exists
+const Component = () => {
+  const response = useFetch(url);
+
+  function showState(state) {
+    return (
+      <ul>
+        {state.map(state => (
+          <li key={state.nome}>
+            {state.nome} - {state.sigla}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <ul>
+      {response.data ? showState() : false}
+    </ul>
+  );
+};
+```
+
+### **USE ID**
+
+#### **useId Hook Example**
+
+```javascript
+import { useId } from "react";
+
+const MyInput = () => {
+  const id = useId(); // generate unique ids
+  return (
+    <>
+      <label htmlFor={id}>Nome:</label>
+      <input id={id} />
+    </>
+  );
+};
+```
+
+### **USE TRANSITION**
+
+#### **useTransition Hook Example (For smooth transitions)**
+
+```javascript
+import { useTransition } from "react";
+
+const Search = ({ onSearch }) => {
+  // make smooth transitions of heavy data
+  const [isPending, startTransition] = useTransition();
+
+  const handleChange = () => {
+    startTransition(() => {
+      onSearch(e.target.value);
+    });
+  };
+
+  return (
+    <>
+      {isPending && <p>Loading...</p>}
+      <input onChange={handleChange} />
+    </>
+  );
+};
+```
+
+#### **USE DEFERRED VALUE**
+
+```javascript
+// Example usage of useDeferredValue
+const deferredSearchTerm = useDeferredValue(searchTerm);
+```
+
+### **USE SYNC EXTERNAL STORE**
+
+This pattern is used to manage state outside of React's standard state system (like a global store or external variable) while keeping React components synchronized.
+
+#### **Store Definition (store.js)**
+
+```javascript
+// store.js
+let state = { count: 0 };
+const listeners = new Set();
+
+// state handler function
+export const increment = () => {
+  state = { count: state.count + 1 };
+  listeners.forEach((l) => l());
+};
+
+// useEffect like function (Subscription mechanism)
+export const subscribe = (listener) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener); // Cleanup function
+};
+
+// useState like function (Snapshot retrieval)
+export const getSnapshot = () => {
+  return state;
+};
+```
+
+#### **Component Usage Example (Counter.jsx)**
+
+```javascript
+import { useSyncExternalStore } from "react";
+import { subscribe, getSnapshot, increment } from "./store";
+
+export const Counter = () => {
+  // Reads the external store state synchronously
+  const state = useSyncExternalStore(subscribe, getSnapshot);
+
+  return (
+    <>
+      <p>Count: {state.count}</p>
+      <button onClick={increment}>+</button>
+    </>
+  );
+};
+```
+
+### **USE INSERTION EFFECT**
+
+#### **useInsertionEffect Hook Example (Injecting styles)**
+
+This hook runs synchronously after DOM mutations but before layout, useful for injecting styles directly into the document head.
+
+```javascript
+import { useInsertionEffect } from "react";
+
+const injectStyle = (css) => {
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.head.appendChild(style);
+  // Cleanup function runs when component unmounts or dependencies change
+  return () => {
+    document.head.removeChild(style);
+  };
+};
+
+export const RedBox = () => {
+  // insert css-in-js styles
+  useInsertionEffect(() => {
+    injectStyle(`
+      .red-box {
+        background: red;
+        color: white;
+        padding: 16px;
+      }
+    `);
+  }, []); // Empty dependency array means it runs once on mount
+
+  return <div className="red-box">Hello</div>;
+};
+```
+
+### **USE FORM STATUS**
+
+#### **useFormStatus Hook Example**
+
+This hook provides information about the status of a form submission (e.g., `pending`).
+
+```javascript
+import { useFormStatus } from "react-dom";
+
+const SubmitButton = () => {
+  // get current form status
+  const { pending } = useFormStatus();
+  return <button type="submit" disabled={pending}>Enviar</button>;
+};
+```
+
+#### **useActionState Hook Example (Handling Form Actions)**
+
+This hook is used to manage state changes resulting from an action, often used with server actions or form submissions.
+
+```javascript
+import { useActionState } from "react";
+
+const TodoForm = () => {
+  const [state, submitTodo, isPending] = useActionState(async (prev, formData) => {
+    await addTodo(formData.get("todo")); // Assume addTodo is an async function
+    return prev;
+  }, {});
+
+  return (
+    <form action={submitTodo}>
+      <input name="todo" />
+      <button disabled={isPending}>Adicionar</button>
+      {state.error && <p>{state.error}</p>}
+    </form>
+  );
+};
+```
+
+### **USE OPTIMISTIC**
+
+#### **useOptimistic Hook Example (Optimistic UI Updates)**
+
+This hook allows you to display optimistic UI updates while waiting for an asynchronous operation (like a server response).
+
+```javascript
+import { useOptimistic } from "react";
+
+const ChangeName = ({ currentName, onUpdate }) => {
+  // Set up optimistic state based on the current name
+  const [optimistic, setOptimistic] = useOptimistic(currentName);
+
+  async function saveName(formData) {
+    setOptimistic(formData.get("name")); // Update UI immediately
+    const updated = await updateName(formData.get("name")); // Wait for server response
+    onUpdate(updated); // Update parent state with the final result
+  }
+
+  return (
+    <form action={saveName}>
+      {/* Display optimistic value while awaiting update */}
+      <p>Nome: {optimistic}</p>
+      <input name="name" defaultValue={currentName} />
+      <button type="submit">Salvar</button>
+    </form>
+  );
+};
+```
+
+### **REDUX**
+
+#### **REDUX - ACTIONS**
+
+An object generated by the ActionCreator, which will be "dispatched" to the Reducers after being submitted or not through middlewares.
+
+- It is an object.
+- It has the mandatory attribute `{ type }`.
+- It may have associated data in `{ payload }`.
+
+```javascript
+{
+  type: "ACTION_TYPE",
+  payload: { /* data */ }
+}
+```
+
+#### **REDUX - ACTIONCREATOR**
+
+A logical process that will result in an ACTION object.
+
+- It is a function.
+- It returns an ACTION.
+- It is always Synchronous (though the ACTION may contain "promises," which will be handled by middlewares).
+
+```javascript
+function doSomething() {
+  /* DO */
+  return {
+    type: "ACTION_TYPE",
+    payload: { /* Data */ }
+  };
+}
+```
+
+#### **REDUX - REDUCERS**
+
+Pure functions associated with each attribute of the STATE, responsible for determining which attributes should be changed, based on the ACTION\_TYPE, to create a new STATE.
+
+- They are Pure Functions.
+- Each one alters an attribute.
+- The EVENT passes through all reducers.
+
+```javascript
+{
+  ATTR_1: function(currentATTR_1, action) {
+    return newATTR_1;
+  },
+  ATTR_2: function(currentATTR_2, action) {
+    return newATTR_2;
+  }
+}
+```
+
+#### **REDUX - STORE**
+
+This sets up the Redux store using `createStore` and combining reducers.
+
+```javascript
+import { createStore, combineReducers } from "redux";
+import numbersReducer from "./reducers/numbers";
+
+const reducers = combineReducers({
+  numbers: numbersReducer
+});
+
+const storeConfig = () => createStore(reducers);
+
+export default storeConfig;
+```
+
+### **TANSTACK**
+
+#### **QUERY CLIENT**
+
+```javascript
+import { QueryClient } from "@tanstack/react-query";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+export default queryClient;
+```
+
+#### **USE QUERY (Data Fetching)**
+
+This demonstrates using `useQuery` to fetch data.
+
+```javascript
+const useAuthentication = () => {
+  const refreshTokenReq = {
+    enabled: false,
+    queryKey: ["refresh-token"],
+    queryFn: async () => {
+      const res = await axiosClient.post("auth/refresh-token", { token });
+      return res.data;
+    },
+    throwOnError: () => {
+      location.href = dotenv.AUTH_URL;
+      return true;
+    },
+  };
+  const refreshTokenQuery = useQuery(refreshTokenReq, queryClient);
+  return { refreshTokenQuery };
+};
+```
+
+#### **Component Usage Example**
+
+```javascript
+import { useAuthentication } from "./useAuthentication";
+import { useEffect } from "react";
+
+const AuthPage = () => {
+  const { refreshTokenQuery } = useAuthentication();
+
+  useEffect(() => {
+    refreshTokenQuery.refetch(); // Refetch on component mount or other triggers
+  }, [refreshTokenQuery]);
+};
+```
+
+#### **USE MUTATION (Form Submissions)**
+
+This demonstrates using `useMutation` for side effects like logging in.
+
+```javascript
+const useAuthentication = () => {
+  const emailLoginReq = {
+    enabled: false,
+    mutationKey: ["email-login"],
+    mutationFn: async (data: Auth.SignInRequest) => {
+      const res = await axiosClient.post("auth/signin", data);
+      location.href = `${dotenv.REDIRECT_URL}?token=${res.data?.token}`;
+    },
+    onError: () => errorToast("Invalid Login Credentials"),
+  };
+  const loginQuery = useMutation(emailLoginReq, client);
+  return { loginQuery };
+};
+
+export const SignInForm = () => {
+  const { loginQuery } = useAuthentication();
+
+  const onSubmit = (data: AuthForm) => {
+    loginQuery.mutate(data); // Trigger the mutation
+  };
+
+  return (
+    <form action={onSubmit}>
+      {/* Input fields here */}
+      <button type="submit" disabled={loginQuery.isPending}>Login</button>
+    </form>
+  );
+};
+```

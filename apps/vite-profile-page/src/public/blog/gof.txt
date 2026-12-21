@@ -1,0 +1,1310 @@
+## Design Patterns
+
+### Gang of Four (GoF)
+
+- 23 Classic object-oriented design patterns from the book "Design Patterns: Elements of Reusable Object-Oriented Software".
+- by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides.
+
+> Why Use Design Patterns?
+
+- Design patterns can help to solve:
+  - What should be created?
+  - How should it be created?
+  - How is it used?
+
+> Design Patterns Category
+
+- **Object Creational**: Design patterns that deal with object creation mechanisms, trying to create objects in a manner suitable to the situation.
+- **Object Structural**: Design patterns that deal with object composition, typically identifying simple ways to realize relationships between entities.
+- **Object Behavioral**: Design patterns that deal with object collaboration and responsibility delegation.
+
+### Creational Patterns
+
+> Factory
+
+- Defines an interface for creating an object, but lets subclasses alter the type of objects that will be created.
+
+```csharp
+// Notification Service
+public interface INotification
+{
+    void Send(string message);
+}
+
+public class EmailNotification : INotification
+{
+    public void Send(string message)
+    {
+        Console.WriteLine($"Email sent: {message}");
+    }
+}
+
+// Factory
+public abstract class NotificationFactory
+{
+    public abstract INotification CreateNotification();
+}
+
+// Implementation
+public class EmailNotificationFactory : NotificationFactory
+{
+    public override INotification CreateNotification()
+    {
+        return new EmailNotification();
+    }
+}
+
+// Usage
+NotificationFactory factory = new EmailNotificationFactory();
+INotification notification = factory.CreateNotification();
+notification.Send("Hello World!");
+```
+
+> Abstract Factory
+
+- Provides an interface for creating families of related or dependent objects without specifying their concrete classes.
+
+```csharp
+// Abstract Factory
+public interface IGUIFactory
+{
+    IButton CreateButton();
+    ICheckbox CreateCheckbox();
+}
+
+public interface IButton
+{
+    void Paint();
+}
+
+public interface ICheckbox
+{
+    void Paint();
+}
+
+// Concrete Factory 1
+public class WinFactory : IGUIFactory
+{
+    public IButton CreateButton()
+    {
+        return new WinButton();
+    }
+
+    public ICheckbox CreateCheckbox()
+    {
+        return new WinCheckbox();
+    }
+}
+
+public class WinButton : IButton
+{
+    public void Paint()
+    {
+        Console.WriteLine("Rendering Windows button.");
+    }
+}
+
+public class WinCheckbox : ICheckbox
+{
+    public void Paint()
+    {
+        Console.WriteLine("Rendering Windows checkbox.");
+    }
+}
+
+// Concrete Factory 2
+public class MacFactory : IGUIFactory
+{
+    public IButton CreateButton()
+    {
+        return new MacButton();
+    }
+
+    public ICheckbox CreateCheckbox()
+    {
+        return new MacCheckbox();
+    }
+}
+
+public class MacButton : IButton
+{
+    public void Paint()
+    {
+        Console.WriteLine("Rendering Mac button.");
+    }
+}
+
+public class MacCheckbox : ICheckbox
+{
+    public void Paint()
+    {
+        Console.WriteLine("Rendering Mac checkbox.");
+    }
+}
+
+// Usage
+IGUIFactory factory = new WinFactory();
+IButton button = factory.CreateButton();
+ICheckbox checkbox = factory.CreateCheckbox();
+button.Paint();
+checkbox.Paint();
+```
+
+> Builder
+
+- Separates the construction of a complex object from its representation, allowing the same construction process to create different representations.
+
+```csharp
+public class User
+{
+    public string Name { get; set; }
+    public string Email { get; set; }
+    public string Phone { get; set; }
+    public string Address { get; set; }
+    public string City { get; set; }
+    public string State { get; set; }
+    public bool IsActive { get; set; }
+    public bool IsAdmin { get; set; }
+}
+
+// Without Builder Pattern
+var user = new User(
+    "John",
+    "john@example.com",
+    "123-456-7890",
+    "123 Main St",
+    "New York",
+    "NY",
+    true,
+    false
+);
+
+// User Builder
+public class UserBuilder
+{
+    private User _user = new User();
+
+    public UserBuilder SetName(string name)
+    {
+        _user.Name = name;
+        return this;
+    }
+
+    public UserBuilder SetEmail(string email)
+    {
+        _user.Email = email;
+        return this;
+    }
+
+    public UserBuilder SetPhone(string phone)
+    {
+        _user.Phone = phone;
+        return this;
+    }
+
+    public UserBuilder SetAddress(string address)
+    {
+        _user.Address = address;
+        return this;
+    }
+
+    public UserBuilder SetCity(string city)
+    {
+        _user.City = city;
+        return this;
+    }
+
+    public UserBuilder SetState(string state)
+    {
+        _user.State = state;
+        return this;
+    }
+
+    public UserBuilder SetIsActive(bool isActive)
+    {
+        _user.IsActive = isActive;
+        return this;
+    }
+
+    public UserBuilder SetIsAdmin(bool isAdmin)
+    {
+        _user.IsAdmin = isAdmin;
+        return this;
+    }
+
+    public User Build()
+    {
+        return _user;
+    }
+}
+
+// Usage of UserBuilder
+var user = new UserBuilder()
+    .SetName("John")
+    .SetEmail("john@example.com")
+    .SetPhone("123-456-7890")
+    .SetAddress("123 Main St")
+    .SetCity("New York")
+    .SetState("NY")
+    .SetIsActive(true)
+    .SetIsAdmin(false)
+    .Build();
+```
+
+> Prototype
+
+- Specifies the kinds of objects to create using a prototypical instance, and creates new objects by copying this prototype.
+
+```csharp
+public class Prototype
+{
+    public string Name { get; set; }
+
+    public Prototype Clone()
+    {
+        return (Prototype)this.MemberwiseClone();
+    }
+}
+
+// Usage of Prototype
+var original = new Prototype { Name = "Original" };
+var copy = original.Clone();
+```
+
+> Singleton
+
+- Ensures a class has only one instance and provides a global point of access to it.
+
+```csharp
+public class Singleton
+{
+    private static Singleton _instance;
+
+    private Singleton() { }
+
+    public static Singleton Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = new Singleton();
+            }
+            return _instance;
+        }
+    }
+}
+
+// Usage of Singleton
+var singleton = Singleton.Instance;
+```
+
+### Structural Patterns
+
+> Adapter
+
+- Make incompatible interfaces work together.
+
+```csharp
+public interface IPayment
+{
+    void Pay(decimal amount);
+}
+
+public class ExternalPaymentService
+{
+    public void MakePayment(double amount)
+    {
+        // Implementation for making payment
+    }
+}
+
+public class PaymentAdapter : IPayment
+{
+    private readonly ExternalPaymentService _externalPaymentService;
+
+    public PaymentAdapter(ExternalPaymentService externalPaymentService)
+    {
+        _externalPaymentService = externalPaymentService;
+    }
+
+    public void Pay(decimal amount)
+    {
+        _externalPaymentService.MakePayment((double)amount);
+    }
+}
+
+// Usage of Adapter
+IPayment payment = new PaymentAdapter(new ExternalPaymentService());
+payment.Pay(100m);
+```
+
+> Decorator
+
+- Dynamically add responsibilities to objects without modifying their code.
+
+```csharp
+public interface ILogger
+{
+    void Log(string message);
+}
+
+public class ConsoleLogger : ILogger
+{
+    public void Log(string message)
+    {
+        Console.WriteLine(message);
+    }
+}
+
+public class TimestampLoggerDecorator : ILogger
+{
+    private readonly ILogger _logger;
+
+    public TimestampLoggerDecorator(ILogger logger)
+    {
+        _logger = logger;
+    }
+
+    public void Log(string message)
+    {
+        var timestampedMessage = $"[{DateTime.Now}] {message}";
+        _logger.Log(timestampedMessage);
+    }
+}
+
+// Usage of Decorator
+ILogger logger = new TimestampLoggerDecorator(new ConsoleLogger());
+logger.Log("Hello, World!");
+```
+
+> Facade
+
+- Provide a simplified interface to a complex subsystem.
+
+```csharp
+public class Inventory
+{
+    public void Reserve()
+    {
+        Console.WriteLine("Inventory reserved");
+    }
+}
+
+public class Payment
+{
+    public void Process()
+    {
+        Console.WriteLine("Payment processed");
+    }
+}
+
+public class Shipping
+{
+    public void Ship()
+    {
+        Console.WriteLine("Order shipped");
+    }
+}
+
+// Without Facade
+var inventory = new Inventory();
+var payment = new Payment();
+var shipping = new Shipping();
+
+inventory.Reserve();
+payment.Process();
+shipping.Ship();
+
+// With Facade
+public class OrderFacade
+{
+    private readonly Inventory _inventory;
+    private readonly Payment _payment;
+    private readonly Shipping _shipping;
+
+    public OrderFacade()
+    {
+        _inventory = new Inventory();
+        _payment = new Payment();
+        _shipping = new Shipping();
+    }
+
+    public void PlaceOrder()
+    {
+        _inventory.Reserve();
+        _payment.Process();
+        _shipping.Ship();
+    }
+}
+
+var orderFacade = new OrderFacade();
+orderFacade.PlaceOrder();
+```
+
+> Composite
+
+- Treat individual objects and groups of objects uniformly.
+
+```csharp
+public interface IFileSystemItem {
+    void Display(int indent = 0);
+}
+
+public class File : IFileSystemItem
+{
+    private readonly string _name;
+
+    public File(string name)
+    {
+        _name = name;
+    }
+
+    public void Display(int indent = 0)
+    {
+        Console.WriteLine(new string(' ', indent) + _name);
+    }
+}
+
+public class Directory : IFileSystemItem
+{
+    private readonly string _name;
+    private readonly List<IFileSystemItem> _items = new List<IFileSystemItem>();
+
+    public Directory(string name)
+    {
+        _name = name;
+    }
+
+    public void Add(IFileSystemItem item)
+    {
+        _items.Add(item);
+    }
+
+    public void Display(int indent = 0)
+    {
+        Console.WriteLine(new string(' ', indent) + _name);
+        foreach (var item in _items)
+        {
+            item.Display(indent + 2);
+        }
+    }
+}
+
+// Usage of Composite
+var file1 = new File("file1.txt");
+var file2 = new File("file2.txt");
+var directory = new Directory("MyDirectory");
+directory.Add(file1);
+directory.Add(file2);
+
+// Both individual files and the directory can be displayed uniformly.
+file1.Display();
+file2.Display();
+directory.Display();
+```
+
+> Proxy
+
+- Provide a substitute or controlled access to another object.
+
+```csharp
+public interface IService
+{
+    void Execute();
+}
+
+public class RealService : IService
+{
+    public void Execute()
+    {
+        Console.WriteLine("Executing real service");
+    }
+}
+
+public class ProxyService : IService
+{
+    private readonly RealService _realService;
+
+    public ProxyService()
+    {
+        _realService = new RealService();
+    }
+
+    public void Execute()
+    {
+        Console.WriteLine("Proxy: Logging before executing real service");
+        _realService.Execute();
+        Console.WriteLine("Proxy: Logging after executing real service");
+    }
+}
+
+// Usage of Proxy
+IService service = new ProxyService();
+service.Execute();
+```
+
+> Flyweight
+
+- Share common objects to reduce memory usage.
+
+```csharp
+// Flyweight Object
+public class GameTexture {
+    public string Name { get; }
+
+    public GameTexture(string name)
+    {
+        Name = name;
+    }
+}
+
+// Flyweight Factory
+public class GameTextureFactory {
+    private readonly Dictionary<string, GameTexture> _textures = new Dictionary<string, GameTexture>();
+
+    public GameTexture GetTexture(string name)
+    {
+        if (!_textures.ContainsKey(name))
+        {
+            _textures[name] = new GameTexture(name);
+        }
+        return _textures[name];
+    }
+}
+
+// Usage of Flyweight
+var factory = new GameTextureFactory();
+var texture1 = factory.GetTexture("Grass");
+var texture2 = factory.GetTexture("Grass");
+var texture3 = factory.GetTexture("Water");
+
+Console.WriteLine(ReferenceEquals(texture1, texture2)); // True
+Console.WriteLine(ReferenceEquals(texture1, texture3)); // False
+```
+
+### Behavioral Patterns
+
+> Strategy
+
+- Define a family of algorithms, encapsulate each one, and make them interchangeable.
+
+```csharp
+public interface IPaymentStrategy
+{
+    void Pay(decimal amounts);
+}
+
+// PIX
+public class PixPaymentStrategy : IPaymentStrategy
+{
+    public void Pay(decimal amounts)
+    {
+        Console.WriteLine($"Paying {amounts} using PIX");
+    }
+}
+
+// Credit Card
+public class CreditCardPaymentStrategy : IPaymentStrategy
+{
+    public void Pay(decimal amounts)
+    {
+        Console.WriteLine($"Paying {amounts} using Credit Card");
+    }
+}
+
+// Payment Context
+// Does not need to know how each payment strategy works internally
+public class PaymentContext
+{
+    private readonly IPaymentStrategy _paymentStrategy;
+
+    public PaymentContext(IPaymentStrategy paymentStrategy)
+    {
+        _paymentStrategy = paymentStrategy;
+    }
+
+    public void Pay(decimal amounts)
+    {
+        _paymentStrategy.Pay(amounts);
+    }
+}
+
+// Usage of Strategy with Context
+var pixContext = new PaymentContext(new PixPaymentStrategy());
+pixContext.Pay(100m);
+
+var creditCardContext = new PaymentContext(new CreditCardPaymentStrategy());
+creditCardContext.Pay(200m);
+```
+
+> Observer
+
+- Notify multiple objects when something changes.
+
+```csharp
+public interface IObserver
+{
+    void Update(string message);
+}
+
+// Observer
+public class EmailObserver : IObserver
+{
+    public void Update(string message)
+    {
+        Console.WriteLine($"Email received: {message}");
+    }
+}
+
+// Subject
+public class Order
+{
+    private readonly List<IObserver> _observers = new();
+
+    public void Subscribe(IObserver observer)
+    {
+        _observers.Add(observer);
+    }
+
+    public void Create()
+    {
+        Console.WriteLine("Order created");
+
+        foreach (var observer in _observers)
+        {
+            observer.Update("New order created");
+        }
+    }
+}
+
+// Usage of Observer
+var order = new Order();
+var emailObserver = new EmailObserver();
+order.Subscribe(emailObserver);
+order.Create();
+```
+
+> Command
+
+- Encapsulate a request as an object.
+
+```csharp
+public interface ICommand
+{
+    void Execute();
+}
+
+// Concrete Command
+public class PrintCommand : ICommand
+{
+    private readonly string _message;
+
+    public PrintCommand(string message)
+    {
+        _message = message;
+    }
+
+    public void Execute()
+    {
+        Console.WriteLine(_message);
+    }
+}
+
+// Invoker
+public class CommandInvoker
+{
+    private readonly List<ICommand> _commands = new();
+
+    public void AddCommand(ICommand command)
+    {
+        _commands.Add(command);
+    }
+
+    public void ExecuteCommands()
+    {
+        foreach (var command in _commands)
+        {
+            command.Execute();
+        }
+    }
+}
+
+// Usage of Command
+var invoker = new CommandInvoker();
+invoker.AddCommand(new PrintCommand("Hello"));
+invoker.AddCommand(new PrintCommand("World"));
+invoker.ExecuteCommands();
+```
+
+> State
+
+- Change an object's behavior when its internal state changes.
+
+```csharp
+// Order(Pending, Paid, Shipped, Delivered)
+
+// State interface
+public interface IOrderState
+{
+    void Handle(Order order);
+}
+
+// Pending state
+public class PendingState : IOrderState
+{
+    public void Handle(Order order)
+    {
+        Console.WriteLine("Order is pending");
+        order.SetState(new PaidState());
+    }
+}
+
+// Paid state
+public class PaidState : IOrderState
+{
+    public void Handle(Order order)
+    {
+        Console.WriteLine("Order is paid");
+        order.SetState(new ShippedState());
+    }
+}
+
+// Shipped state
+public class ShippedState : IOrderState
+{
+    public void Handle(Order order)
+    {
+        Console.WriteLine("Order is shipped");
+        order.SetState(new DeliveredState());
+    }
+}
+
+// Delivered state
+public class DeliveredState : IOrderState
+{
+    public void Handle(Order order)
+    {
+        Console.WriteLine("Order is delivered");
+    }
+}
+
+// Context
+public class Order
+{
+    // Initial state is Pending
+    private IOrderState _state;
+
+    public Order()
+    {
+        _state = new PendingState();
+    }
+
+    public void SetState(IOrderState state)
+    {
+        _state = state;
+    }
+
+    public void Request()
+    {
+        _state.Handle(this);
+    }
+}
+
+// Usage of State
+var order = new Order();
+order.Request(); // Pending -> Paid
+order.Request(); // Paid -> Shipped
+order.Request(); // Shipped -> Delivered
+order.Request(); // Delivered
+```
+
+> Template Method
+
+- Define the skeleton of an algorithm while allowing subclasses to customize specific steps.
+
+```csharp
+// Abstract class defining the template method
+public abstract class DataProcessor
+{
+    // Template method
+    public void Process()
+    {
+        ReadData();
+        ProcessData();
+        SaveData();
+    }
+
+    protected abstract void ReadData();
+    protected abstract void ProcessData();
+    protected abstract void SaveData();
+}
+
+// Concrete implementation for CSV data
+public class CsvDataProcessor : DataProcessor
+{
+    protected override void ReadData()
+    {
+        Console.WriteLine("Reading CSV data");
+    }
+
+    protected override void ProcessData()
+    {
+        Console.WriteLine("Processing CSV data");
+    }
+
+    protected override void SaveData()
+    {
+        Console.WriteLine("Saving CSV data");
+    }
+}
+
+// Usage of Template Method
+var processor = new CsvDataProcessor();
+processor.Process();
+```
+
+> Chain of Responsibility
+
+- Pass a request through a chain of handlers.
+
+```csharp
+// Request -> Authentication -> Authorization -> Validation -> Controller
+public abstract class Handler
+{
+    protected Handler? Next { get; private set; }
+
+    public Handler SetNext(Handler handler)
+    {
+        Next = handler;
+        return handler;
+    }
+
+    public abstract void Handle(string request);
+}
+
+// Concrete handlers
+public class AuthenticationHandler : Handler
+{
+    public override void Handle(string request)
+    {
+        if (request == "Authenticated")
+        {
+            Console.WriteLine("Authentication successful");
+            Next?.Handle(request);
+        }
+        else
+        {
+            Console.WriteLine("Authentication failed");
+        }
+    }
+}
+
+public class AuthorizationHandler : Handler
+{
+    public override void Handle(string request)
+    {
+        if (request == "Authorized")
+        {
+            Console.WriteLine("Authorization successful");
+            Next?.Handle(request);
+        }
+        else
+        {
+            Console.WriteLine("Authorization failed");
+        }
+    }
+}
+
+public class ValidationHandler : Handler
+{
+    public override void Handle(string request)
+    {
+        if (request == "Valid")
+        {
+            Console.WriteLine("Validation successful");
+            Next?.Handle(request);
+        }
+        else
+        {
+            Console.WriteLine("Validation failed");
+        }
+    }
+}
+
+public class ControllerHandler : Handler
+{
+    public override void Handle(string request)
+    {
+        Console.WriteLine("Controller handling request");
+    }
+}
+
+// Usage of Chain of Responsibility
+var authHandler = new AuthenticationHandler();
+var authorizationHandler = new AuthorizationHandler();
+var validationHandler = new ValidationHandler();
+var controllerHandler = new ControllerHandler();
+
+authHandler.SetNext(authorizationHandler)
+           .SetNext(validationHandler)
+           .SetNext(controllerHandler);
+
+authHandler.Handle("Authenticated");
+authHandler.Handle("Authorized");
+authHandler.Handle("Valid");
+authHandler.Handle("Controller");
+```
+
+> Iterator
+
+- Traverse a collection without exposing its internal representation.
+
+```csharp
+// Iterator interface
+public interface IIterator<T>
+{
+    bool HasNext();
+    T Next();
+}
+
+// Concrete iterator
+public class ListIterator<T> : IIterator<T>
+{
+    private readonly List<T> _items;
+    private int _current = 0;
+
+    public ListIterator(List<T> items)
+    {
+        _items = items;
+    }
+
+    public bool HasNext()
+    {
+        return _current < _items.Count;
+    }
+
+    public T Next()
+    {
+        return _items[_current++];
+    }
+}
+
+// Aggregate interface
+public interface IAggregate<T>
+{
+    IIterator<T> CreateIterator();
+}
+
+// Concrete aggregate
+public class MyCollection<T> : IAggregate<T>
+{
+    private readonly List<T> _items = new List<T>();
+
+    public void Add(T item)
+    {
+        _items.Add(item);
+    }
+
+    public IIterator<T> CreateIterator()
+    {
+        return new ListIterator<T>(_items);
+    }
+}
+
+// Usage of Iterator
+var collection = new MyCollection<string>();
+collection.Add("Item 1");
+collection.Add("Item 2");
+collection.Add("Item 3");
+
+var iterator = collection.CreateIterator();
+while (iterator.HasNext())
+{
+    Console.WriteLine(iterator.Next());
+}
+
+```
+
+> Mediator
+
+- Reduce direct communication between objects by introducing a mediator object.
+
+```csharp
+public interface IChatMediator
+{
+    void SendMessage(string message, User sender);
+    void AddUser(User user);
+}
+
+public class User
+{
+    private readonly string _name;
+    private readonly IChatMediator _mediator;
+
+    public User(string name, IChatMediator mediator)
+    {
+        _name = name;
+        _mediator = mediator;
+    }
+
+    public void SendMessage(string message)
+    {
+        _mediator.SendMessage(message, this);
+    }
+
+    public void ReceiveMessage(string message)
+    {
+        Console.WriteLine($"{_name} received: {message}");
+    }
+}
+
+// Concrete mediator
+public class ChatMediator : IChatMediator
+{
+    private readonly List<User> _users = new List<User>();
+
+    public void SendMessage(string message, User sender)
+    {
+        foreach (var user in _users)
+        {
+            if (user != sender)
+            {
+                user.ReceiveMessage(message);
+            }
+        }
+    }
+
+    public void AddUser(User user)
+    {
+        _users.Add(user);
+    }
+}
+
+```
+
+> Memento
+
+- Capture and restore an object's state without violating encapsulation.
+
+```csharp
+
+public record EditorState(string Text);
+
+public class Editor
+{
+    public string Text { get; set; }= "";
+
+    public EditorState SaveState()
+    {
+        return new EditorState(Text);
+    }
+
+    public void RestoreState(EditorState state)
+    {
+        Text = state.Text;
+    }
+}
+
+var editor = new Editor();
+editor.Text = "Initial text";
+
+var savedState = editor.SaveState();
+
+editor.Text = "Modified text";
+Console.WriteLine(editor.Text); // Output: Modified text
+
+editor.RestoreState(savedState);
+Console.WriteLine(editor.Text); // Output: Initial text
+```
+
+> Visitor
+
+- Add operations to objects without changing their classes.
+
+```csharp
+// Visitor
+public interface IVisitor
+{
+    void Visit(Book book);
+    void Visit(Movie movie);
+}
+
+// Elements
+public interface IMedia
+{
+    void Accept(IVisitor visitor);
+}
+
+// Book
+public class Book : IMedia
+{
+    public void Accept(IVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+}
+
+// Movie
+public class Movie : IMedia
+{
+    public void Accept(IVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+}
+
+// Visitor Implementation
+public class PriceVisitor : IVisitor
+{
+    public void Visit(Book book)
+    {
+        Console.WriteLine("Book price");
+    }
+
+    public void Visit(Movie movie)
+    {
+        Console.WriteLine("Movie price");
+    }
+}
+```
+
+> Interpreter
+
+- Define a representation for a language or grammar and interpret expressions.
+
+```csharp
+// Abstract Expression
+public interface IExpression
+{
+    int Interpret();
+}
+
+// Terminal Expression
+public class NumberExp : IExpression
+{
+    private readonly int _number;
+
+    public NumberExp(int number)
+    {
+        _number = number;
+    }
+
+    public int Interpret()
+    {
+        return _number;
+    }
+}
+
+// Non-terminal Expression
+public class Add : IExpression
+{
+    private readonly IExpression _left;
+    private readonly IExpression _right;
+
+    public Add(IExpression left, IExpression right)
+    {
+        _left = left;
+        _right = right;
+    }
+
+    public int Interpret()
+    {
+        return _left.Interpret() + _right.Interpret();
+    }
+}
+
+// Usage
+var expression = new Add(new NumberExp(5), new NumberExp(3));
+Console.WriteLine(expression.Interpret()); // Output: 8
+
+```
+
+> Bridge
+
+- Decouple an abstraction from its implementation so both can evolve independently.
+
+```csharp
+
+// Abstraction
+public abstract class RemoteControl
+{
+    protected readonly IDevice _device;
+
+    protected RemoteControl(IDevice device)
+    {
+        _device = device;
+    }
+
+    public abstract void TurnOn();
+}
+
+// Refined Abstraction
+public class AdvancedRemoteControl : RemoteControl
+{
+    public AdvancedRemoteControl(IDevice device) : base(device) { }
+
+    public override void TurnOn()
+    {
+        _device.PowerOn();
+    }
+}
+
+// Implementor
+public interface IDevice
+{
+    void PowerOn();
+}
+
+// Concrete Implementor
+public class TV : IDevice
+{
+    public void PowerOn()
+    {
+        Console.WriteLine("TV is on");
+    }
+}
+
+// Usage
+IDevice tv = new TV();
+RemoteControl remote = new AdvancedRemoteControl(tv);
+remote.TurnOn(); // Output: TV is on
+
+```
+
+> Flyweight
+
+- Use sharing to support a large number of fine-grained objects efficiently.
+
+```csharp
+// Flyweight
+public interface Texture
+{
+    public string Name { get; }
+    public void Texture(string name){
+        Name = name;
+    }
+}
+
+// Flyweight Factory
+public class TextureFactory
+{
+    private readonly Dictionary<string, Texture> _textures = new();
+
+    public Texture GetTexture(string name)
+    {
+        if (!_textures.ContainsKey(name))
+        {
+            _textures[name] = new ConcreteTexture(name);
+        }
+        return _textures[name];
+    }
+}
+
+// Usage
+var factory = new TextureFactory();
+var texture1 = factory.GetTexture("Brick");
+var texture2 = factory.GetTexture("Brick");
+Console.WriteLine(texture1.Name); // Output: Brick
+Console.WriteLine(texture2.Name); // Output: Brick
+```

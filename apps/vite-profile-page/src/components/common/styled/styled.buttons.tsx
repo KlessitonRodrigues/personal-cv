@@ -28,6 +28,25 @@ export const RoundedBtnMain = styled(RoundedBtn)(
   `,
 );
 
+export const FloatingRoundedBtn = styled(RoundedBtnMain)(
+  ({ theme }) => css`
+    position: sticky;
+    bottom: ${cssSize(4)};
+    align-self: flex-start;
+    z-index: 10;
+    border-radius: ${theme.radius.sm};
+    box-shadow: ${theme.shadow.lg};
+    transition:
+      transform 0.2s ease-out,
+      opacity 0.1s;
+
+    &:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  `,
+);
+
 export const OutlineBtn = styled.div<IStyledProps>(
   ({ theme, w }) => css`
     width: ${w ?? 'fit-content'};

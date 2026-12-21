@@ -23,6 +23,8 @@ export type IThemeProps = {
     red: string;
     blue: string;
     green: string;
+    orange: string;
+    pink: string;
     white: string;
     black: string;
   };

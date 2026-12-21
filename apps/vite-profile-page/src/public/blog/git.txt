@@ -1,0 +1,86 @@
+### GIT
+
+```bash
+git init # start repository
+git clone <url> # clone remote repository
+git clone --depth 1 <repo-url> <folder-name> && rm -rf <folder-name>/.git # shallow clone and remove git history
+```
+
+### GIT COMMIT
+
+```bash
+git status # changed and staged files
+git add <files> # stage files
+git add .
+git commit -m "message" # save staged changes
+git commit -S -m "" --allow-empty-message
+git log # show commit history
+git log --oneline # show commit history short
+git diff # show unstaged changes
+git diff --staged # show staged changes
+git pull # fetch and merge changes
+git remote -v # show remove repositories
+git rm <file> # remove staged file
+git mv <old> <new> # rename or move file
+git fetch # fetch but not merge change
+git restore <file> # discard local changes
+git restore --staged <file> # unstage changes
+git reset --hard # reset to last commit
+git stash # temporarily save changes
+git stash apply # apply changes
+git stash pop # apply changes
+git tag <name> # create a commit tag
+git show # show last commit details
+git pull --rebase origin main # pull change and move local change forward
+git push -f # force brach update
+```
+
+### GIT BRANCH
+
+```bash
+git branch # list local branches
+git branch <name> # create a new branch
+git checkout <branch> # switch current branch
+git checkout -b <branch> # switch or create a branch
+git switch <branch> # new switch branch method
+git switch -c <branch> # new create or switch branch
+git merge <branch> # merge target branch into current
+
+git branch --sort=committerdate
+git branch --sort=committerdate --format=%(committerdate:relative) %(refname:short)
+```
+
+### GIT REBASE
+
+```bash
+git pull --rebase origin main
+git push -f
+```
+
+### GIT CONFIG
+
+```bash
+git config --global user.email "username@gmail.com"
+git config --global user.name "username"
+git config --list --local
+```
+
+### GENERATE SSH KEY
+
+```bash
+ssh-keygen -t ed25519 -C "username@gmail.com"
+cat .ssh/id_ed25519.pub
+ssh -T [git@github.com](mailto:git@github.com)
+```
+
+### GENERATE GPG KEY
+
+```bash
+gpg --full-generate-key
+gpg --list-secret-keys --keyid-format=long
+gpg --armor --export 071432B5xxxxxxxx
+git config --global user.signingkey 071432B5xxxxxxxx
+git config --global commit.gpgsign true
+git config --global gpg.program gpg
+git log --show-signature -1
+```

@@ -1,10 +1,11 @@
 import { BiCog, BiCompass, BiLogoAws, BiLogoHeroku, BiLogoVisualStudio } from 'react-icons/bi';
 import { CgWebsite } from 'react-icons/cg';
-import { FaFacebook, FaJava, FaRegPenToSquare } from 'react-icons/fa6';
+import { FaFacebook, FaJava } from 'react-icons/fa6';
 import {
   LuChevronLeft,
   LuChevronRight,
   LuCircle,
+  LuDatabase,
   LuDatabaseZap,
   LuDownload,
   LuExternalLink,
@@ -12,6 +13,7 @@ import {
   LuImage,
   LuMenu,
   LuMoon,
+  LuNotebookPen,
   LuPaintbrush,
   LuPrinter,
   LuStar,
@@ -74,6 +76,7 @@ import {
   SiJavascript,
   SiJest,
   SiJira,
+  SiLinux,
   SiLmstudio,
   SiMantine,
   SiMaterialdesign,
@@ -146,6 +149,8 @@ const iconMap = {
   aws: <BiLogoAws />,
   mongoDb: <SiMongodb />,
   dynamodb: <LuDatabaseZap />,
+  database: <LuDatabase />,
+  linux: <SiLinux />,
   nodejs: <SiNodedotjs />,
   sass: <SiSass />,
   springBoot: <SiSpringboot />,
@@ -189,7 +194,7 @@ const iconMap = {
   dot: <PiDotOutlineFill />,
   redux: <SiRedux />,
   openAI: <PiOpenAiLogo />,
-  notebook: <FaRegPenToSquare />,
+  notebook: <LuNotebookPen />,
   daisyUI: <SiDaisyui />,
   transformers: <SiJavascript />,
   huggingFace: <SiHuggingface />,

@@ -1,0 +1,34 @@
+## Cloude Code
+
+### Harness
+
+- LLM + loop + tools = agents
+- Agents can perform complex tasks by combining LLM reasoning with tool usage in a loop
+- Harness is a framework for building and managing agents
+- **Agent Loop**: Plan -> Tool call -> Result -> Reflexion
+- **Tools**: Editing files, Bash, Web, MCP
+- **Context**: Memory, Current files, History.
+- **Guardrails**: Permissions, Sandbox, Confirmations.
+- **Skills**: Predefined capabilities that agents can leverage to perform tasks efficiently.
+- **MCP**: Multi-Context Processing, allows agents to handle multiple contexts simultaneously.
+
+> Example:
+
+- Cloude Code / Cowork (Antropic): CLI agents, desktop mode, plugins, skills, MCP, hooks.
+- Open Claw (Open Source): Multi-model integration
+- Open Code (Open Source): CLI agents, TUI.
+- Codex (OpenAI): CLI agents, GPT integration.
+
+### Models
+
+- **Fable 5**: Reasoning capabilities and integration with various agent frameworks.
+- **Opus 4.8**: Efficiency and adaptability across different agent frameworks.
+- **Sonnet 5**: Advanced natural language understanding and generation capabilities.
+- **Haiku 4.5**: Concise and efficient language generation capabilities.
+
+### Development Tools
+
+- **Cloude Code**: A development environment for building and managing agents.
+- **Replit**: An online IDE that supports collaborative coding and agent development.
+- **Codex**: A development tool for creating AI-powered agents with GPT integration.
+- **Lovable**: Front-end (React, Vite), Supabase + serverless functions.

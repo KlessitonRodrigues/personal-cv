@@ -186,6 +186,12 @@ const SideBar = (props: PropsWithChildren) => {
               <Text tag="p" path="sidebar_link_projects" />
             </SidebarItem>
           </Link>
+          <Link to="/blog" onClick={closeSidebar}>
+            <SidebarItem active={hidable && path.startsWith('/blog')}>
+              <Icons type="notebook" size={9} />
+              <Text tag="p" path="sidebar_link_blog" />
+            </SidebarItem>
+          </Link>
           <Link to="/settings" onClick={closeSidebar}>
             <SidebarItem active={hidable && path === '/settings'}>
               <Icons type="settings" size={9} />

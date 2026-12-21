@@ -1,0 +1,1020 @@
+## Python
+
+#### Introduction
+
+- By Guido van Rossum (1991)
+- [Official Python Documentation](https://docs.python.org/3/)
+- High level, readable programming language for:
+  - Web development
+    - Django
+    - Flask
+    - Web2py
+  - Data Scientist
+    - Pandas
+    - NumPy
+    - SciKit
+  - Game Development
+    - Pygame
+    - Pyopengl
+    - Kivy
+  - Artificial intelligence
+    - TensorFlow
+    - PyTorch
+    - Keras
+  - Ethical Hacker
+    - Scapy
+    - Flowgrep
+    - Subbrute
+  - Automation
+    - Selenium
+    - Pytest
+    - Pyunit
+
+```python
+# Example of a simple Python program
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("World"))
+```
+
+#### Variables and Data Types
+
+- Automatically inferred data types
+
+```python
+# Variables
+x = 10          # Integer
+y = 3.14        # Float
+name = "Alice"  # String
+is_active = True  # Boolean
+nothing = None    # NoneType
+```
+
+- Data Type Conversion
+
+```python
+num = int('30')
+num2 = float('3.14')
+num3 = str(123)
+num4 = bool(1)
+```
+
+- Value Handling
+
+```python
+# Integer
+num = 10
+num.bit_length()  # Number of bits required to represent the integer
+num.to_bytes(2, byteorder='big')  # Convert integer to bytes
+
+# Float
+num_float = 3.14
+num_float.is_integer()  # Check if the float is an integer
+num_float.as_integer_ratio()  # Convert float to a fraction (numerator, denominator)
+
+# Boolean
+flag = True
+not flag  # Logical NOT
+flag and False  # Logical AND
+flag or False  # Logical OR
+
+# String
+text = "Hello, World!"
+text.upper()  # Convert to uppercase
+text.lower()  # Convert to lowercase
+text.replace("World", "Python")  # Replace substring
+text.split(", ")  # Split the string into a list of substrings
+text.strip()  # Remove leading and trailing whitespace
+text.startswith("Hello")  # Check if the string starts with a substring
+text.endswith("World!")  # Check if the string ends with a substring
+text.find("World")  # Find the position of a substring (returns -1 if not found)
+text.count("o")  # Count the occurrences of a substring
+text.isalpha()  # Check if all characters in the string are alphabetic
+text.isdigit()  # Check if all characters in the string are digits
+text.isspace()  # Check if all characters in the string are whitespace
+text.isalnum()  # Check if all characters in the string are alphanumeric
+```
+
+#### Operators
+
+- Arithmetic: `+`, `-`, `*`, `/`, `//`, `%`, `**`
+
+- Comparison: `==`, `!=`, `<`, `>`, `<=`, `>=`
+
+- Logical: `and`, `or`, `not`
+
+```python
+# Example of operators
+a = 5
+b = 3
+print(a + b)  # Addition
+print(a > b)  # Comparison
+print(a > 0 and b > 0)  # Logical
+print(a ** b)  # Exponentiation
+print(a // b)  # Floor division
+print(a % b)  # Modulus
+print(not (a < b))  # Logical NOT
+```
+
+#### Conditionals
+
+- `if`, `elif`, `else`
+
+```python
+# Example of conditionals
+age = 18
+if age < 18:
+    print("You are a minor.")
+elif age == 18:
+    print("You just became an adult.")
+else:
+    print("You are an adult.")
+```
+
+- Ternary
+
+```python
+# Example of ternary operator
+age = 18
+status = "Adult" if age >= 18 else "Minor"
+print(status)
+```
+
+#### Loops
+
+- `for` and `while`
+
+```python
+# Example of a for loop
+for i in range(5):
+    print(i)
+
+# Example of a while loop
+count = 0
+while count < 5:
+    print(count)
+    count += 1
+
+count2 = -1
+while count2 < 10:
+    count2 += 1
+    if (count2 == 5):
+        continue  # Skip the rest of the loop when count2 is 5
+    elif (count2 == 6):
+        break  # Exit the loop when count2 is 6
+    print(count2)
+```
+
+- Loop in list
+
+```python
+# Looping through a list
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)
+```
+
+#### Lists
+
+```python
+# Example of a list
+fruits = ["apple", "banana", "cherry"]
+print(fruits)
+
+# Accessing elements
+print(fruits[0])  # First element
+
+# Adding elements
+fruits.append("date")
+
+# Removing elements
+fruits.remove("banana")
+```
+
+- List comprehension
+
+```python
+# Example of list comprehension
+squares = [x**2 for x in range(10)]
+print(squares)
+```
+
+- Tuples
+
+```python
+# Example of a tuple
+coordinates = (10, 20)
+print(coordinates)
+
+# Accessing elements
+print(coordinates[0])  # First element
+
+# Tuples are immutable
+# coordinates[0] = 5  # This would raise an error
+```
+
+#### Dictionaries
+
+```python
+# Example of a dictionary
+person = {
+    "name": "Alice",
+    "age": 30,
+    "city": "New York",
+    "active": True
+}
+
+print(person['name'])
+
+# Adding a new key-value pair
+person['email'] = "alice@example.com"
+
+# Removing a key-value pair
+del person['age']
+
+# Iterating through a dictionary
+for key, value in person.items():
+    print(f"{key}: {value}")
+```
+
+#### Functions
+
+```python
+# Example of a function
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("World"))
+
+# Function with default parameters
+def greet(name="World"):
+    return f"Hello, {name}!"
+
+# Returning multiple values
+def get_coordinates():
+    return (10, 20)
+
+x, y = get_coordinates()
+print(x, y)
+```
+
+- Type hints
+
+```python
+# Example of type hints
+def add_numbers(a: int, b: int) -> int:
+    return a + b
+print(add_numbers(3, 5))
+```
+
+- \*args
+
+```python
+def sum(*numbers):
+    result = 0
+    for num in numbers:
+        result += num
+    return result
+
+print(sum(1, 2, 3, 4, 5))
+```
+
+- \*\*kwargs
+
+```python
+def print_info(**info):
+    for key, value in info.items():
+        print(f"{key}: {value}")
+
+print_info(name="Alice", age=30, city="New York")
+```
+
+#### Built-in Functions
+
+```python
+# f-string
+name = "Alice"
+age = 30
+print(f"My name is {name} and I am {age} years old.")
+
+# Example of built-in functions
+numbers = [1, 2, 3, 4, 5]
+print(len(numbers))  # Length of the list
+print(sum(numbers))  # Sum of the list
+print(max(numbers))  # Maximum value
+print(min(numbers))  # Minimum value
+
+# Using map and filter
+squared_numbers = list(map(lambda x: x**2, numbers))
+even_numbers = list(filter(lambda x: x % 2 == 0, numbers))
+
+type_of = type(10)  # Gets the type of an object
+range_numbers = list(range(10))  # Creates a list of numbers from 0 to 9
+descend_range = list(range(10, 0, -1))  # from 10 to 1 in descending order
+float_num = float("3.14")  # Converts string to float
+formatted_string = f"Hello, {name}!"  # Formatted string
+
+input_val = input("Enter something: ")  # Takes user input
+obj = object()  # Creates a new object
+properties = property()  # Creates a property for a class
+enumerate_list = list(enumerate(['a', 'b', 'c']))  # Enumerates a list
+hex_value = hex(255)  # Converts 255 to hexadecimal representation
+
+zip_arr = zip([1, 2, 3], ['a', 'b', 'c'])  # Zips two lists together
+slice_obj = slice(1, 5)  # Creates a slice object
+sorted_list = sorted([3, 1, 2])  # Sorts a list
+set_obj = set([1, 2, 3, 2])  # Creates a set (unique elements)
+globals_dict = globals()  # Returns a dictionary of global variables
+dir_list = dir()  # Returns a list of names in the current local scope
+
+hash_value = hash("Hello")  # Gets the hash value of a string
+bt_arr = bytearray(b"Hello")  # Creates a bytearray from bytes
+binary = bin(10)  # Converts 10 to binary representation
+
+bol = bool(1)  # Converts 1 to boolean (True)
+all_true = all([True, True, False])  # Checks if all elements are True
+any_true = any([False, False, True])  # Checks if any element is True
+
+breakpoint()  # Sets a breakpoint for debugging
+```
+
+#### Asynchronous Programming
+
+```python
+import asyncio
+
+async def main():
+    print("Hello, Async World!")
+
+asyncio.run(main())
+```
+
+#### Classes and Objects
+
+```python
+# Example of a class
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        return f"Hello, my name is {self.name} and I am {self.age} years old."
+
+person1 = Person("Alice", 30)
+print(person1.greet())
+```
+
+#### Exceptions
+
+```python
+# Example of exception handling
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("You can't divide by zero!")
+finally:
+    print("This will always execute.")
+```
+
+```python
+try:
+    with open("file.txt", "r") as file:
+        content = file.read()
+except FileNotFoundError:
+    print("File not found.")
+```
+
+#### Modules and Packages
+
+```python
+# Example of importing a module
+import math
+print(math.sqrt(16))  # Output: 4.0
+```
+
+```python
+# Example of importing specific functions
+from math import sqrt, pi
+print(sqrt(25))  # Output: 5.0
+print(pi)        # Output: 3.141592653589793
+```
+
+- Creating a module
+
+```python
+# my_module.py
+def greet(name):
+    return f"Hello, {name}!"
+```
+
+```python
+# main.py
+from my_module import greet
+print(greet("World"))
+```
+
+#### JSON Handling
+
+```python
+import json
+
+user = {
+    "name": "Alice",
+    "age": 30,
+    "city": "New York"
+}
+
+json_user = json.dumps(user)  # Convert to JSON string
+print(json_user)
+print(json.loads(json_user))  # Convert back to Python dictionary
+```
+
+#### File Handling
+
+```python
+# Writing to a file
+with open("example.txt", "w") as file:
+    file.write("Hello, World!")
+```
+
+```python
+# Reading from a file
+with open("example.txt", "r") as file:
+    content = file.read()
+print(content)
+```
+
+#### Http Requests
+
+```python
+import requests
+
+response = requests.get("https://api.github.com")
+if response.status_code == 200:
+    print(response.json())
+```
+
+#### Regular Expressions
+
+```python
+import re
+pattern = r"\b\w+\b"
+text = "Hello, world!"
+matches = re.findall(pattern, text)
+print(matches)
+```
+
+#### OOP Example
+
+```python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+        self.age = 0
+
+    def speak(self):
+        return f"{self.name} makes a sound."
+
+    def birthday(self):
+        self.age += 1
+        return f"{self.name} is now {self.age} years old."
+
+class Pet:
+    def __init__(self, owner):
+        self.owner = owner
+
+    def display_owner(self):
+        return f"Owner: {self.owner}"
+
+class Dog(Animal, Pet):
+    def __init__(self, name, owner):
+        Animal.__init__(self, name)
+        Pet.__init__(self, owner)
+
+    def speak(self):
+        return f"{self.name} barks."
+
+class Cat(Animal, Pet):
+    def __init__(self, name, owner):
+        Animal.__init__(self, name)
+        Pet.__init__(self, owner)
+
+    def speak(self):
+        return f"{self.name} meows."
+
+dog = Dog("Buddy", "Alice")
+
+cat = Cat(name="Whiskers", owner="Bob")
+
+print(dog.speak())  # Output: Buddy barks.
+print(cat.speak())  # Output: Whiskers meows.
+print(dog.birthday())  # Buddy is now 1 years old.
+print(cat.birthday())  # Whiskers is now 1 years old.
+print(dog.display_owner())  # Owner: Alice
+print(cat.display_owner())  # Owner: Bob
+
+```
+
+- Inheritance
+
+```python
+class Vehicle:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+
+    def display_info(self):
+        return f"{self.brand} {self.model}"
+
+class Car(Vehicle):
+    def __init__(self, brand, model, doors):
+        super().__init__(brand, model)
+        self.doors = doors
+
+    def display_info(self):
+        return f"{self.brand} {self.model} with {self.doors} doors"
+
+car = Car("Toyota", "Corolla", 4)
+print(car.display_info())  # Output: Toyota Corolla with 4 doors
+```
+
+- Polymorphism
+
+```python
+class Animal:
+    def speak(self):
+        return "Animal makes a sound."
+
+class Dog(Animal):
+    def speak(self):
+        return "Dog barks."
+
+class Cat(Animal):
+    def speak(self):
+        return "Cat meows."
+
+class Canary(Animal):
+    def speak(self):
+        return "Bird sings."
+
+class Parrot(Animal):
+    def speak(self):
+        return "Parrot talks."
+
+animals = [Animal(), Dog(), Cat(), Canary(), Parrot()]
+
+for animal in animals:
+    print(animal.speak())
+```
+
+- Aggregation
+
+```python
+class Engine:
+    def __init__(self, horsepower):
+        self.horsepower = horsepower
+
+class Car:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+        self.engine = None
+
+    def set_engine(self, engine):
+        self.engine = engine
+
+    def display_info(self):
+        return f"{self.brand} {self.model} with {self.engine.horsepower} HP"
+
+
+car = Car("Toyota", "Corolla")
+
+engine = Engine(150)
+car.set_engine(engine)
+
+print(car.display_info())  # Output: Toyota Corolla with 150 HP
+```
+
+- Nested Classes
+
+```python
+class Computer:
+    def __init__(self, brand, model, cpu_brand, cpu_cores, gpu_brand, gpu_memory, ram_brand, ram_capacity, storage_brand, storage_capacity):
+        self.brand = brand
+        self.model = model
+        self.cpu = self.CPU(cpu_brand, cpu_cores)
+        self.gpu = self.GPU(gpu_brand, gpu_memory)
+        self.ram = self.RAM(ram_brand, ram_capacity)
+        self.storage = self.Storage(storage_brand, storage_capacity)
+
+    def display_info(self):
+        return (f"{self.brand} {self.model} with CPU: {self.cpu.display_info()}, "
+                f"GPU: {self.gpu.display_info()}, "
+                f"RAM: {self.ram.display_info()}, "
+                f"Storage: {self.storage.display_info()}")
+
+    class CPU:
+        def __init__(self, brand, cores):
+            self.brand = brand
+            self.cores = cores
+        def display_info(self):
+            return f"{self.brand} {self.cores} cores"
+
+    class GPU:
+        def __init__(self, brand, memory):
+            self.brand = brand
+            self.memory = memory
+        def display_info(self):
+            return f"{self.brand} {self.memory} GB"
+
+    class RAM:
+        def __init__(self, brand, capacity):
+            self.brand = brand
+            self.capacity = capacity
+        def display_info(self):
+            return f"{self.brand} {self.capacity} GB"
+
+    class Storage:
+        def __init__(self, brand, capacity):
+            self.brand = brand
+            self.capacity = capacity
+        def display_info(self):
+            return f"{self.brand} {self.capacity} GB"
+
+computer = Computer("Dell", "XPS 15", "Intel", 8, "NVIDIA", 6, "Corsair", 16, "Samsung", 512)
+print(computer.display_info())
+
+```
+
+## Flask
+
+- Lightweight Python web framework for building web applications, REST APIs, backend services, and microservices.
+
+#### Create a project
+
+```bash
+mkdir my_flask_app
+cd my_flask_app
+python -m venv venv
+source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+pip install flask
+```
+
+#### Create a basic Flask app
+
+```python
+my_flask_app/
+├── .venv/
+└── app.py
+```
+
+```python
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Hello, Flask!"
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+#### HTTP Methods
+
+```python
+@app.route("/users", methods=["GET"])
+def get_users():
+    return "Getting users"
+
+@app.route("/users", methods=["POST"])
+def create_user():
+    return "Creating a new user"
+
+@app.route("/users/<int:user_id>", methods=["PUT"])
+def update_user(user_id):
+    return f"Updating user with ID {user_id}"
+
+@app.route("/users/<int:user_id>", methods=["DELETE"])
+def delete_user(user_id):
+    return f"Deleting user with ID {user_id}"
+```
+
+#### Short HTTP Methods
+
+```python
+@app.get("/users")
+def get_users():
+    return "Getting users"
+
+@app.post("/users")
+def create_user():
+    return "Creating a new user"
+
+@app.put("/users/<int:user_id>")
+def update_user(user_id):
+    return f"Updating user with ID {user_id}"
+
+@app.delete("/users/<int:user_id>")
+def delete_user(user_id):
+    return f"Deleting user with ID {user_id}"
+```
+
+#### Parameters
+
+```python
+# <string:name>
+# <int:id>
+# <float:price>
+# <path:file_path>
+# <uuid:user_id>
+
+@app.get("/users/<int:user_id>")
+def get_user(user_id):
+    return f"Getting user with ID {user_id}"
+```
+
+#### Query Parameters
+
+```python
+# /users?page=2&limit=10
+
+@app.get("/users")
+def get_users():
+    page = request.args.get("page", 1, type=int)
+    limit = request.args.get("limit", 10, type=int)
+
+    return {
+        "page": page,
+        "limit": limit
+    }
+```
+
+#### Request Object
+
+```python
+from flask import request
+
+@app.post("/users")
+def create_user():
+    data = request.get_json()
+
+    name = data.get("name")
+    email = data.get("email")
+
+    return {
+        "name": name,
+        "email": email
+    }, 201
+```
+
+#### Response Object
+
+- Dictionary are automatically converted to JSON response
+
+```python
+from flask import jsonify
+
+@app.get("/users")
+def get_users():
+    users = [{"id": 1, "name": "Alice"}, {"id": 2, "name": "Bob"}]
+    return jsonify(users)
+```
+
+#### Flask Blueprints
+
+- Blueprints allow you to organize your Flask application into smaller and reusable components.
+
+```python
+from flask import Blueprint
+
+users_bp = Blueprint("users", __name__)
+
+@users_bp.get("/users")
+def get_users():
+    return "Getting users"
+
+@users_bp.post("/users")
+def create_user():
+    return "Creating a new user"
+
+@users_bp.put("/users/<int:user_id>")
+def update_user(user_id):
+    return f"Updating user with ID {user_id}"
+
+@users_bp.delete("/users/<int:user_id>")
+def delete_user(user_id):
+    return f"Deleting user with ID {user_id}"
+```
+
+```python
+def create_app():
+    app = Flask(__name__)
+
+    app.register_blueprint(users_bp)
+
+    return app
+```
+
+#### Error Handling
+
+- Error handlers allow you to define custom responses for different HTTP error codes.
+
+```python
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.errorhandler(404)
+def not_found(error):
+    return jsonify({"error": "Not found"}), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    return jsonify({"error": "Internal server error"}), 500
+```
+
+#### Flask Middleware
+
+- Middleware allows you to execute code before or after each request.
+
+```python
+from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.before_request
+def before_request():
+    print(f"Before request: {request.path}")
+
+@app.after_request
+def after_request(response):
+    print(f"After request: {request.path}")
+    return response
+```
+
+#### Flask Authentication
+
+- JWT and cookie-based authentication are common methods for securing Flask applications.
+
+```python
+from flask import Flask, request, jsonify
+import jwt
+import datetime
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = "your_secret_key"
+
+@app.post("/login")
+def login():
+    data = request.get_json()
+    username = data.get("username")
+    password = data.get("password")
+
+    # Dummy user validation
+    if username == "alice" and password == "password123":
+        token = jwt.encode(
+            {"user": username, "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=1)},
+            app.config["SECRET_KEY"],
+            algorithm="HS256"
+        )
+        response = jsonify({"message": "Logged in"})
+        response.set_cookie("access_token", token, httponly=True, secure=True, samesite="Lax")
+        return response
+    else:
+        return jsonify({"error": "Invalid credentials"}), 401
+
+@app.get("/profile")
+def profile():
+    token = request.cookies.get("access_token")
+    if not token:
+        return jsonify({"error": "Missing token"}), 401
+
+    try:
+        payload = jwt.decode(token, app.config["SECRET_KEY"], algorithms=["HS256"])
+        return jsonify({"user": payload["user"]})
+    except jwt.PyJWTError:
+        return jsonify({"error": "Invalid or expired token"}), 401
+```
+
+#### Database Integration
+
+> SQLite
+
+```python
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///example.db"
+db = SQLAlchemy(app)
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False)
+
+    @classmethod
+    def add(cls, username, email, password_hash):
+        user = cls(username=username, email=email, password_hash=password_hash)
+        db.session.add(user)
+        db.session.commit()
+        return user
+
+    def update(self, username=None, email=None, password_hash=None):
+        if username is not None:
+            self.username = username
+        if email is not None:
+            self.email = email
+        if password_hash is not None:
+            self.password_hash = password_hash
+        db.session.commit()
+        return self
+
+    def __repr__(self):
+        return f"<User {self.username}>"
+
+@app.before_first_request
+def create_tables():
+    db.create_all()
+```
+
+> PostgreSQL
+
+```python
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://username:password@localhost/exampledb"
+db = SQLAlchemy(app)
+
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False)
+
+    @classmethod
+    def add(cls, username, email, password_hash):
+        user = cls(username=username, email=email, password_hash=password_hash)
+        db.session.add(user)
+        db.session.commit()
+        return user
+
+    def update(self, username=None, email=None, password_hash=None):
+        if username is not None:
+            self.username = username
+        if email is not None:
+            self.email = email
+        if password_hash is not None:
+            self.password_hash = password_hash
+        db.session.commit()
+        return self
+
+    def __repr__(self):
+        return f"<User {self.username}>"
+
+@app.before_first_request
+def create_tables():
+    db.create_all()
+```
+
+#### Testing Flask
+
+```python
+import unittest
+from my_flask_app import app, db, User
+
+class UserModelTestCase(unittest.TestCase):
+    def setUp(self):
+        app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+        app.config["TESTING"] = True
+        self.app = app.test_client()
+        with app.app_context():
+            db.create_all()
+
+    def tearDown(self):
+        with app.app_context():
+            db.session.remove()
+            db.drop_all()
+
+    def test_add_user(self):
+        with app.app_context():
+            user = User.add(username="testuser", email="test@example.com", password_hash="hashedpassword")
+            self.assertIsNotNone(user.id)
+
+    def test_update_user(self):
+        with app.app_context():
+            user = User.add(username="testuser", email="test@example.com", password_hash="hashedpassword")
+            user.update(username="updateduser")
+            self.assertEqual(user.username, "updateduser")
+
+if __name__ == "__main__":
+    unittest.main()
+```

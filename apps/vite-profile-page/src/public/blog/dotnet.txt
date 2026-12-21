@@ -1,0 +1,210 @@
+## .NET
+
+### .NET Ecosystem
+
+- C# - Language
+- .NET - Platform / Framework
+- ASP.NET - Web Framework
+- .NET SDK - Software Development Kit
+- CLR - Common Language Runtime
+- NuGet - Package Manager
+
+> .NET Framework vs .NET
+
+- .NET Framework is the original implementation of .NET, primarily for Windows. It is a mature and stable framework that has been around since 2002. It supports a wide range of applications, including desktop, web, and mobile.
+
+- .NET is a cross-platform, open-source implementation of .NET. It was introduced in 2016 and is designed to be modular, lightweight, and high-performance. It supports modern application development, including cloud, web, and microservices.
+
+> CLR (Common Language Runtime)
+
+- The CLR is the virtual machine component of the .NET Framework. It manages the execution of .NET programs, providing services such as memory management, security, and exception handling.
+
+> .NET SDK (Software Development Kit)
+
+- The .NET SDK is a set of tools and libraries that developers use to build .NET applications. It includes the .NET runtime, compilers, and other necessary tools for development.
+
+```bash
+dotnet --version
+dotnet --info
+
+dotnet new console -n MyApp # Creates a new console application
+dotnet run # Runs the application
+dotnet build # Builds the application
+dotnet test # Runs tests for the application
+dotnet publish # Publishes the application for deployment
+```
+
+> NuGet (Package Manager)
+
+- Easily add, update, and manage third-party libraries and dependencies.
+
+```bash
+dotnet add package <PackageName> # Adds a NuGet package to the project
+dotnet remove package <PackageName> # Removes a NuGet package from the project
+dotnet list package # Lists all NuGet packages in the project
+```
+
+> ASP.NET (Web Framework)
+
+- ASP.NET is a web framework for building modern web applications and APIs. It is built on top of the .NET platform and provides features such as MVC architecture, Razor pages, and Web API support.
+
+```csharp
+// Example of a simple ASP.NET Core controller
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/users")]
+public class UsersController : ControllerBase
+{
+    [HttpGet]
+    public IActionResult GetUsers()
+    {
+        return Ok(new[]
+        {
+            new { Id = 1, Name = "John" },
+            new { Id = 2, Name = "Mary" }
+        });
+    }
+}
+```
+
+### Dependency Injection
+
+- Dependency Injection (DI) is a design pattern used to achieve Inversion of Control (IoC) between classes and their dependencies. In .NET, DI is built into the framework and is commonly used in ASP.NET Core applications.
+
+```csharp
+// Example of configuring DI in ASP.NET Core
+public class Startup
+{
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddControllers();
+        services.AddScoped<IUserService, UserService>(); // Registering a service
+    }
+}
+```
+
+```csharp
+// Example of using DI in a controller
+[ApiController]
+[Route("api/users")]
+public class UsersController : ControllerBase
+{
+    private readonly IUserService _userService;
+
+    public UsersController(IUserService userService)
+    {
+        _userService = userService;
+    }
+}
+```
+
+### Entity Framework Core
+
+- Entity Framework Core (EF Core) is an Object-Relational Mapper (ORM) that enables .NET developers to work with a database using .NET objects. It eliminates the need for most of the data-access code that developers usually need to write.
+
+- Instead of writting: `SELECT * FROM users WHERE id = 10`;
+
+```csharp
+var user = await db.Users
+    .FirstOrDefaultAsync(x => x.Id == 10);
+```
+
+> Entity
+
+```csharp
+public class User
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; } = "";
+
+    public string Email { get; set; } = "";
+}
+```
+
+> Database Context
+
+```csharp
+public class AppDbContext : DbContext
+{
+    public DbSet<User> Users { get; set; }
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    {
+    }
+}
+```
+
+> Registering DbContext in Startup
+
+```csharp
+public class Startup
+{
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDbContext<AppDbContext>(options =>
+            options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
+    }
+}
+```
+
+### Middlewares
+
+> Pipeline
+
+```txt
+Request
+Middleware
+Authentication
+Authorization
+Controller
+Service
+Database
+Response
+```
+
+```csharp
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+```
+
+> Middleware
+
+```csharp
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Request received");
+
+    await next();
+
+    Console.WriteLine("Response sent");
+});
+```
+
+### Async Programming
+
+> Async/Await/Task
+
+- The `async` and `await` keywords are used to define asynchronous methods, and the `Task` class represents an asynchronous operation.
+
+```csharp
+public async Task<User> GetUserAsync(int id)
+{
+    var user = await db.Users
+        .FirstOrDefaultAsync(x => x.Id == id);
+    return user;
+}
+```
+
+### LINQ (Language Integrated Query)
+
+> Query collections of data using a syntax similar to SQL.
+
+```csharp
+var users = db.Users
+    .Where(u => u.Name.StartsWith("J"))
+    .OrderBy(u => u.Name)
+    .Select(u => new { u.Id, u.Name })
+    .ToList();
+```
