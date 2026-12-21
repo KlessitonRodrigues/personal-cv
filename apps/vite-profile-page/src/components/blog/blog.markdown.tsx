@@ -87,7 +87,7 @@ export const Container = styled.div(
     }
     pre {
       color: ${theme.colors.text1};
-      background-color: ${theme.colors.bg2};
+      background-color: ${theme.colors.bg3};
       padding: ${cssSize(2)} ${cssSize(4)};
       overflow-x: auto;
       code {

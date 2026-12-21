@@ -13,7 +13,6 @@ import {
   LuImage,
   LuMenu,
   LuMoon,
-  LuNotebookPen,
   LuPaintbrush,
   LuPrinter,
   LuStar,
@@ -31,6 +30,7 @@ import {
   PiDotOutlineFill,
   PiFileCSharp,
   PiGithubLogoBold,
+  PiGraph,
   PiOpenAiLogo,
   PiStudentBold,
   PiTranslateBold,
@@ -41,6 +41,7 @@ import {
   RiFileTextLine,
   RiLinkedinFill,
   RiLoader5Line,
+  RiPencilLine,
   RiQuillPenLine,
   RiWhatsappLine,
 } from 'react-icons/ri';
@@ -194,7 +195,7 @@ const iconMap = {
   dot: <PiDotOutlineFill />,
   redux: <SiRedux />,
   openAI: <PiOpenAiLogo />,
-  notebook: <LuNotebookPen />,
+  notebook: <RiPencilLine />,
   daisyUI: <SiDaisyui />,
   transformers: <SiJavascript />,
   huggingFace: <SiHuggingface />,
@@ -242,6 +243,7 @@ const iconMap = {
   dotnet: <SiDotnet />,
   django: <SiDjango />,
   flask: <SiFlask />,
+  graph: <PiGraph />,
 };
 
 export type IconsType = keyof typeof iconMap;

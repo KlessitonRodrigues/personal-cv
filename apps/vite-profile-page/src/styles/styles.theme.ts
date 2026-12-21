@@ -78,7 +78,7 @@ export const getTheme = (dark: boolean, color: IThemeColors) => {
       mainText: material.grey['50'],
       bg1: ant.gray['100'],
       bg2: ant.gray['200'],
-      bg3: ant.gray['400'],
+      bg3: ant.gray['300'],
       bg4: ant.gray['500'],
       text1: ant.gray['900'],
       text2: ant.gray['800'],
