@@ -237,8 +237,8 @@
   "blog_category_methodology": "Metodologia",
   "blog_category_ai": "Inteligência Artificial",
 
-  "blog_javascript": "Javascript e Typescript com NodeJS, bancos de dados SQL e NoSQL",
-  "blog_typescript": "Introdução à Typescript e aplicações com NodeJS",
+  "blog_javascript": "Introdução à Javascript e programação assíncrona",
+  "blog_typescript": "Introdução à Typescript e programação orientada a objetos",
   "blog_nodejs": "Introdução à Node.js e aplicações Serverless",
   "blog_sql": "Introdução à SQL e bancos de dados relacionais",
   "blog_linux": "Introdução à Linux e Shell Script",
@@ -265,6 +265,8 @@
   "blog_html": "Introdução à HTML e Estrutura de Páginas Web",
   "blog_css": "Introdução à CSS e Estilização de Páginas Web",
   "blog_markdown": "Introdução à Markdown e Formatação de Texto",
+  "blog_data_cience": "Introdução à Ciência de Dados e Aprendizado de Máquina",
+  "blog_claude_code": "Introdução à Claude Code e Modelos de IA da Anthropic",
 
   "see_more": "Ver Mais"
 }

@@ -359,15 +359,3 @@ export class RolesGuard implements CanActivate {
   }
 }
 ```
-
-### 10. File Upload
-
-### 11. E-mail Service
-
-### 12. WebSocket
-
-### 13. Testing
-
-### 14. TypeORM
-
-### 15. Deployment

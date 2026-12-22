@@ -12,11 +12,18 @@ export type BlogListItem = {
 
 export const blogList = (t: TFunction): BlogListItem[] => [
   {
-    name: t('blog_aws'),
-    category: t('blog_category_cloud'),
-    url: 'blog/aws',
-    file: 'aws.txt',
-    icon: 'aws',
+    name: t('blog_javascript'),
+    category: t('blog_category_language'),
+    url: 'blog/javascript',
+    file: 'javascript.txt',
+    icon: 'javascript',
+  },
+  {
+    name: t('blog_typescript'),
+    category: t('blog_category_language'),
+    url: 'blog/typescript',
+    file: 'typescript.txt',
+    icon: 'typescript',
   },
   {
     name: t('blog_react'),
@@ -26,15 +33,23 @@ export const blogList = (t: TFunction): BlogListItem[] => [
     icon: 'react',
   },
   {
-    name: t('blog_regex'),
-    category: t('blog_category_language'),
-    url: 'blog/regex',
-    file: 'regex.txt',
-    icon: 'textDocument',
+    name: t('blog_sql'),
+    category: t('blog_category_database'),
+    url: 'blog/sql',
+    file: 'sql.txt',
+    icon: 'database',
   },
   {
-    name: 'Claude Code',
-    category: 'AI',
+    name: t('blog_aws'),
+    category: t('blog_category_cloud'),
+    url: 'blog/aws',
+    file: 'aws.txt',
+    icon: 'aws',
+  },
+
+  {
+    name: t('blog_claude_code'),
+    category: t('blog_category_ai'),
     url: 'blog/claude-notes',
     file: 'claude.notes.txt',
     icon: 'claude',
@@ -45,13 +60,6 @@ export const blogList = (t: TFunction): BlogListItem[] => [
     url: 'blog/ai-agents',
     file: 'ai-agents.txt',
     icon: 'openAI',
-  },
-  {
-    name: t('blog_sql'),
-    category: t('blog_category_database'),
-    url: 'blog/sql',
-    file: 'sql.txt',
-    icon: 'database',
   },
   {
     name: t('blog_clojure'),
@@ -110,13 +118,6 @@ export const blogList = (t: TFunction): BlogListItem[] => [
     icon: 'graph',
   },
   {
-    name: t('blog_javascript'),
-    category: t('blog_category_language'),
-    url: 'blog/javascript',
-    file: 'javascript.txt',
-    icon: 'javascript',
-  },
-  {
     name: t('blog_mongodb'),
     category: t('blog_category_database'),
     url: 'blog/mongodb',
@@ -131,11 +132,18 @@ export const blogList = (t: TFunction): BlogListItem[] => [
     icon: 'linux',
   },
   {
-    name: 'Data Science',
-    category: 'Data',
+    name: t('blog_data_cience'),
+    category: t('blog_category_language'),
     url: 'blog/data-science',
     file: 'data.science.txt',
     icon: 'notebook',
+  },
+  {
+    name: t('blog_regex'),
+    category: t('blog_category_language'),
+    url: 'blog/regex',
+    file: 'regex.txt',
+    icon: 'textDocument',
   },
   {
     name: t('blog_html'),

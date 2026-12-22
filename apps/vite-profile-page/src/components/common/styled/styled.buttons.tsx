@@ -10,8 +10,9 @@ export const RoundedBtn = styled.button<IStyledProps>(
     width: ${cssSize(w || 10)};
     height: ${cssSize(h || 10)};
     background-color: ${theme.colors.bg1};
-    color: ${theme.colors.text2};
+    color: ${theme.colors.text1};
     border-radius: ${theme.radius.sm};
+    border: ${theme.border.sm};
     box-shadow: ${theme.shadow.sm};
     transition: opacity 0.1s;
 
@@ -23,7 +24,7 @@ export const RoundedBtn = styled.button<IStyledProps>(
 
 export const RoundedBtnMain = styled(RoundedBtn)(
   ({ theme }) => css`
-    background-color: ${theme.colors.mainBg};
+    background-color: ${theme.colors.main};
     color: ${theme.colors.mainText};
   `,
 );
@@ -31,7 +32,7 @@ export const RoundedBtnMain = styled(RoundedBtn)(
 export const FloatingRoundedBtn = styled(RoundedBtnMain)(
   ({ theme }) => css`
     position: sticky;
-    bottom: ${cssSize(4)};
+    bottom: ${cssSize(10)};
     align-self: flex-start;
     z-index: 10;
     border-radius: ${theme.radius.sm};
@@ -67,7 +68,7 @@ export const OutlineBtnTransparent = styled(RoundedBtn)(
   ({ theme }) => css`
     background-color: transparent;
     color: ${theme.colors.mainText};
-    border: 1px solid ${theme.colors.gray};
+    border: ${theme.border.sm};
   `,
 );
 
