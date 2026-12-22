@@ -1,10 +1,11 @@
 import { BiCog, BiCompass, BiLogoAws, BiLogoHeroku, BiLogoVisualStudio } from 'react-icons/bi';
 import { CgWebsite } from 'react-icons/cg';
-import { FaFacebook, FaJava, FaRegPenToSquare } from 'react-icons/fa6';
+import { FaFacebook, FaJava } from 'react-icons/fa6';
 import {
   LuChevronLeft,
   LuChevronRight,
   LuCircle,
+  LuDatabase,
   LuDatabaseZap,
   LuDownload,
   LuExternalLink,
@@ -29,9 +30,12 @@ import {
   PiDotOutlineFill,
   PiFileCSharp,
   PiGithubLogoBold,
+  PiNotebook,
+  PiNotebookBold,
   PiOpenAiLogo,
   PiStudentBold,
   PiTranslateBold,
+  PiTreeStructure,
 } from 'react-icons/pi';
 import {
   RiBearSmileLine,
@@ -39,6 +43,7 @@ import {
   RiFileTextLine,
   RiLinkedinFill,
   RiLoader5Line,
+  RiPencilLine,
   RiQuillPenLine,
   RiWhatsappLine,
 } from 'react-icons/ri';
@@ -74,6 +79,7 @@ import {
   SiJavascript,
   SiJest,
   SiJira,
+  SiLinux,
   SiLmstudio,
   SiMantine,
   SiMaterialdesign,
@@ -146,6 +152,8 @@ const iconMap = {
   aws: <BiLogoAws />,
   mongoDb: <SiMongodb />,
   dynamodb: <LuDatabaseZap />,
+  database: <LuDatabase />,
+  linux: <SiLinux />,
   nodejs: <SiNodedotjs />,
   sass: <SiSass />,
   springBoot: <SiSpringboot />,
@@ -189,7 +197,7 @@ const iconMap = {
   dot: <PiDotOutlineFill />,
   redux: <SiRedux />,
   openAI: <PiOpenAiLogo />,
-  notebook: <FaRegPenToSquare />,
+  notebook: <PiNotebookBold />,
   daisyUI: <SiDaisyui />,
   transformers: <SiJavascript />,
   huggingFace: <SiHuggingface />,
@@ -237,6 +245,7 @@ const iconMap = {
   dotnet: <SiDotnet />,
   django: <SiDjango />,
   flask: <SiFlask />,
+  graph: <PiTreeStructure />,
 };
 
 export type IconsType = keyof typeof iconMap;

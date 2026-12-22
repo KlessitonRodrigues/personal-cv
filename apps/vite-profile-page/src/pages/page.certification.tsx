@@ -1,4 +1,3 @@
-import { CertificationsNotes } from 'src/components/certifications/certification.notes';
 import {
   SchoolCertifications,
   UdemyCertifications,
@@ -8,7 +7,6 @@ import Page from 'src/components/common/common.page';
 const CertificationPage = () => {
   return (
     <Page>
-      <CertificationsNotes />
       <SchoolCertifications />
       <UdemyCertifications />
     </Page>

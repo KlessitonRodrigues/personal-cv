@@ -1,6 +1,8 @@
 import { Route, createRoutesFromElements } from 'react-router-dom';
 
 import Layout from '../components/layout/layout';
+import BlogPostPage from './blog/blog.post';
+import BlogPage from './page.blog';
 import CertificationPage from './page.certification';
 import ProfilePage from './page.profile';
 import ProjectsPage from './page.projects';
@@ -13,6 +15,8 @@ const Router = createRoutesFromElements(
     <Route path="resume" element={<ResumePage />} />
     <Route path="certification" element={<CertificationPage />} />
     <Route path="projects" element={<ProjectsPage />} />
+    <Route path="blog" element={<BlogPage />} />
+    <Route path="blog/:slug" element={<BlogPostPage />} />
     <Route path="settings" element={<SettingsPage />} />
     <Route path="*" element={<ProfilePage />} />
   </Route>,

@@ -23,6 +23,8 @@ export type IThemeProps = {
     red: string;
     blue: string;
     green: string;
+    orange: string;
+    pink: string;
     white: string;
     black: string;
   };
@@ -57,26 +59,44 @@ export type IThemeProps = {
   };
 };
 
-export const themeColors: Record<IThemeColors, any> = {
-  indigo: { main: material.indigo['300'], mainBg: material.indigo['900'] },
-  purple: { main: material.purple['400'], mainBg: material.purple['900'] },
-  blue: { main: material.blue['400'], mainBg: material.blue['900'] },
-  green: { main: material.green['400'], mainBg: material.green['900'] },
-  magenta: { main: material.red['700'], mainBg: material.red['900'] },
-  red: { main: material.red['700'], mainBg: material.red['900'] },
-  pink: { main: material.pink['700'], mainBg: material.pink['900'] },
-  yellow: { main: ant.gold['700'], mainBg: ant.gold['900'] },
-  orange: { main: ant.orange['700'], mainBg: ant.orange['900'] },
+export const getThemeColors = (isDark: boolean, color: IThemeColors) => {
+  const lightTheme = {
+    indigo: { main: material.indigo['400'], mainBg: material.indigo['900'] },
+    purple: { main: material.purple['700'], mainBg: material.purple['900'] },
+    blue: { main: material.blue['700'], mainBg: material.blue['900'] },
+    green: { main: material.green['700'], mainBg: material.green['900'] },
+    magenta: { main: material.red['700'], mainBg: material.red['900'] },
+    red: { main: material.red['900'], mainBg: material.red['900'] },
+    pink: { main: material.pink['700'], mainBg: material.pink['900'] },
+    yellow: { main: ant.gold['700'], mainBg: ant.gold['900'] },
+    orange: { main: ant.orange['700'], mainBg: ant.orange['900'] },
+  };
+  const darkTheme = {
+    indigo: { main: material.indigo['300'], mainBg: material.indigo['400'] },
+    purple: { main: material.purple['300'], mainBg: material.purple['400'] },
+    blue: { main: material.blue['300'], mainBg: material.blue['400'] },
+    green: { main: material.green['300'], mainBg: material.green['400'] },
+    magenta: { main: material.red['500'], mainBg: material.red['400'] },
+    red: { main: material.red['500'], mainBg: material.red['400'] },
+    pink: { main: material.pink['500'], mainBg: material.pink['400'] },
+    yellow: { main: ant.gold['500'], mainBg: ant.gold['400'] },
+    orange: { main: ant.orange['500'], mainBg: ant.orange['400'] },
+  };
+
+  return isDark ? darkTheme[color] : lightTheme[color];
 };
 
 export const getTheme = (dark: boolean, color: IThemeColors) => {
+  const themeColors = getThemeColors(dark, color);
+
   const theme: IThemeProps = {
     colors: {
-      ...themeColors[color],
+      main: themeColors.main,
+      mainBg: themeColors.mainBg,
       mainText: material.grey['50'],
       bg1: ant.gray['100'],
       bg2: ant.gray['200'],
-      bg3: ant.gray['400'],
+      bg3: ant.gray['300'],
       bg4: ant.gray['500'],
       text1: ant.gray['900'],
       text2: ant.gray['800'],
@@ -134,12 +154,12 @@ export const getTheme = (dark: boolean, color: IThemeColors) => {
     theme.colors.text4 = ant.gray['700'];
     theme.colors.gray = ant.gray['600'];
     theme.colors.white = ant.gray['300'];
-    theme.border.lg = `solid 1px ${ant.gray['800']}`;
-    theme.border.md = `solid 1px ${ant.gray['900']}`;
+    theme.border.lg = `solid 1px ${ant.gray['700']}`;
+    theme.border.md = `solid 1px ${ant.gray['800']}`;
     theme.border.sm = `solid 1px ${ant.gray['900']}`;
-    theme.shadow.lg = '0 0 0 1px #fff5';
-    theme.shadow.md = '0 0 0 1px #fff4';
-    theme.shadow.sm = '0 0 0 1px #fff3';
+    theme.shadow.lg = '0 0 0 1px #fff3';
+    theme.shadow.md = '0 0 0 1px #fff2';
+    theme.shadow.sm = '0 0 0 1px #fff1';
   }
 
   return theme;

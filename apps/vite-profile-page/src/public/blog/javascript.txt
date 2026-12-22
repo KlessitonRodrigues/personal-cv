@@ -1,0 +1,517 @@
+### JAVASCRIPT
+
+#### OBJECTS
+
+```javascript
+const pessoa = {
+  nome: "meria",
+  sobrenome: "ferreira",
+};
+```
+
+#### ACCESS VALUES
+
+```javascript
+pessoa.nome / pessoa["nome"];
+pessoa.sobrenome / pessoa["sobrenome"];
+```
+
+#### DELETE PROPERTIES
+
+```javascript
+delete pessoa.sobrenome;
+```
+
+#### "FOR IN" IN OBJECT (KEYS)
+
+```javascript
+for (key in pessoa) {
+  console.log(key);
+}
+```
+
+#### "FOR IN" IN OBJECT (VALUES)
+
+```javascript
+for (key in pessoa) {
+  const value = pessoa[key];
+}
+```
+
+#### FACTORY / CONSTRUCTOR
+
+**Factory function:**
+
+```javascript
+function criaPessoa(name, lastName){
+    return {
+        name,
+        lastName,
+        // get
+        get name(){ this.name }
+        // set
+        set name(name){ this.name = name }
+        // method
+        fullName(){
+            return `${this.name} ${this.lastName}`
+        }
+    }
+}
+```
+
+**Constructor function:**
+
+```javascript
+function Pessoa(name, lastName) {
+  this.name = name;
+  this.lastName = lastName;
+  this.fullName = function () {
+    /* ... */
+  };
+}
+```
+
+#### CONSTRUCTOR + OBJECT.FREEZE()
+
+```javascript
+function Pessoa(name, lastName) {
+  this.name = name;
+  this.lastName = lastName;
+  Object.freeze(this);
+}
+```
+
+#### DEFINE PROPERTY / DEFINE PROPERTIES
+
+**Using `Object.defineProperty()`:**
+
+```javascript
+function Produto(name, value) {
+  this.value = value;
+
+  Object.defineProperty(this, "name", {
+    enumerable: true, // visible?
+    value: name, // value/function
+    writable: true, // modifiable?
+    configurable: false, // re-configurable
+  });
+}
+```
+
+**Using `Object.defineProperties()`:**
+
+```javascript
+function Produto(name, value) {
+  Object.defineProperties(this, {
+    nome: { ...properties },
+    value: { ...properties },
+  });
+}
+```
+
+#### GETTERS / SETTERS
+
+```javascript
+function Produto(name, value) {
+  this.name = name;
+
+  Object.defineProperty(this, "value", {
+    enumerable: true,
+    get: function () {
+      return value;
+    },
+    set: function (num) {
+      if (typeof num !== "number") throw new TypeError("");
+      value = num;
+    },
+  });
+}
+```
+
+#### OBJECTS (Utility Methods)
+
+**`Object.assign(target, obj1, obj2 ...)`:**
+
+```javascript
+Object.assign({}, obj1, obj2); // Merge or copy an object
+```
+
+**`Object.keys(obj)`:**
+
+```javascript
+Object.keys(obj); // returns the "keys" of the object in an array
+```
+
+**`Object.values(obj)`:**
+
+```javascript
+Object.values(obj); // returns the "values" of the object in an array
+```
+
+**`Object.entries(obj)`:**
+
+```javascript
+Object.entries(obj); // returns an array with sub-arrays: [[key, value], [key, value], ...]
+```
+
+**`Object.getOwnPropertyDescriptor(obj, key)`:**
+
+```javascript
+Object.getOwnPropertyDescriptor(obj, key); // returns the property descriptors of a "key"
+```
+
+#### PROTOTYPES
+
+```javascript
+// methods and attributes belonging to the prototype of the CLASS/CONSTRUCTOR
+// will be passed by reference to the prototype of the INSTANCES
+`CLASS.prototype` === `CLASS_INSTANCE.__proto__`;
+```
+
+#### OBJECT.SETPROTOTYPEOF( )
+
+````javascript
+// assigns a prototype to an object
+const objA = {a: "objA"};
+const objB = {b: "objB"};
+``
+
+Object.setPrototypeOf(objB, objA);
+objB.a //=> "objA"
+
+#### OBJECT.GETPROTOTYPEOF( );
+
+```javascript
+Object.getPrototypeOf(); // returns the prototype of an object
+````
+
+#### INHERITANCE + PROTOTYPE (Classical Inheritance)
+
+```javascript
+function ConstructorA(prop1, prop2) {
+  this.prop1 = prop1;
+  this.prop2 = prop2;
+}
+
+function ConstructorAB(prop1, prop2, prop3) {
+  ConstructorA.call(this, prop1, prop2);
+  this.prop3 = prop3;
+}
+
+// Assigning to ConstructorAB's proto its own constructor and the proto of ConstructorA
+ConstructorAB.prototype = Object.create(ConstructorA.prototype);
+ConstructorAB.prototype.constructor = ConstructorAB;
+```
+
+#### FACTORY FUNCTION + PROTOTYPE (Mixins)
+
+```javascript
+function createObj() {
+  const createObjPrototype = {
+    methodA: function () {},
+    methodB: function () {},
+    methodC: function () {},
+  };
+  return Object.create(createObjPrototype, {
+    propA: { enumerable: true, value: "propA" },
+    propB: { enumerable: true, value: "propB" },
+  });
+}
+```
+
+**Mixin Example:**
+
+```javascript
+const methodA = {
+  methodA: function () {
+    /* implementation */
+  },
+};
+
+const methodB = {
+  methodB: function () {
+    /* implementation */
+  },
+};
+
+const methodC = {
+  methodC: function () {
+    /* implementation */
+  },
+};
+
+const createObjPrototype = Object.assign({}, methodA, methodB, methodC);
+
+function createObj() {
+  return Object.create(createObjPrototype, {
+    propA: { enumerable: true, value: "propA" },
+    propB: { enumerable: true, value: "propB" },
+  });
+}
+```
+
+#### OBJECT.MAP( )
+
+```javascript
+// Allows creating a simple map of the type key/value being "key" of map not restricted to
+// Strings and Symbols
+const myMap = new Map();
+
+// set value
+myMap.set(key, value);
+
+// get value
+myMap.get(key);
+
+// map length
+myMap.size;
+```
+
+#### CLASSES
+
+**Basic Class:**
+
+```javascript
+class ClassObj {
+  constructor(propA, propB) {
+    this.propA = propA;
+    this.propB = propB;
+  }
+  method() {
+    // Instance method
+  }
+}
+```
+
+**Class with Get / Set:**
+
+```javascript
+class ClassObj {
+  constructor(propA, propB) {
+    this.propA = propA;
+    this.propB = propB;
+  }
+  get propA() {
+    return this.propA;
+  }
+  set propA(value) {
+    this.propA = value;
+  }
+}
+```
+
+**Class with Inheritance:**
+
+```javascript
+class ClassObjFather {
+  constructor(propA, propB) {
+    this.propA = propA;
+    this.propB = propB;
+  }
+  method() {
+    /* base method */
+  }
+}
+
+class ClassObjChild extends ClassObjFather {
+  constructor(propA, propB, propC) {
+    super(propA, propB);
+    this.propC = propC;
+  }
+}
+```
+
+**Static Method:**
+
+```javascript
+class ClassObj {
+  method() {
+    // Instance method
+  }
+  static staticMethod() {
+    // Static method (can be called on the class itself)
+  }
+}
+
+// call the static method
+ClassObj.staticMethod();
+
+// call the instance method
+const obj1 = new ClassObj();
+obj1.method();
+
+// obj1.staticMethod() //=> Error: staticMethod is not a function (or similar error depending on strictness)
+```
+
+#### PROMISES
+
+**Basic Promise:**
+
+```javascript
+function asyncFunc (){
+    return new Promise(
+        (resolve, reject) => {
+            // when fail
+            reject("Error");
+            // when success
+            resolve("OK");
+        }
+    );
+}
+
+asyncFunc()
+    .then(response => {
+        console.log(response);
+        // return a new Async Function
+        // the result is passed to next THEN
+        return asyncFunc();
+    })
+    .then(response => {
+        console.log(response);
+    })
+    .catch(error => {
+        console.log(error);
+    })
+    .finally(){
+        // runs regardless of outcome
+    }
+```
+
+**Static Method:**
+
+```javascript
+const asyncFunc = () => new Promise((resolve) => resolve("OK"));
+
+const arrayOfPromises = [asyncFunc(), asyncFunc(), asyncFunc()];
+
+Promise.all(arrayOfPromises).then((resp) =>
+  console.log(resp[0], resp[1], resp[2]),
+);
+```
+
+**`Promise.race()`:**
+
+```javascript
+Promise.race(arrayOfPromises).then((resp) => console.log(resp));
+```
+
+**`Promise.resolve()`:**
+
+```javascript
+const asyncFunc = () => {
+  const isDone = true;
+
+  if (isDone) return Promise.resolve("OK, without wait");
+
+  return new Promise((resolve) => resolve("OK, after wait"));
+};
+
+asyncFunc().then((res) => console.log(res));
+```
+
+**`Promise.reject()`:**
+
+```javascript
+const asyncFunc = () => {
+  const isDone = false;
+  if (isDone) return new Promise((resolve) => resolve("OK, after wait"));
+  return Promise.reject("Error, without wait");
+};
+
+asyncFunc()
+  .then((res) => console.log(res))
+  .catch((err) => console.log(err));
+```
+
+### ES6 (Modules)
+
+#### IMPORT / EXPORT
+
+**Exporting Multiple Items:**
+
+```javascript
+// file1.js
+const A = 10;
+const B = "10";
+const C = (num) => num + 1;
+
+export { A, B, C };
+```
+
+**Importing from another file:**
+
+```javascript
+// file2.js
+import { A, B, C } from "./file1";
+```
+
+#### ALIAS - EXPORT (Renaming exports)
+
+```javascript
+// file1.js
+const A = 10;
+export { A as numberA };
+
+// file2.js
+import { numberA } from "./file1"; // Imports the value aliased as numberA
+```
+
+#### ALIAS - IMPORT (Renaming imports)
+
+```javascript
+// file1.js
+const A = 10;
+export { A };
+
+// file2.js
+import { A as numberA } from "./file1"; // Imports A and names it numberA
+```
+
+#### DIRECT EXPORT
+
+```javascript
+// file1.js
+export const A = 10;
+
+// file2.js
+import { A } from "./file1";
+```
+
+#### IMPORT ALL ( \* ) (Namespace Import)
+
+```javascript
+// file1.js
+export const A = 10;
+export const B = 0;
+
+// file2.js
+import * as numbers from "./file1";
+
+const A = numbers.A;
+const B = numbers.B;
+```
+
+#### EXPORT FUNCTION AS DEFAULT (Default Export)
+
+```javascript
+// file1.js
+export default function sum(a, b) {
+  return a + b;
+}
+
+// file2.js
+import sum from "./file1"; // Default export is imported into the default variable name 'sum'
+```
+
+#### EXPORT DEFAULT VARIABLE/FUNCTION (Mixed Export)
+
+```javascript
+// file1.js
+const A = 10;
+const B = 0;
+
+export { A as default, B };
+
+// file2.js
+import numberA, { B } from "./file1"; // Imports the default export as 'numberA' and named exports as {B}
+```

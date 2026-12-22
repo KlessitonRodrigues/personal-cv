@@ -69,6 +69,9 @@ export const animations = {
   fullWidth: keyframes`
     from { width: 0; }
     to { width: 100%; }`,
+  shakeUp: keyframes`
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.3rem); }`,
   progress: keyframes`
     0% { width: 0; }
     5% { width: 5%; }

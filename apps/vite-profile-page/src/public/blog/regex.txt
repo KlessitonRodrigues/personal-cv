@@ -1,0 +1,99 @@
+## REGULAR EXPRESSIONS \- REGEX
+
+### FLAGS
+
+| Flag | Description |
+| :--- | :--- |
+| `/g` | all matched elements |
+| `/i` | insensitive case |
+| `/m` | multiline |
+| `\w` | `[a-zA-Z0-9_]` |
+| `()` | group |
+| `(?: )` | group without reference |
+| `$1, \1` | group reference |
+| `|` | OR |
+| `\s, \S` | space, not space |
+
+**Example with Flags:**
+
+```javascript
+const text = `The sun was shining on the sea,
+Shining with all his might:
+He did his very best to make
+The billows smooth and bright -
+And this was odd, because it was
+The middle of the night.`;
+
+const sun = /sun/.test(text); // => true
+const SUN = /SUN/.test(text); // => false
+const SUNi = /SUN/i.test(text); // => true
+
+console.log(sun, SUN, SUNi);
+```
+
+### JS STRINGS
+
+| Method | Purpose |
+| :--- | :--- |
+| `str.match()` | to find an expression |
+| `str.replace()` | to replace an expression by another string |
+| `str.search()` | the start index of expression |
+| `str.split()` | to split the string by an expression |
+
+**Example with String Operations:**
+
+```javascript
+const text = `The sun was shining on the sea,
+Shining with all his might:
+He did his very best to make
+The billows smooth and bright -
+And this was odd, because it was
+The middle of the night.`;
+
+const sea = text.match(/sea/gi);
+const seaOrSun = text.match(/sea|sun/gi);
+const replacedSun = text.substr(0, 30).replace(/sun/g, "YELLOW");
+const reference = text.substr(0, 30).replace(/(sun)/g, " \-\> $1 \<- ");
+const cb = text.substr(0, 30).replace(/(sun)/g, (str) => str.toUpperCase());
+
+console.log("STRINGS.ts");
+console.log(sea, seaOrSun);
+console.log(replacedSun);
+console.log(reference);
+console.log(cb);
+```
+
+### QUANTIFIERS
+
+| Quantifier | Meaning |
+| :--- | :--- |
+| `*` | 0 or n |
+| `+` | 1 or n |
+| `?` | 0 or 1 |
+| `{3}` | |
+| `{0, 10}` | min, max |
+| `{3, }` | min, |
+| `{, 5}` | , max |
+
+### GREEDY / NO-GREEDY
+
+*   `\+`: to get the maximum match
+*   `\+?`: to get the minimum match
+
+### CONJUNCTS
+
+| Pattern | Purpose |
+| :--- | :--- |
+| `[abc]` | to find 'a' or 'b' or 'c' |
+| `[abc]+` | to find 'abc' |
+| `[a-c]` | to find a range |
+| `[\u00A0-\u00BA]` | to find a special characters range |
+
+### LOOKS (Lookaheads/Lookbehinds)
+
+*   `(?= )`: Positive lookahead
+*   `(?!)`: Negative lookahead
+*   `(?<= )`: Positive lookbehind
+*   `(?<! )`: Negative lookbehind
+
+***

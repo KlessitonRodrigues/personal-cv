@@ -4,18 +4,18 @@ import { fileURLToPath } from 'node:url';
 
 const WIDTH = 3840;
 const HEIGHT = 1080;
-const DEFAULT_LINE_HEIGHT = 0.85;
+const DEFAULT_LINE_HEIGHT = 0.9;
 const DEFAULT_INCLINATION = 0.08;
 const DEFAULT_INVERT_INCLINATION = false;
-const DEFAULT_LINE_RADIUS = 90;
+const DEFAULT_LINE_RADIUS = 80;
 const DEFAULT_SEED = '409';
-const CIRCLE_MIN = 8;
-const CIRCLE_MAX = 8;
+const CIRCLE_MIN = 7;
+const CIRCLE_MAX = 7;
 const MAIN_COLOR = '#7986cb';
 const BASE_COLOR = '#F4F4F4';
 const DEFAULT_CIRCLE = {
-  size: 0.2,
-  opacity: { min: 0.1, max: 0.7 },
+  size: 0.22,
+  opacity: { min: 0.4, max: 0.7 },
 };
 
 const randomBetween = (random, min, max) => min + random() * (max - min);

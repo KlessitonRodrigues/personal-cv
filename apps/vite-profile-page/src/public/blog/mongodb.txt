@@ -1,0 +1,129 @@
+## MONGODB
+
+### VISÃO GERAL (Overview)
+
+| Feature | NOSQL (Não Relacional) | REDIS | MONGO | Neo4j | BIGTABLE, Cassandra |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Structure** | CHAVE / VALOR | (REDIS) | DOCUMENTOS (JSON) | GRAFO | COLUNA |
+| **Relation** | SQL | NOSQL | Tables | Document | NOSQL |
+| **Scaling** | Clusters | N/A | Horizontal Scaling | N/A | N/A |
+
+### COMANDOS BÁSICOS
+
+```javascript
+// Show local DBs
+db.showdbs(); 
+// Use a specific DB
+db.use("databaseName"); 
+// Show current DB
+db.db;
+// Create a collection in the current DB
+db.createCollection("collectionName");
+// Show collections in the current DB
+db.showcollections();
+// Drop a collection
+db.COLLECTION_NAME.drop();
+```
+
+### INSERÇÕES (Insertions)
+
+**Inserting Data:**
+```javascript
+db.COLLECTION_NAME.insert({ name: "jan/17", month: 1, year: 2017 });
+```
+
+**Inserting or Updating Data (`save`):**
+```javascript
+db.COLLECION_NAME.save({ name: "fev/17", month: 2, year: 2017 });
+```
+
+### CONSULTAS (Queries)
+
+**Find All Documents:**
+```javascript
+db.COLLECTION_NAME.find(); // Returns all documents
+db.COLLECTION_NAME.find().pretty(); // Returns formatted output
+```
+
+**Find One Document:**
+```javascript
+db.COLLECTION_NAME.findOne(); // Returns the first document
+db.COLLECTION_NAME.findOne({ month: 2 }); // Filtered by key
+```
+
+**Filtered Operations:**
+```javascript
+// Logical operator ($or)
+db.COLLECTION_NAME.find( { $or: [{ month: 1 }, { month: 2}] });
+
+// Filter by existence
+db.COLLETION_NAME.find({ month: { $exists: true }});
+
+// Skip records (Pagination start)
+db.COLLECTION_NAME.find({ year: 2017 }).skip(1);
+
+// Limit records (Pagination end)
+db.COLLECTION_NAME.find({ year: 2017 }).limit(1);
+
+// Projection (selecting specific fields)
+db.COLLECTION_NAME.find({ year: {$exists: true}}, {_id: 0, name: 1});
+```
+
+### AGREGAÇÃO (Aggregation)
+
+**Example of Summation and Grouping:**
+```javascript
+db.billingcycles.aggregate([
+  {
+    $project: {
+      credit: { $sum: "$credits.value" },
+      debt: { $sum: "$debts.value" }
+    }
+  },
+  {
+    $group: {
+      _id: null, // Group all documents into one result
+      credit: { $sum: "$credit" },
+      debt: { $sum: "$debt" }
+    }
+  }
+]);
+```
+
+### ATUALIZAÇÂO (Updates)
+
+**Example of Updating Multiple Records:**
+```javascript
+db.COLLECTION_NAME.update({
+  $and: [
+    { month: 1 },
+    { year: 2017 }
+  ],
+  $set: {
+    credits: [
+      { name: "Sálario", value: 5000 }
+    ]
+  }
+});
+```
+
+### CONTADOR E REMOÇÕES (Count and Removals)
+
+**Count Documents:**
+```javascript
+db.COLLECTION_NAME.count(); // Returns the number of documents
+```
+
+**Remove Documents:**
+```javascript
+// Remove based on filter
+db.COLLECTION_NAME.remove({ month: 2 }); 
+
+// Remove a specific subset (e.g., removing the first match)
+db.COLLECTION_NAME.remove({ year: 2017 }, 1); 
+
+// Drop the entire database
+db.dropDatabase();
+```
+
+***

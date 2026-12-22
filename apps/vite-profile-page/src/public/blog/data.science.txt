@@ -1,0 +1,94 @@
+### Data Science
+
+- Datasets source [Kaggle](https://www.kaggle.com/)
+- Environment [Anaconda](https://www.anaconda.com/download)
+- Workflows (Notebook) in data science [Jupyter](https://jupyter.org/)
+- Process datasets [Pandas](https://pandas.pydata.org/docs/index.html)
+- Create charts from datasets [Matplotlib](https://matplotlib.org)
+- Process N-dimensional arrays [Numpy](https://numpy.org/)
+
+#### Pandas
+
+```python
+import pandas as pd
+
+data = pd.read_csv('fifa/data.csv')
+
+data.describe() # Display summary statistics of the dataset
+data.head(20) # Display the first 20 rows of the dataset
+data.tail(20) # Display the last 20 rows of the dataset
+data.columns.tolist() # Display the list of column names in the dataset
+data.index # Display the index (row labels) of the dataset
+
+data[['name', 'age', 'nationality']] # Display the values in the 'name', 'age', and 'nationality' columns of the dataset
+
+data.iloc[:10] # Display the first 10 rows of the dataset using integer-location
+data.iloc[2,2] # Display the value at the 3rd row and 3rd column of the dataset
+data.loc[2, 'age'] # Display the value in the 'age' column of the 3rd row
+
+data.loc[data['nationality'] == 'Spain'] # Display the rows where the 'nationality' column is 'Spain'
+data.loc[data['age'] > 30] # Display the rows where the 'age' column is greater than 30
+
+data.sort_values(by='age') # Sort the dataset by the 'age' column in ascending order
+data.sort_values(by='age', ascending=False) # Sort the dataset by the 'age' column in descending order
+
+data.sort_values('Weight') # Sort the dataset by the 'Weight' column in ascending order
+
+data['age'].mean() # Calculate the average age
+data['nationality'].value_counts() # Count players by nationality
+data['age'].isna().sum() # Count missing values in the 'age' column
+
+data.dropna(subset=['age']) # Remove rows with a missing age
+
+data.fillna({'age': data['age'].median()}) # Replace missing ages with the median age
+data.rename(columns={'name': 'player_name'}) # Rename a column
+
+data.groupby('nationality')['age'].mean() # Calculate the average age by nationality
+data.query("age >= 30 and nationality == 'Spain'") # Filter rows with a query
+data.to_csv('fifa/processed_data.csv', index=False) # Save the dataset to a CSV file
+
+# Validate name, email, and phone formats
+name_pattern = r"^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$"
+email_pattern = r"^[^\s@]+@[^\s@]+\.[^\s@]+$"
+phone_pattern = r"^\+?[0-9][0-9 ()-]{7,}[0-9]$"
+
+data['valid_name'] = data['name'].fillna('').str.match(name_pattern)
+data['valid_email'] = data['email'].fillna('').str.match(email_pattern)
+data['valid_phone'] = data['phone'].fillna('').str.match(phone_pattern)
+data['valid_contact_data'] = data[['valid_name', 'valid_email', 'valid_phone']].all(axis=1)
+
+data.loc[data['valid_contact_data']] # Display the rows with valid contact data
+```
+
+#### Numpy
+
+```python
+import numpy as np
+
+array = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+
+array.shape # Display the shape of the array
+array.ndim # Display the number of dimensions of the array
+array.size # Display the total number of elements in the array
+
+array[0, 0] # Display the value at the first row and first column of the array
+array[:, 1] # Display all the values in the second column of the array
+
+array.reshape(1, 9) # Reshape the array to 1 row and 9 columns
+array.flatten() # Flatten the array to a 1-dimensional array
+```
+
+#### Matplotlib
+
+```python
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4, 5]
+y = [2, 4, 6, 8, 10]
+
+plt.plot(x, y) # Create a line plot of x and y
+plt.xlabel('X-axis') # Set the label for the x-axis
+plt.ylabel('Y-axis') # Set the label for the y-axis
+plt.title('Line Plot') # Set the title of the plot
+plt.show() # Display the plot
+```

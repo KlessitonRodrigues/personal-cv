@@ -1,0 +1,674 @@
+## C#
+
+- [Official C# Documentation](https://docs.microsoft.com/en-us/dotnet/csharp/)
+- Modern, object-oriented programming language developed by Microsoft as part of its .NET initiative (2000).
+- Strongly typed, supports both imperative and declarative programming paradigms.
+
+- used for:
+  - Web development
+    - ASP.NET
+  - Desktop applications
+    - Windows Forms
+    - WPF
+  - Game development
+    - Unity
+  - Mobile applications
+    - Xamarin
+  - Cloud services
+    - Azure
+
+#### Basic
+
+```csharp
+using System;
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Hello, World!");
+    }
+}
+```
+
+> Running it
+
+```csharp
+// Compile the code using the C# compiler (csc)
+dotnet new console -o HelloWorld
+cd HelloWorld
+dotnet run
+```
+
+#### Variables and Data Types
+
+- C# is a statically typed language. A variable is known at compile time.
+
+```csharp
+int age = 30; // Integer
+long population = 7800000000; // Long
+double height = 5.9; // Double
+string name = "John"; // String
+bool isStudent = true; // Boolean
+decimal price = 19.99m; // Decimal
+char grade = 'A'; // Character
+object obj = new object(); // Object
+```
+
+- With the `var` keyword the compiler is able to determine the type of a variable based on the assigned value.
+
+```csharp
+var age = 30; // Inferred as int
+var name = "John"; // Inferred as string
+var isStudent = true; // Inferred as bool
+```
+
+- With `constant` keyword, the value of a variable cannot be changed after it is initialized.
+
+```csharp
+const double Pi = 3.14159; // Constant variable
+```
+
+#### Operators
+
+```csharp
+// Arithmetic Operators
+int a = 10;
+int b = 3;
+int sum = a + b; // Addition
+int difference = a - b; // Subtraction
+int product = a * b; // Multiplication
+double quotient = (double)a / b; // Division
+int remainder = a % b; // Modulus
+// Comparison Operators
+bool isEqual = (a == b); // Equal to
+bool isNotEqual = (a != b); // Not equal to
+bool isGreater = (a > b); // Greater than
+bool isLess = (a < b); // Less than
+bool isGreaterOrEqual = (a >= b); // Greater than or equal to
+bool isLessOrEqual = (a <= b); // Less than or equal to
+// Logical Operators
+bool andResult = (a > 5 && b < 5); // Logical AND
+bool orResult = (a > 5 || b < 5); // Logical OR
+bool notResult = !(a > 5); // Logical NOT
+```
+
+#### Conditional
+
+> if / else
+
+```csharp
+int number = 10;
+if (number > 0)
+{
+    Console.WriteLine("The number is positive.");
+}
+else if (number < 0)
+{
+    Console.WriteLine("The number is negative.");
+}
+else
+{
+    Console.WriteLine("The number is zero.");
+}
+```
+
+> switch
+
+```csharp
+int day = 3;
+switch (day)
+{
+    case 1:
+        Console.WriteLine("Monday");
+        break;
+    case 2:
+        Console.WriteLine("Tuesday");
+        break;
+    case 3:
+        Console.WriteLine("Wednesday");
+        break;
+    case 4:
+        Console.WriteLine("Thursday");
+        break;
+    case 5:
+        Console.WriteLine("Friday");
+        break;
+    case 6:
+        Console.WriteLine("Saturday");
+        break;
+    case 7:
+        Console.WriteLine("Sunday");
+        break;
+    default:
+        Console.WriteLine("Invalid day");
+        break;
+}
+```
+
+> Ternary Operator
+
+```csharp
+int number = 10;
+string result = (number > 0) ? "Positive" : "Non-positive";
+Console.WriteLine(result); // Output: Positive
+```
+
+> For Loop
+
+```csharp
+for (int i = 0; i < 5; i++)
+{
+    Console.WriteLine("Iteration: " + i);
+}
+```
+
+> While Loop
+
+```csharp
+int count = 0;
+while (count < 5)
+{
+    Console.WriteLine("Count: " + count);
+    count++;
+}
+```
+
+> Do-While Loop
+
+```csharp
+int count = 0;
+do
+{
+    Console.WriteLine("Count: " + count);
+    count++;
+} while (count < 5);
+```
+
+> Foreach Loop
+
+```csharp
+string[] fruits = { "Apple", "Banana", "Cherry" };
+foreach (string fruit in fruits)
+{
+    Console.WriteLine(fruit);
+}
+```
+
+> Jump Statement
+
+```csharp
+for (int i = 0; i < 10; i++)
+{
+    if (i == 5)
+    {
+        break; // Exit the loop when i is 5
+    }
+    Console.WriteLine(i);
+}
+for (int i = 0; i < 10; i++)
+{
+    if (i == 5)
+    {
+        continue; // Skip the rest of the loop when i is 5
+    }
+    Console.WriteLine(i);
+}
+```
+
+#### Arrays
+
+```csharp
+int[] numbers = { 1, 2, 3, 4, 5 };
+string[] fruits = new string[3] { "Apple", "Banana", "Cherry" };
+```
+
+#### Lists
+
+```csharp
+using System.Collections.Generic;
+List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
+numbers.Add(6); // Add an element
+numbers.Remove(3); // Remove an element
+numbers.Contains(4); // Check if an element exists
+foreach (int number in numbers)
+{
+    Console.WriteLine(number);
+}
+```
+
+#### Dictionaries
+
+- Dictionaries are collections of key-value pairs.
+
+```csharp
+using System.Collections.Generic;
+Dictionary<string, int> ages = new Dictionary<string, int>();
+ages.Add("Alice", 30);
+ages.Add("Bob", 25);
+if (ages.ContainsKey("Alice"))
+{
+    Console.WriteLine("Alice's age: " + ages["Alice"]);
+}
+foreach (var kvp in ages)
+{
+    Console.WriteLine(kvp.Key + ": " + kvp.Value);
+}
+```
+
+#### Methods
+
+```csharp
+int Add(int a, int b)
+{
+    return a + b;
+}
+void Greet(string name)
+{
+    Console.WriteLine("Hello, " + name + "!");
+}
+```
+
+#### Classes
+
+```csharp
+class Person
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+}
+```
+
+#### Objects
+
+```csharp
+Person person = new Person();
+person.Name = "John";
+person.Age = 30;
+Console.WriteLine(person.Name + " is " + person.Age + " years old.");
+```
+
+#### Properties
+
+```csharp
+class Person
+{
+    private string name;
+    public string Name
+    {
+        get { return name; }
+        set { name = value; }
+    }
+}
+```
+
+#### Constructors
+
+```csharp
+class Person
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+
+    public Person(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+}
+```
+
+```csharp
+Person person = new Person("John", 30);
+Console.WriteLine(person.Name + " is " + person.Age + " years old.");
+```
+
+#### Encapsulation
+
+```csharp
+class BackAccount
+{
+    private decimal balance;
+
+    public void Deposit(decimal amount)
+    {
+        if (amount > 0)
+        {
+            balance += amount;
+        }
+    }
+
+    public void Withdraw(decimal amount)
+    {
+        if (amount > 0 && amount <= balance)
+        {
+            balance -= amount;
+        }
+    }
+
+    public decimal GetBalance()
+    {
+        return balance;
+    }
+}
+```
+
+```csharp
+BackAccount account = new BackAccount();
+account.Deposit(1000);
+account.Withdraw(500);
+Console.WriteLine("Current Balance: " + account.GetBalance());
+```
+
+#### Inheritance
+
+```csharp
+class Animal
+{
+    public void Eat()
+    {
+        Console.WriteLine("Eating...");
+    }
+}
+
+class Dog : Animal
+{
+    public void Bark()
+    {
+        Console.WriteLine("Barking...");
+    }
+}
+```
+
+```csharp
+Dog dog = new Dog();
+dog.Eat(); // Inherited method
+dog.Bark(); // Dog's own method
+```
+
+#### Interfaces
+
+```csharp
+interface IAnimal
+{
+    void Speak();
+}
+
+class Dog : IAnimal
+{
+    public void Speak()
+    {
+        Console.WriteLine("Woof!");
+    }
+}
+```
+
+```csharp
+Dog dog = new Dog();
+dog.Speak(); // Output: Woof!
+```
+
+#### Records
+
+```csharp
+public record Person(string Name, int Age);
+```
+
+```csharp
+Person person1 = new Person("Alice", 30);
+Person person2 = new Person("Alice", 30);
+Console.WriteLine(person1 == person2); // Output: True (value equality)
+```
+
+#### Nullable Types
+
+- The ? tells the compiler that name is allowed to contain null
+
+```csharp
+int? nullableInt = null; // Nullable integer
+if (nullableInt.HasValue)
+{
+    Console.WriteLine("Value: " + nullableInt.Value);
+}
+nullableInt = 5;
+if (nullableInt.HasValue)
+{
+    Console.WriteLine("Value: " + nullableInt.Value); // Output: Value: 5
+}
+```
+
+- The null-coalescing operator (??) provides a default value if the nullable type is null.
+
+```csharp
+int? nullableInt = null;
+int value = nullableInt ?? 10; // If nullableInt is null, value will be 10
+Console.WriteLine(value); // Output: 10
+```
+
+- The null-conditional operator (?.) allows you to access members and elements only when the receiver is not null.
+
+```csharp
+Person person = null;
+// Using null-conditional operator to safely access Name property
+string name = person?.Name; // name will be null if person is null
+Console.WriteLine(name); // Output: (null)
+person = new Person("Alice", 30);
+name = person?.Name; // name will be "Alice"
+Console.WriteLine(name); // Output: Alice
+```
+
+#### Exception Handling
+
+```csharp
+try
+{
+    int[] numbers = { 1, 2, 3 };
+    Console.WriteLine(numbers[5]); // This will throw an exception
+}
+catch (IndexOutOfRangeException ex)
+{
+    Console.WriteLine("Index out of range: " + ex.Message);
+}
+catch (Exception ex)
+{
+    Console.WriteLine("An error occurred: " + ex.Message);
+}
+finally
+{
+    Console.WriteLine("Execution completed.");
+}
+```
+
+#### Generics
+
+- Generics allow you to define classes, methods, and data structures with a placeholder for the type of data they store or use.
+
+```csharp
+using System;
+class GenericList<T>
+{
+    private T[] elements;
+    private int size;
+
+    public GenericList()
+    {
+        elements = new T[10];
+        size = 0;
+    }
+}
+```
+
+#### LINQ (Language Integrated Query)
+
+- LINQ allows querying collections in a more readable and concise way.
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
+// Using LINQ to filter even numbers
+var evenNumbers = numbers.Where(n => n % 2 == 0);
+foreach (var num in evenNumbers)
+{
+    Console.WriteLine(num); // Output: 2, 4
+}
+// Using LINQ to select squares of numbers
+var squares = numbers.Select(n => n * n);
+foreach (var square in squares)
+{
+    Console.WriteLine(square); // Output: 1, 4, 9, 16, 25
+}
+```
+
+#### Lambda Expressions
+
+- Lambda expressions provide a concise way to represent anonymous methods using a special syntax.
+
+```csharp
+using System;
+Func<int, int, int> add = (x, y) => x + y;
+int result = add(5, 3); // result will be 8
+Console.WriteLine(result); // Output: 8
+```
+
+```csharp
+using System;
+Action<string> greet = name => Console.WriteLine("Hello, " + name + "!");
+greet("Alice"); // Output: Hello, Alice!
+```
+
+#### Async and Await
+
+- Perform tasks without blocking the main thread.
+
+```csharp
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        using (HttpClient client = new HttpClient())
+        {
+            string result = await client.GetStringAsync("https://api.github.com");
+            Console.WriteLine(result);
+        }
+    }
+}
+```
+
+#### File Operations
+
+```csharp
+using System;
+using System.IO;
+
+// Writing to a file
+string path = "example.txt";
+File.WriteAllText(path, "Hello, World!");
+
+// Reading from a file
+string content = File.ReadAllText(path);
+Console.WriteLine(content); // Output: Hello, World!
+```
+
+#### Enums
+
+```csharp
+enum DaysOfWeek
+{
+    Sunday,
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday,
+    Saturday
+}
+DaysOfWeek today = DaysOfWeek.Wednesday;
+Console.WriteLine(today); // Output: Wednesday
+```
+
+#### Dependency Injection
+
+- A design pattern used to implement IoC (Inversion of Control), allowing for better modularity and testability.
+
+```csharp
+public interface IMessageService
+{
+    void SendMessage(string message);
+}
+
+public class EmailService : IMessageService
+{
+    public void SendMessage(string message)
+    {
+        Console.WriteLine("Email sent: " + message);
+    }
+}
+
+
+builder.Services.AddScoped<IMessageService, EmailService>();
+
+public class Notification
+{
+    private readonly IMessageService _messageService;
+
+    public Notification(IMessageService messageService)
+    {
+        _messageService = messageService;
+    }
+
+    public void Notify(string message)
+    {
+        _messageService.SendMessage(message);
+    }
+}
+```
+
+#### REST API with ASP.NET Core
+
+- ASP.NET Core is a cross-platform framework for building web applications and APIs.
+
+```csharp
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+
+var builder = WebApplication.CreateBuilder(args);
+// Add services to the container.
+builder.Services.AddControllers();
+
+var app = builder.Build();
+
+
+app.MapGet("/", () => "Hello World!");
+
+app.MapGet("/api/greet/{name}", (string name) => $"Hello, {name}!");
+
+// Configure the HTTP request pipeline.
+app.UseHttpsRedirection();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
+```
+
+#### Basic Project Structure
+
+```
+MyApp/
+├── Program.cs          // Entry point of the application
+├── Startup.cs          // Configuration and services setup (if using older versions)
+├── Controllers/        // Contains API controllers
+├── Models/             // Contains data models
+├── Services/           // Contains business logic services
+├── Views/              // Contains Razor views (if using MVC)
+├── Repositories/       // Contains data access logic
+├── appsettings.json    // Configuration file
+├── MyApp.csproj        // Project file
+```

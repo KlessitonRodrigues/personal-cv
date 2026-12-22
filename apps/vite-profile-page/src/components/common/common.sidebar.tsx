@@ -88,7 +88,9 @@ export const SidebarItem = styled.div<IStyledProps>(
     min-width: ${cssSize(sidebarSizeOpen)};
     cursor: pointer;
     font-weight: bold;
-    transition: 0.3s ease-out;
+    transition:
+      background-color 0.3s ease-out,
+      color 0.3s ease-out;
     border-radius: ${theme.radius.lg} 0 0 ${theme.radius.lg};
     color: ${active ? theme.colors.mainText : theme.colors.text1};
     ${active && `background-color: ${theme.colors.main};`}
@@ -99,6 +101,10 @@ export const SidebarItem = styled.div<IStyledProps>(
 
     &:hover {
       background-color: ${!active && theme.colors.bg4};
+
+      .icon {
+        animation: 0.5s ${animations.shakeUp} ease-in-out 2;
+      }
     }
   `,
 );
@@ -184,6 +190,12 @@ const SideBar = (props: PropsWithChildren) => {
             <SidebarItem active={hidable && path === '/projects'}>
               <Icons type="projects" size={9} />
               <Text tag="p" path="sidebar_link_projects" />
+            </SidebarItem>
+          </Link>
+          <Link to="/blog" onClick={closeSidebar}>
+            <SidebarItem active={hidable && path.startsWith('/blog')}>
+              <Icons type="notebook" size={9} />
+              <Text tag="p" path="sidebar_link_blog" />
             </SidebarItem>
           </Link>
           <Link to="/settings" onClick={closeSidebar}>

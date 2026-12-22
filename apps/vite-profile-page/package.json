@@ -15,7 +15,10 @@
     "i18next": "^26.5.12",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-i18next": "^17.1.9"
+    "react-i18next": "^17.1.9",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@emotion/is-prop-valid": "^1.2.2",

@@ -1,0 +1,361 @@
+## NestJS
+
+### 1. Basic Concept (Structure Example)
+
+```typescript
+// auth.service.ts
+import { Injectable } from "@nestjs/common";
+
+@Injectable() // inject this class on other classes
+export class AuthService {
+  async signIn(email: string, password: string) {}
+}
+
+// auth.controller.ts
+import { Controller, Post, Body } from "@nestjs/common";
+import { AuthService } from "./auth.service";
+
+@Controller("auth") // handles router system
+export class AuthController {
+  constructor(private readonly authService: AuthService) {}
+
+  @Post("signin") // users:id
+  @HttpCode(200)
+  signIn(@Body() body: { email: string; password: string }) {
+    return this.authService.signIn(body.email, body.password);
+  }
+}
+
+// app.module.ts
+import { Module } from "@nestjs/common";
+import { AuthController } from "./auth.controller";
+import { AuthService } from "./auth.service";
+
+@Module({
+  imports: [],
+  controllers: [AuthController],
+  providers: [AuthService],
+}) // define a group of resource and auto inject then
+export class AppModule {}
+
+// main.ts
+import { NestFactory } from "@nestjs/core";
+import { AppModule } from "./app.module";
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  await app.listen(process.env.PORT ?? 3000);
+}
+bootstrap();
+```
+
+### 2. Request life cycle
+
+1. Incoming request
+2. Global bound middleware
+3. Module bound middleware
+4. Global guards
+5. Controller guards
+6. Route guards
+7. Global interceptors (pre-controller)
+8. Controller interceptors (pre-controller)
+9. Route interceptor (pre-controller)
+10. Global pipes
+11. Controller pipes
+12. Route pipes
+13. Route parameters pipes
+14. Controllers (method handler)
+15. Service (id exists)
+16. Route interceptor (post-request)
+17. Controller interceptor (post-request)
+18. Global interceptor (post-request)
+19. Exception filters (route, the controller, then global)
+20. Server response
+
+### 3. Pipes
+
+Uses @injetable() and inplements PipeTransform.
+
+#### Pre-defined
+
+- ValidationPipe
+- ParseFloatPipe
+- ParseIntPipe
+- ParseBoolPipe
+- ParseArrayPipe
+- ParseUUIDPipe
+- ParseEnumPipe
+- ParseFilePipe
+- DefaultValuePipe
+
+### 4. Interceptors
+
+- Uses @injectable() and implements NestInterceptor (from AOP)
+- Require a intercept() medthod, receive ExecultionContext and CallHandler.
+- Run on @UseInterceptors()
+
+```typescript
+import { tap } from "rxjs";
+import { Observable } from "rxjs/operators";
+
+@Injectable()
+class LogInterceptor implements NestInterceptor {
+  intercept(context, next): Observable<any> {
+    const dt = Date.now();
+    return next.handle().pipe(
+      tap(() => {
+        const req = context.switchHttp().getRequest();
+        console.log(`${req.url} takes ${Date.now() - dt}ms to run`);
+      }),
+    );
+  }
+}
+```
+
+```typescript
+@UserInterceptor(LogInterceptor)
+@Controller("users")
+class UserController {
+  @Post()
+  async create(@body() data: CreateUserDTO) {
+    return this.userService.create(data);
+  }
+}
+```
+
+### 5. Middlewares
+
+- Uses @Injectable() and implements NestMiddleware
+- Require a use() method, receive Request, Response, Next.
+
+```typescript
+@Injectable()
+class ValidateIdParam implements NestMiddleware {
+  use(req, res, next): void {
+    const paramId = req.params.id;
+    if (isNaN(Number(paramId)) || Number(paramId) < 0) {
+      throw new BadRequestException("Invalid Id");
+    }
+    next();
+  }
+}
+```
+
+```typescript
+@Module({
+  imports: [],
+  controllers: [],
+  exports: [],
+})
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(ValidateIdParam).forRoutes("users/:id");
+  }
+}
+```
+
+### 6. Guards
+
+- Uses @Injectable() and implements CanActivate
+- Require a canActivate() method, receive ExecutionContext.
+
+```typescript
+@Injectable()
+class AuthGuard implements CanActivate {
+  canActivate(context: ExecutionContext): boolean {
+    const req = context.switchToHttp().getRequest();
+    return req.headers.authorization === "Bearer token";
+  }
+}
+```
+
+### 7. Exception Filters
+
+- Uses @Injectable() and implements ExceptionFilter
+- Require a catch() method, receive Exception and ArgumentsHost.
+
+```typescript
+@Injectable()
+class HttpExceptionFilter implements ExceptionFilter {
+  catch(exception: HttpException, host: ArgumentsHost) {
+    const ctx = host.switchToHttp();
+    const response = ctx.getResponse<Response>();
+    const request = ctx.getRequest<Request>();
+    const status = exception.getStatus();
+    const message = exception.message;
+    response.status(status).json({
+      statusCode: status,
+      timestamp: new Date().toISOString(),
+      path: request.url,
+      message,
+    });
+  }
+}
+```
+
+#### Pre-defined
+
+- BadRequestException
+- UnauthorizedException
+- NotFoundException
+- ForbiddenException
+- NotAcceptableException
+- RequestTimeoutException
+- ConflictException
+- GoneException
+- HttpVersionNotSupportedException
+- PayloadTooLargeException
+- UnsupportedMediaTypeException
+- UnprocessableEntityException
+- InternalServerErrorException
+- NotImplementedException
+- ImATeapotException
+- MethodNotAllowedException
+- ServiceUnavailableException
+- GatewayTimeoutException
+- PreconditionFailedException
+
+### 8. Param Decorators
+
+- @Request(), @Req()
+- @Response(), @Res()
+- @Next()
+- @Session()
+- @Param()
+- @Body()
+- @Query()
+- @Headers()
+- @Ip()
+- @HostParam()
+
+#### Custom Param Decorators
+
+```typescript
+export const ParamId = createParamDecorator((data, req) => {
+  return Number(req.params.id);
+});
+```
+
+### 9. Security
+
+- JWT (Header, Payload, Signature) encoded with base64.
+- JWT Signature uses HS256 algorithm with secret key.
+- JWT Payload (iss (issuer), sub (subject), aud (audience), exp (expiration), nbf (not before), iat (issued at), jti (JWT ID))
+
+#### JWT Module
+
+```typescript
+import { Module } from "@nestjs/common";
+import { JwtModule } from "@nestjs/jwt";
+
+@Module({
+  imports: [
+    JwtModule.register({
+      secret: process.env.JWT_SECRET,
+      signOptions: { expiresIn: "1h" },
+    }),
+  ],
+  controllers: [],
+  providers: [],
+})
+export class AppModule {}
+```
+
+#### JWT Service
+
+```typescript
+import { Injectable } from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+
+@Injectable()
+export class AuthService {
+  constructor(private readonly jwtService: JwtService) {}
+
+  async login(user: any) {
+    const payload = {
+      username: user.username,
+      sub: user.userId,
+      audience: "users",
+      issuer: "login",
+    };
+    const accessToken = this.jwtService.sign(payload);
+    return { accessToken };
+  }
+
+  async validateToken(token: string) {
+    try {
+      return this.jwtService.verify(token, {
+        audience: "users",
+        issuer: "login",
+      });
+    } catch (error) {
+      throw new UnauthorizedException("Invalid token");
+    }
+  }
+}
+```
+
+#### JWT Guard
+
+```typescript
+@Injectable()
+export class JwtAuthGuard implements CanActivate {
+  canActivate(context: ExecutionContext): boolean {
+    const request = context.switchToHttp().getRequest();
+    const token = request.headers.authorization?.split(" ")[1];
+    if (!token) throw new UnauthorizedException("No token provided");
+
+    try {
+      const payload = this.authService.validateToken(token);
+      request.user = payload;
+      return true;
+    } catch (error) {
+      throw new UnauthorizedException("Invalid token");
+    }
+  }
+}
+
+@Controller("protected")
+@UseGuards(JwtAuthGuard)
+export class ProtectedController {
+  @Get()
+  getProtectedResource() {
+    return { message: "This is a protected resource" };
+  }
+}
+```
+
+#### RBAC (Role-Based Access Control)
+
+- Access control based on user roles.
+
+```typescript
+enum Role {
+  User = "user",
+  Admin = "admin",
+}
+```
+
+```typescript
+import { SetMetadata } from "@nestjs/common";
+export const ROLES_KEY = "roles";
+export const Roles = (...roles: Role[]) => SetMetadata(ROLES_KEY, roles);
+```
+
+```typescript
+@Injectable()
+export class RolesGuard implements CanActivate {
+  constructor(private readonly reflector: Reflector) {}
+  canActivate(context: ExecutionContext): boolean {
+    const requiredRoles = this.reflector.getAllAndOverride<Role[]>(ROLES_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+    if (!requiredRoles) {
+      return true;
+    }
+    const { user } = context.switchToHttp().getRequest();
+    return requiredRoles.some((role) => user.roles?.includes(role));
+  }
+}
+```

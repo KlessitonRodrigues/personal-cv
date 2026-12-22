@@ -1,0 +1,142 @@
+### HTML
+
+#### Metadata
+```html
+<!doctype html> Declares the document as HTML (standards mode).  
+<html> Root element of the page.  
+<head> Container for metadata (not rendered as page content).  
+<title> Page title shown in browser tab / history.  
+<base> Sets a base URL/target for relative links.  
+<link> Links external resources (CSS, icons, preloads).  
+<meta> Metadata (charset, viewport, SEO, etc.).  
+<style> Embedded CSS.  
+<body> Container for all visible page content.
+```
+
+#### Layout Elements
+```html
+<header> Introductory content for a page/section (logo, nav, heading).  
+<nav> Major navigation block.  
+<main> Primary content of the page (one per document).  
+<section> Thematic grouping of content, usually with a heading.  
+<article> Self-contained composition (post, news item, comment).  
+<aside> Tangential/side content (sidebar, callouts).  
+<footer> Footer for a page/section (copyright, links).  
+<address> Contact information for the nearest article or body.
+```
+
+#### Headings
+```html
+<h1> Top-level heading.  
+<h2> Level 2 heading.  
+<h3> Level 3 heading.  
+<h4> Level 4 heading.  
+<h5> Level 5 heading.  
+<h6> Level 6 heading.
+```
+
+#### Content & Grouping
+```html
+<p> Paragraph.  
+<hr> Thematic break (horizontal rule).  
+<pre> Preformatted text (preserves whitespace).  
+<blockquote> Block quotation.  
+<ol> Ordered list.  
+<ul> Unordered list.  
+<li> List item.  
+<dl> Description list.  
+<dt> Description term.  
+<dd> Description details.  
+<figure> Self-contained referenced content (image, chart, code, etc.).  
+<figcaption> Caption for a figure.  
+<div> Generic block container (no semantic meaning).
+```
+
+#### Text Formatting & Interactive Elements
+```html
+<a> Hyperlink / anchor.  
+<em> Emphasis (stress).  
+<strong> Strong importance.  
+<small> Side comments / fine print.  
+<s> No longer accurate/relevant text (strikethrough).  
+<cite> Title of a work (book, paper, song).  
+<q> Inline quotation.  
+<dfn> Defining instance of a term.  
+<abbr> Abbreviation/acronym (use title for expansion).  
+<ruby> Ruby annotation container.  
+<rt> Ruby annotation text.  
+<rp> Fallback parentheses for ruby.  
+<data> Machine-readable value paired with human text.  
+<time> Date/time value.  
+<code> Inline code.  
+<var> Variable name.  
+<samp> Sample output.  
+<kbd> User input (keyboard).  
+<sub> Subscript.  
+<sup> Superscript.  
+<i> Alternate voice/mood (idiom, technical term, etc.).  
+<b> Stylistic offset (keywords, lead-in) without importance.  
+<u> Unarticulated annotation (often underlined text).  
+<mark> Highlighted text.  
+<bdi> Isolates text direction for bidirectional text.  
+<bdo> Overrides text direction.  
+<span> Generic inline container (no semantic meaning).  
+<br> Line break.  
+<wbr> Optional line break opportunity.
+```
+
+#### Media, Graphics, and Tables
+```html
+<img> Image.  
+<iframe> Inline frame (embeds another page).  
+<embed> Embeds external content (plugin-like).  
+<object> Embeds external resources (with fallback).  
+<param> Parameter for object.  
+<picture> Responsive image container.  
+<source> Media source for picture, audio, video.  
+<track> Timed text tracks (captions/subtitles) for media.
+
+<table>
+<caption> Table caption.  
+<colgroup> Group of columns.  
+<col> Column definition.  
+<tbody> Table body group.  
+<thead> Table header group.  
+<tfoot> Table footer group.  
+<tr> Table row.  
+<th> Header cell.  
+<td> Data cell.
+```
+
+#### Forms and Interactivity
+```html
+<form> Form container.  
+<label> Label for form control.  
+<input> Input control (text, checkbox, radio, etc.).  
+<button> Button.  
+<select> Dropdown/select control.  
+<datalist> Autocomplete options for an input.  
+<optgroup> Group of options.  
+<option> Option in select/datalist.  
+<textarea> Multiline text input.  
+<output> Calculation result output.  
+<progress> Progress indicator.  
+<meter> Scalar measurement within a known range.  
+<fieldset> Groups related controls.  
+<legend> Caption for a fieldset.
+
+<details> Disclosure widget.  
+<summary> Summary/label for details.  
+<dialog> Dialog / modal window.  
+<menu> Toolbar / list of commands (limited common use).
+```
+
+#### Scripting
+```html
+<noscript> -- Fallback content when scripting is disabled.  
+<template> -- Inert DOM fragment for later instantiation (not rendered).  
+<slot> -- Placeholder for web component content (Shadow DOM).  
+<script> -- Embeds/loads JavaScript.
+```
+
+***

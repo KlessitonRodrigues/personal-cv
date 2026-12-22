@@ -1,0 +1,524 @@
+## SQL Introduction
+
+> What is SQL?
+
+- SQL (Structured Query Language) is a language used to communicate with relational databases.
+
+> SQL allow to:
+
+- Create and modify database structures (tables, indexes, etc.)
+- Insert, update, delete, and query data in the database.
+- Filter, sort, and aggregate data to generate reports and insights.
+- Join multiple tables to retrieve related data.
+
+> SQL common databases:
+
+- MySQL
+- PostgreSQL
+- SQLite
+- Microsoft SQL Server
+- Oracle Database
+
+> Relational Database Concepts:
+
+- Database: A collection of related data organized in tables.
+- Table: A collection of rows (records) and columns (fields) that store data.
+- Row: A single record in a table, representing a specific entity or instance.
+- Column: A field in a table that represents a specific attribute of the entity.
+- Primary Key: A unique identifier for each row in a table.
+- Foreign Key: A field in one table that refers to the primary key of another table, establishing a relationship between the two tables.
+- Index: A data structure that improves the speed of data retrieval operations on a table.
+- Query: A request to retrieve or manipulate data in a database using SQL statements.
+
+### SQL Data Types
+
+| Data Type     | Description                                       |
+| ------------- | ------------------------------------------------- |
+| INT           | Integer numbers                                   |
+| DECIMAL(p, s) | Fixed-point numbers with precision p and scale s  |
+| VARCHAR(n)    | Variable-length string with a maximum length of n |
+| TEXT          | Large text data                                   |
+| DATE          | Date value (YYYY-MM-DD)                           |
+| TIMESTAMP     | Date and time value (YYYY-MM-DD HH:MM:SS)         |
+| BOOLEAN       | True or false value (TRUE or FALSE)               |
+| BLOB          | Binary large object for storing binary data       |
+| JSON          | JSON formatted data                               |
+
+### SQL Queries
+
+#### CREATE TABLE
+
+```sql
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+- Auto increment ID depends on the database system. In PostgreSQL, you would use `INTEGER GENERATED ALWAYS AS IDENTITY` instead of MySQL's `AUTO_INCREMENT`.
+
+#### INSERT INTO
+
+- one or multiple rows can be inserted into a table using the `INSERT INTO` statement.
+
+```sql
+INSERT INTO users (name, email) VALUES ('John Doe', 'john.doe@example.com');
+```
+
+```sql
+INSERT INTO users (name, email) VALUES
+    ('Jane Smith', 'jane.smith@example.com'),
+    ('Alice Johnson', 'alice.johnson@example.com'),
+    ('Bob Brown', 'bob.brown@example.com');
+```
+
+#### SELECT
+
+- The `SELECT` statement is used to retrieve data from one or more tables in a database.
+
+```sql
+SELECT * FROM users;
+```
+
+```sql
+SELECT name, email FROM users;
+```
+
+- `SELECT name FROM users;` and `SELECT users.name FROM users;` usually return the same result when querying a single table.
+  - `name`: unqualified column reference.
+  - `users.name`: qualified column reference (`table.column`).
+
+- Using `users.name` is helpful when:
+  - joining multiple tables that have the same column name (avoids ambiguity),
+  - improving readability in complex queries.
+
+```sql
+SELECT users.name, orders.id
+FROM users
+JOIN orders ON orders.user_id = users.id;
+```
+
+#### WHERE
+
+- The `WHERE` clause is used to filter records based on specified conditions.
+
+```sql
+SELECT * FROM users WHERE name = 'John Doe';
+SELECT * FROM users WHERE age > 25;
+```
+
+| Operator    | Description                                           |
+| ----------- | ----------------------------------------------------- |
+| =           | Equal to                                              |
+| !=          | Not equal to                                          |
+| >           | Greater than                                          |
+| <           | Less than                                             |
+| >=          | Greater than or equal to                              |
+| <=          | Less than or equal to                                 |
+| <>          | Not equal to                                          |
+| IS NULL     | Checks for NULL values                                |
+| IS NOT NULL | Checks for non-NULL values                            |
+| EXISTS      | Checks for the existence of rows in a subquery        |
+| ANY         | Compares a value to any value in a list or subquery   |
+| ALL         | Compares a value to all values in a list or subquery  |
+| SOME        | Compares a value to some values in a list or subquery |
+
+#### AND / OR / NOT
+
+- AND: Combines multiple conditions and returns true if all conditions are true.
+- OR: Combines multiple conditions and returns true if at least one condition is true.
+- NOT: Negates a condition and returns true if the condition is false.
+
+```sql
+SELECT * FROM users WHERE age > 25 AND city = 'New York';
+SELECT * FROM users WHERE age < 18 OR city = 'Los Angeles';
+SELECT * FROM users WHERE NOT (age < 18);
+```
+
+#### IN
+
+- The `IN` operator is used to filter records based on a list of values.
+
+```sql
+SELECT * FROM users WHERE city IN ('New York', 'Los Angeles', 'Chicago');
+```
+
+#### BETWEEN
+
+- The `BETWEEN` operator is used to filter records within a specified range.
+
+```sql
+SELECT * FROM users WHERE age BETWEEN 18 AND 30;
+```
+
+#### LIKE
+
+- The `LIKE` operator is used for pattern matching in string values. It allows you to search for specific patterns using wildcard characters.
+
+```sql
+SELECT * FROM users WHERE name LIKE 'J%'; -- Names starting with 'J'
+SELECT * FROM users WHERE email LIKE '%@example.com'; -- Emails ending with '@example.com'
+SELECT * FROM users WHERE name LIKE '_a%'; -- Names with 'a' as the second character
+```
+
+| Operator | Description                                              |
+| -------- | -------------------------------------------------------- |
+| %        | Represents zero or more characters                       |
+| \_       | Represents a single character                            |
+| [ ]      | Represents any single character in the specified set     |
+| [^ ]     | Represents any single character not in the specified set |
+| -        | Represents a range of characters                         |
+| \|       | Escapes a special character (e.g., \% or \_ or \|)       |
+
+#### NULL
+
+- The `NULL` keyword is used to represent missing or unknown values.
+
+```sql
+SELECT * FROM users WHERE email IS NULL;
+SELECT * FROM users WHERE email IS NOT NULL;
+```
+
+#### ORDER BY
+
+- The `ORDER BY` clause is used to sort the result set based on one or more columns. You can specify the sorting order as ascending (ASC) or descending (DESC).
+
+```sql
+SELECT * FROM users ORDER BY name ASC; -- Sort by name in ascending order
+SELECT * FROM users ORDER BY created_at DESC; -- Sort by created_at in descending order
+SELECT * FROM users ORDER BY age ASC, name DESC; -- Sort by age ascending, then by name descending
+```
+
+#### GROUP BY
+
+- The `GROUP BY` clause is used to group rows that have the same values in specified columns. It is often used in conjunction with aggregate functions (e.g., COUNT, SUM, AVG) to perform calculations on each group.
+
+```sql
+SELECT city, COUNT(*) AS user_count FROM users GROUP BY city; -- Count users in each city
+SELECT department, AVG(salary) AS average_salary FROM employees GROUP BY department; -- Calculate average salary for each department
+```
+
+#### LIMIT
+
+- The `LIMIT` clause is used to restrict the number of rows returned in the result set. It is often used in conjunction with the `ORDER BY` clause to retrieve a specific subset of data.
+
+```sql
+SELECT * FROM users LIMIT 10; -- Retrieve the first 10 rows
+SELECT * FROM users ORDER BY created_at DESC LIMIT 5; -- Retrieve the 5 most recent users
+SELECT * FROM users LIMIT 5 OFFSET 10; -- Retrieve 5 rows starting from the 11th row (offset of 10)
+```
+
+#### UPDATE
+
+- The `UPDATE` statement is used to modify existing records in a table. You can specify which rows to update using the `WHERE` clause.
+
+```sql
+UPDATE users SET email = 'newemail@example.com' WHERE id = 1; -- Update email for user with id 1
+UPDATE users SET name = 'John Doe', age = 30 WHERE id = 1; -- Update name and age for user with id 1
+```
+
+#### DELETE
+
+- The `DELETE` statement is used to remove records from a table. You can specify which rows to delete using the `WHERE` clause.
+
+```sql
+DELETE FROM users WHERE id = 1; -- Delete user with id 1
+DELETE FROM users WHERE age < 18; -- Delete users younger than 18
+```
+
+#### DISTINCT
+
+- The `DISTINCT` keyword is used to return only unique (distinct) values in the result set. It eliminates duplicate rows based on the specified columns.
+
+```sql
+SELECT DISTINCT city FROM users; -- Retrieve unique cities from the users table
+SELECT DISTINCT department, role FROM employees; -- Retrieve unique combinations of department and role from the employees table
+```
+
+#### AGGREGATE FUNCTIONS
+
+- Aggregate functions perform calculations on a set of values and return a single value. Common aggregate functions include `COUNT`, `SUM`, `AVG`, `MIN`, and `MAX`.
+
+```sql
+SELECT COUNT(*) AS user_count FROM users; -- Count the number of users
+SELECT SUM(salary) AS total_salary FROM employees; -- Calculate the total salary of all employees
+SELECT AVG(age) AS average_age FROM users; -- Calculate the average age of users
+SELECT MIN(age) AS youngest_age FROM users; -- Find the youngest user
+SELECT MAX(age) AS oldest_age FROM users; -- Find the oldest user
+```
+
+#### HAVING
+
+- The `HAVING` clause is used to filter groups of rows based on aggregate function results. It is often used in conjunction with the `GROUP BY` clause.
+- `WHERE` filters rows before grouping, while `HAVING` filters groups after grouping.
+
+```sql
+SELECT city, COUNT(*) AS user_count FROM users GROUP BY city HAVING COUNT(*) > 5; -- Retrieve cities with more than 5 users
+SELECT department, AVG(salary) AS average_salary FROM employees GROUP BY department HAVING AVG(salary) > 50000; -- Retrieve departments with an average salary greater than 50,000
+```
+
+#### ALIASES
+
+- Aliases are used to give a temporary name to a table or column in the result set. The `AS` keyword is optional.
+
+```sql
+SELECT name AS employee_name, salary AS employee_salary FROM employees; -- Use column aliases
+SELECT * FROM users AS u; -- Use table alias
+```
+
+#### TABLE RELATIONSHIPS
+
+- Relationships between tables are established using primary keys and foreign keys. There are three main types of relationships:
+  1. One-to-One: Each row in Table A is linked to one row in Table B.
+  2. One-to-Many: Each row in Table A can be linked to multiple rows in Table B.
+  3. Many-to-Many: Rows in Table A can be linked to multiple rows in Table B and vice versa, usually implemented with a junction table.
+
+#### INNER JOIN
+
+- The `INNER JOIN` clause is used to combine rows from two or more tables based on a related column between them. It returns only the rows that have matching values in both tables.
+
+```sql
+SELECT users.name, orders.order_date
+FROM users
+INNER JOIN orders ON users.id = orders.user_id;
+```
+
+#### LEFT JOIN
+
+- The `LEFT JOIN` clause returns all rows from the left table and the matched rows from the right table. If there is no match, NULL values are returned for columns from the right table.
+
+```sql
+SELECT users.name, orders.order_date
+FROM users
+LEFT JOIN orders ON users.id = orders.user_id;
+```
+
+#### RIGHT JOIN
+
+- The `RIGHT JOIN` clause returns all rows from the right table and the matched rows from the left table. If there is no match, NULL values are returned for columns from the left table.
+
+```sql
+SELECT users.name, orders.order_date
+FROM users
+RIGHT JOIN orders ON users.id = orders.user_id;
+```
+
+#### FULL OUTER JOIN
+
+- The `FULL OUTER JOIN` clause returns all rows when there is a match in either the left or right table. If there is no match, NULL values are returned for columns from the table without a match.
+
+```sql
+SELECT users.name, orders.order_date
+FROM users
+FULL OUTER JOIN orders ON users.id = orders.user_id;
+```
+
+#### SUBQUERIES
+
+- A subquery is a query nested inside another query. It can be used in various clauses such as `SELECT`, `FROM`, `WHERE`, and `HAVING`. Subqueries can return a single value, a list of values, or a table.
+
+```sql
+SELECT * FROM users WHERE age > (SELECT AVG(age) FROM users);
+```
+
+```sql
+SELECT name FROM users WHERE id IN (SELECT user_id FROM orders WHERE order_date > '2023-01-01');
+```
+
+#### CTE - Common Table Expressions
+
+- A Common Table Expression (CTE) is a temporary result set that can be referenced within a `SELECT`, `INSERT`, `UPDATE`, or `DELETE` statement. CTEs are defined using the `WITH` keyword and can improve query readability and organization.
+
+```sql
+WITH recent_orders AS (
+    SELECT * FROM orders WHERE order_date > '2026-01-01'
+)
+SELECT users.name, recent_orders.order_date
+FROM users
+INNER JOIN recent_orders ON users.id = recent_orders.user_id;
+```
+
+#### CASE
+
+- The `CASE` statement is used to create conditional logic within SQL queries. It allows you to return different values based on specified conditions.
+
+```sql
+SELECT name,
+       CASE
+           WHEN age < 18 THEN 'Minor'
+           WHEN age >= 18 AND age < 65 THEN 'Adult'
+           ELSE 'Senior'
+       END AS age_group
+FROM users;
+```
+
+#### STRING FUNCTIONS
+
+- SQL provides various string functions to manipulate and process string data.
+
+| Function | Description                                       |
+| -------- | ------------------------------------------------- |
+| CONCAT   | Concatenates two or more strings                  |
+| LENGTH   | Returns the length of a string                    |
+| LOWER    | Converts a string to lowercase                    |
+| UPPER    | Converts a string to uppercase                    |
+| TRIM     | Removes leading and trailing spaces from a string |
+
+> PostgreSQL
+
+```sql
+SELECT first_name || ' ' || last_name AS full_name FROM users;
+```
+
+> MySQL
+
+```sql
+SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM users;
+```
+
+#### DATE FUNCTIONS
+
+- Dates can be filtered and manipulated.
+
+```sql
+SELECT * FROM orders WHERE created_at >= '2026-01-01';
+```
+
+> PostgreSQL
+
+```sql
+SELECT EXTRACT(YEAR FROM created_at) AS order_year FROM orders;
+```
+
+> MySQL
+
+```sql
+SELECT YEAR(created_at) AS order_year FROM orders;
+```
+
+#### CONSTRAINTS
+
+- Constraints are rules applied to table columns to enforce data integrity and consistency.
+
+| Constraint  | Description                                                  |
+| ----------- | ------------------------------------------------------------ |
+| PRIMARY KEY | Uniquely identifies each record in a table                   |
+| FOREIGN KEY | Ensures referential integrity between tables                 |
+| UNIQUE      | Ensures all values in a column are unique                    |
+| NOT NULL    | Ensures a column cannot have NULL values                     |
+| CHECK       | Ensures all values in a column satisfy a specific condition  |
+| DEFAULT     | Sets a default value for a column when no value is specified |
+
+```sql
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    age INT CHECK (age >= 0),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+#### ALTER TABLE
+
+- The `ALTER TABLE` statement is used to modify the structure of an existing table. You can add, modify, or drop columns and constraints.
+
+```sql
+ALTER TABLE users ADD COLUMN phone VARCHAR(15);
+ALTER TABLE users MODIFY COLUMN age INT NOT NULL;
+ALTER TABLE users DROP COLUMN phone;
+ALTER TABLE users ADD CONSTRAINT fk_orders FOREIGN KEY (id) REFERENCES orders(user_id);
+```
+
+#### DROP TABLE
+
+- The `DROP TABLE` statement is used to delete an existing table and all its data from the database. Use this command with caution, as it cannot be undone.
+
+```sql
+DROP TABLE IF EXISTS users;
+```
+
+#### TRANSACTIONS
+
+- A transaction is a sequence of one or more SQL statements that are executed as a single unit of work. Transactions ensure data integrity and consistency by allowing you to commit or roll back changes based on the success or failure of the operations.
+
+```sql
+BEGIN;
+UPDATE accounts SET balance = balance - 100 WHERE account_id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE account_id = 2;
+-- If both updates are successful, commit the transaction
+COMMIT;
+-- If an error occurs, roll back the transaction
+ROLLBACK;
+```
+
+#### INDICES
+
+- Indices are used to improve the performance of database queries by allowing faster retrieval of records.
+- However, indices can slow down write operations (INSERT, UPDATE, DELETE) because the index must be updated whenever the data in the indexed column changes.
+
+```sql
+CREATE INDEX idx_users_name ON users(name);
+DROP INDEX idx_users_name ON users;
+```
+
+```sql
+SELECT * FROM users WHERE name = 'John Doe'; -- This query will be faster with an index on the 'name' column
+```
+
+#### UNIQUE INDEX
+
+- A unique index ensures that all values in the indexed column(s) are unique across the table. It prevents duplicate values from being inserted into the indexed column(s).
+
+```sql
+CREATE UNIQUE INDEX idx_users_email ON users(email);
+-- This index will prevent duplicate email addresses from being inserted into the 'users' table.
+DROP INDEX idx_users_email ON users;
+```
+
+#### VIEW
+
+- A view is a virtual table that is based on the result set of a SQL query. It allows you to encapsulate complex queries and present them as a simple table-like structure. Views can be used to simplify data access, enhance security, and provide a consistent interface for querying data.
+
+```sql
+CREATE VIEW active_users AS
+SELECT id, name, email FROM users WHERE status = 'active';
+SELECT * FROM active_users; -- Query the view as if it were a table
+DROP VIEW active_users; -- Drop the view when no longer needed
+```
+
+#### UNION
+
+- The `UNION` operator is used to combine the result sets of two or more `SELECT` statements into a single result set. It removes duplicate rows by default. To include duplicates, you can use `UNION ALL`.
+
+```sql
+SELECT email FROM customers
+UNION -- remove duplicates
+UNION ALL -- keeps duplicates
+SELECT email FROM employees;
+```
+
+#### EXECULTION ORDER
+
+> Written
+
+SELECT > FROM > WHERE > GROUP BY > HAVING > ORDER BY > LIMIT
+
+> Execultion order
+
+FROM > WHERE > GROUP BY > HAVING > SELECT > ORDER BY > LIMIT
+
+#### COMMAND CATEGORIES
+
+- DDL (Data Definition Language)
+  - Create, Alter, Drop.
+- DML (Data Manipulation Language)
+  - Insert, Update, Delete.
+- DQL (Data Query Language)
+  - Select
+- DCL (Data Control Language)
+  - Grant, Revoke
+- TCL (Transaction Control Language)
+  - Begin, Commit, Rollback, Savepoint

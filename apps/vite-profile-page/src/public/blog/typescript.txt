@@ -1,0 +1,1258 @@
+### **TYPESCRIPT**
+
+#### **COMMON**
+
+```typescript
+// Common types
+let name: string = 'ok';
+let name2 = 'ok';
+
+// common types
+let name3: string;
+let age: number;
+let isBrazilian: boolean;
+let sym: symbol;
+let billion: bigint;
+
+// Array
+let arr: Array<number>;
+let arr2: number[];
+
+let stringArr: Array<string>;
+let stringArr2: string[];
+
+// Object
+let obj: { name: string; age: number; isOnline: boolean; description?: string };
+
+// Functions
+function sum(x: number, y: number): number {
+  return x + y;
+}
+
+function sum2(x: number, y: number) {
+  return x + y;
+}
+```
+
+#### **ARRAY**
+
+```typescript
+export function multiplyArgs(...args: Array<number>): number {
+  return args.reduce((stack, value) => stack * value, 1);
+}
+
+export function joinStrings(...args: string[]): string {
+  return args.reduce((stack, string) => stack + string);
+}
+
+export function toUpperCase(...args: string[]): string[] {
+  return args.map((value) => value.toUpperCase());
+}
+
+const result = multiplyArgs(1, 2, 3);
+const result2 = joinStrings('A', 'B', 'C');
+const result3 = toUpperCase('a', 'b', 'c');
+
+console.log(result, result2, result3);
+```
+
+#### **OBJECT**
+
+```typescript
+// ERROR: don't use {} or object as type
+// Record<string, unknown> = keys (string), values (unknown)
+
+const obj2: {
+  keyA: 'A';
+  keyB: 'B';
+} = {
+  keyA: 'A',
+  keyB: 'B',
+};
+
+obj2;
+
+// ERROR: key C has not created
+// obj2.keyC = 'C';
+
+// Optional key C
+const obj3: {
+  keyA: 'A';
+  keyB: 'B';
+  keyC?: 'C';
+} = {
+  keyA: 'A',
+  keyB: 'B',
+};
+
+obj3.keyC = 'C';
+obj3;
+
+// Record key C
+const obj4: {
+  keyA: 'A';
+  keyB: 'B';
+  [key: string]: unknown;
+} = {
+  keyA: 'A',
+  keyB: 'B',
+};
+
+obj4.keyC = 'C';
+obj4;
+
+// Read Only
+const obj5: {
+  readonly keyA: string;
+} = {
+  keyA: 'A',
+};
+
+obj5;
+```
+
+#### **ANY**
+
+```typescript
+function showMsg(msg: any) {
+  return msg;
+}
+```
+
+#### **ASSERTION**
+
+```typescript
+// body === null/HTMLElement
+const body1 = document.querySelector('body');
+if (body1) body1.style.backgroundColor = '#f00';
+
+// Non-null assertion - not recommended
+const body2 = document.querySelector('body')!;
+body2.style.backgroundColor = '#f00';
+
+// Type assertion
+const body3 = document.querySelector('body') as HTMLBodyElement;
+body3.style.backgroundColor = '#f00';
+
+// HTMLInputElement
+const input = document.querySelector('.input') as HTMLInputElement;
+const validationMsg = input.validationMessage;
+```
+
+#### **ENUM**
+
+```typescript
+enum Items {
+  item1, // 0
+  item2, // 1
+  item3, // 2
+  item4 = 10,
+  item5, // 11
+}
+
+enum Colors {
+  RED = 'F00',
+  GREEN = '0F0',
+  BLUE = '00F',
+}
+
+Items[11]; // => item5
+Colors.BLUE; // => 00F
+```
+
+#### **FUNCTIONS**
+
+```typescript
+type mapStringCallback = (char: string) => string;
+
+export function mapString(str: string, cb: mapStringCallback): string {
+  let strMapped = '';
+  let i = 0;
+
+  while (i < str.length) {
+    strMapped += cb(str[i]);
+    i++;
+  }
+
+  return strMapped;
+}
+
+const alphabet = 'ABCDEF';
+
+console.log(mapString(alphabet, (char) => `(${char})`));
+```
+
+#### **TUPLE**
+
+```typescript
+const data: [number, string] = [1, 'name'];
+const data2: [number, string, string?] = [1, 'name', 'lastName'];
+const data3: [number, ...string[]] = [1, 'name', 'lastName'];
+
+data[0] = 2;
+data[1] = 'name2';
+
+// Avoid pop and push on Tuples with readOnly
+const data4: readonly [number, string] = [1, 'name'];
+const data5: ReadonlyArray<string> = ['name', 'lastName'];
+```
+
+#### **NEVER**
+
+```typescript
+export function noConnected(): never {
+  throw new Error('connection fail');
+}
+```
+
+#### **NULL / UNDEFINED**
+
+```typescript
+export function sum(x: number, y: number, z?: number): number {
+  // z can be number or undefined
+  return x + y + (z || 0);
+}
+
+console.log(sum(1, 2));
+```
+
+#### **VOID**
+
+```typescript
+function noReturn(...args: string[]): void {
+  console.log(args.join(' '));
+}
+
+const obj1 = {
+  name: 'k',
+  lastName: 'r',
+
+  showFullName(): void {
+    console.log(this.name + ' ' + this.lastName);
+  },
+};
+
+noReturn('a', 'b', 'c');
+obj1.showFullName();
+```
+
+#### **UNKNOWN**
+
+```typescript
+let x: any;
+x = 10;
+x = '10';
+
+// without type check
+x += 10; // This will result in string concatenation ('1010')
+
+let y: unknown;
+y = 10;
+y = '10';
+
+// type check is required for type unknown
+if (typeof y === 'number') y += 10;
+```
+
+#### **ALIAS**
+
+```typescript
+type Age = number;
+type Name = string;
+
+type ColorRGB = 'red' | 'green' | 'blue';
+type ColorCMYK = 'cyan' | 'magenta' | 'yellow' | 'black';
+type Color = ColorRGB | ColorCMYK;
+
+type User = {
+  name: Name;
+  lastName: Name;
+  age: Age;
+  userColor?: Color;
+};
+
+function setUserColor(user: User, color: Color): User {
+  return { ...user, userColor: color };
+}
+
+const user1: User = {
+  name: 'Lorem',
+  lastName: 'Ipsum',
+  age: 20,
+};
+
+setUserColor(user1, 'magenta');
+
+export default 1;
+```
+
+#### **UNION**
+
+```typescript
+// OR Operator
+function addOrConcat(x: number | string, y: number | string): number | string {
+  if (typeof x === 'number' && typeof y === 'number') return x + y;
+  return `${x}${y}`;
+}
+
+addOrConcat(5, 10);
+addOrConcat('A', 'B');
+```
+
+#### **LITERALS**
+
+```typescript
+// number subtype
+export const x: 1000 = 1000;
+
+// string subtype
+export let y = 2000 as const;
+
+const user = {
+  name: 'lorem' as const,
+  lastNAme: 'ipsun',
+};
+
+// function parameters
+function getColors(color: 'red' | 'blue' | 'green'): string {
+  return color;
+}
+
+getColors('green');
+```
+
+#### **THIS**
+
+```typescript
+export function localeDate(this: Date, label: string) {
+  return label + '' + this.toLocaleString();
+}
+
+localeDate.call(new Date(), 'DATE:');
+localeDate.apply(new Date(), ['Date:']);
+```
+
+#### **CLASSES**
+
+```typescript
+export class Employe {
+  public readonly name: string;
+  private readonly tasks: Task[] = []; // class as type
+  protected readonly cnpj: string;
+
+  constructor(name: string, cnpj: string) {
+    this.name = name;
+    this.cnpj = cnpj;
+  }
+
+  addTask(task: Task) {
+    this.tasks.push(task);
+  }
+}
+
+class Task {
+  // attributes at arguments
+  constructor(public readonly name: string, public readonly day: string) {}
+}
+
+const employe1 = new Employe('Michael', '12.123.123/1234-12');
+employe1.addTask(new Task('clean', 'monday'));
+```
+
+#### **OOP**
+
+- Abstraction
+- encapsulation
+- inheritance
+- polymorphism
+
+#### **OOP \- CLASS TYPE**
+
+```typescript
+export class Employe {
+  public readonly name: string;
+  private readonly tasks: Task[] = []; // class as type
+  protected readonly cnpj: string;
+
+  constructor(name: string, cnpj: string) {
+    this.name = name;
+    this.cnpj = cnpj;
+  }
+
+  addTask(task: Task) {
+    this.tasks.push(task);
+  }
+}
+
+class Task {
+  // attributes at arguments
+  constructor(public readonly name: string, public readonly day: string) {}
+}
+
+const employe1 = new Employe('Michael', '12.123.123/1234-12');
+employe1.addTask(new Task('clean', 'monday'));
+```
+
+#### **OOP \- INTERFACE**
+
+```typescript
+export interface UserName {
+  name: string;
+  lastName: string;
+  fullName(): string;
+}
+
+export interface UserAddress {
+  country: string;
+  city: string;
+  streat: string;
+}
+
+export interface UserContacts {
+  phone: string;
+  email: string;
+}
+
+type UserType = UserName & UserAddress & UserContacts;
+
+// OR
+interface UserType2 extends UserName, UserAddress, UserContacts {}
+
+export class User implements UserType {
+  constructor(
+    public name: string,
+    public lastName: string,
+    public country: string,
+    public city: string,
+    public streat: string,
+    public phone: string,
+    public email: string,
+  ) {
+    this.fullName = () => this.name + ' ' + this.lastName;
+  }
+}
+```
+
+#### **OOP \- SUPER**
+
+```typescript
+class Sum {
+  getSum(): void {
+    console.log(1 + 2);
+  }
+}
+
+class Sum2 extends Sum {
+  getSum(): void {
+    console.log(2 + 3);
+    super.getSum(); // <- original method
+  }
+}
+```
+
+#### **OOP \- PROTECTED**
+
+```typescript
+// private = only allow access in the creator class
+// protected = allow access in sub classes and creator
+abstract class Character {
+  protected abstract sound: string;
+
+  constructor(
+    protected name: string,
+    protected power: number,
+    protected life: number,
+  ) {}
+
+  atk(char: Character): void {
+    char.damage(this.name, this.power);
+    char.emitSound();
+  }
+
+  protected damage(name: string, damage: number): void {
+    this.life -= damage;
+    console.log(`\${this.name} take \${damage} of damage by \${name}: Life: \${this.life}`,);
+  }
+
+  abstract emitSound(): void;
+}
+
+export class Archer extends Character {
+  protected sound = `${this.name}: Pewww...`;
+
+  emitSound(): void {
+    console.log(this.sound);
+  }
+}
+
+export class Worrior extends Character {
+  protected sound = `${this.name}: Agrrr...`;
+
+  emitSound(): void {
+    console.log(this.sound);
+  }
+}
+
+const archer1 = new Archer('Eduawrd', 50, 300);
+const worrior1 = new Worrior('Sigir', 30, 500);
+
+archer1.atk(worrior1);
+archer1.atk(worrior1);
+worrior1.atk(archer1);
+worrior1.atk(archer1);
+```
+
+#### **OOP \- GETTER & SETTER**
+
+```typescript
+class User {
+  constructor(private _cpf: string) {
+    this.cpf = _cpf;
+  }
+
+  get cpf(): string {
+    return this._cpf;
+  }
+
+  set cpf(cpf) {
+    this._cpf = cpf;
+  }
+}
+```
+
+#### **OOP \- STATIC**
+
+```typescript
+export class User {
+  constructor(private name: string, private id: number) {}
+
+  static sum(x: number, y: number): number {
+    return x + y;
+  }
+
+  // factory method
+  static anonimusUser(id: number): User {
+    return new User('', id);
+  }
+}
+
+User.sum(1, 2);
+```
+
+#### **OOP \- SINGLETON/ PRIVATE CONSTRUCTOR**
+
+```typescript
+// only one instance of a class
+
+export class Database {
+  private static database: Database;
+
+  private constructor(
+    private host: string,
+    private user: string,
+    private password: string,
+  ) {}
+
+  static getDatabase(host: string, user: string, password: string) {
+    if (Database.database) return Database.database;
+    Database.database = new Database(host, user, password);
+    return Database.database;
+  }
+}
+
+const db1 = Database.getDatabase('localhost', 'user1', '123');
+const db2 = Database.getDatabase('localhost', 'user1', '123');
+
+console.log(db1 === db2); // => TRUE
+```
+
+#### **OOP \- ABSTRACT**
+
+```typescript
+abstract class Character {
+  protected abstract sound: string;
+
+  constructor(
+    protected name: string,
+    protected power: number,
+    protected life: number,
+  ) {}
+
+  atk(char: Character): void {
+    char.damage(this.name, this.power);
+    char.emitSound();
+  }
+
+  protected damage(name: string, damage: number): void {
+    this.life -= damage;
+    console.log(`\${this.name} take \${damage} of damage by \${name}: Life: \${this.life}`,);
+  }
+
+  abstract emitSound(): void;
+}
+
+export class Archer extends Character {
+  protected sound = `${this.name}: Pewww...`;
+
+  emitSound(): void {
+    console.log(this.sound);
+  }
+}
+
+export class Worrior extends Character {
+  protected sound = `${this.name}: Agrrr...`;
+
+  emitSound(): void {
+    console.log(this.sound);
+  }
+}
+
+const archer1 = new Archer('Eduawrd', 50, 300);
+const worrior1 = new Worrior('Sigir', 30, 500);
+
+archer1.atk(worrior1);
+archer1.atk(worrior1);
+worrior1.atk(archer1);
+worrior1.atk(archer1);
+```
+
+#### **OOP \- ASSOCIATION**
+
+```typescript
+export class Writer {
+  private _tool: Tool | null = null;
+
+  constructor(protected name: string) {}
+
+  get tool(): Tool | null {
+    return this._tool;
+  }
+
+  set tool(tool: Tool | null) {
+    this._tool = tool;
+  }
+}
+
+export abstract class Tool {
+  constructor(public color: 'blue' | 'red' | 'black') {}
+  abstract write(): void;
+}
+
+export class Pen extends Tool {
+  write(): void {
+    console.log(`The ${this.color} pen is writting`);
+  }
+}
+
+export class Pencil extends Tool {
+  write(): void {
+    console.log(`The ${this.color} pencil is writting`);
+  }
+}
+
+const writer1 = new Writer('Writer1');
+
+writer1.tool = new Pen('red');
+writer1.tool.write();
+
+writer1.tool = new Pencil('black');
+writer1.tool.write();
+```
+
+#### **OOP \- DEPENDENCY INVERSION**
+
+#### **OOP \- AGGREGATION**
+
+```typescript
+export class ProductCart {
+  constructor(private _products: Product[] = []) {}
+
+  addProduct(product: Product): void {
+    this.products.push(product);
+  }
+
+  get products(): Product[] {
+    return this._products;
+  }
+
+  get productValueSum(): string {
+    return this.products
+      .reduce((sum, product) => sum + product.value, 0)
+      .toFixed(2);
+  }
+
+  get productCount(): number {
+    return this.products.length;
+  }
+}
+
+export class Product {
+  constructor(public name: string, public value: number) {}
+}
+
+const prod1 = new Product('prod1', 25.55);
+const prod2 = new Product('prod2', 42.5);
+const prod3 = new Product('prod3', 14.1);
+
+const cart = new ProductCart();
+
+cart.addProduct(prod1);
+cart.addProduct(prod2);
+cart.addProduct(prod3);
+
+console.log(cart.productCount);
+console.log(cart.productValueSum);
+console.log(cart.products);
+```
+
+#### **OOP \- COMPOSITION**
+
+```typescript
+export class Engine {
+  private state: boolean = false;
+
+  getState() {
+    console.log(`Engine is ${this.state ? 'ON!' : 'OFF'}`);
+  }
+
+  on() {
+    console.log('Engine is ON!');
+    this.state = true;
+  }
+
+  off() {
+    console.log('Engine is OFF!');
+    this.state = false;
+  }
+}
+
+export class vehicle {
+  private engine: Engine = new Engine();
+
+  startEngine(): void {
+    this.engine.on();
+  }
+
+  stopEngine(): void {
+    this.engine.off();
+  }
+
+  verifyEngine(): void {
+    this.engine.getState();
+  }
+}
+
+const car = new vehicle();
+
+car.startEngine();
+car.verifyEngine();
+car.stopEngine();
+```
+
+#### **KEYOF AND TYPEOF**
+
+```typescript
+const colors = {
+  red: '#F00',
+  green: '#0F0',
+  blue: '#00F',
+};
+
+// getting type
+type Colors = typeof colors;
+
+// getting keys in union format
+type colorsKeys = keyof Colors;
+
+export function hexCodeOf(color: colorsKeys) {
+  return colors[color];
+}
+
+hexCodeOf("blue");
+hexCodeOf("red");
+```
+
+#### **KEYS IN TYPE**
+
+```typescript
+type Car = {
+  name: string;
+  color: string;
+  tires: {
+    type: 'radial' | 'slip';
+    inchs: number;
+    madedBy: string;
+  };
+};
+
+type Bike = {
+  name: string;
+  color: string;
+  wheels: Car['tires'];
+};
+```
+
+#### **THIS AS TYPE**
+
+```typescript
+export class Calc {
+  constructor(public number: number) {}
+
+  add(value: number): this {
+    this.number += value;
+    return this;
+  }
+
+  sub(value: number): this {
+    this.number -= value;
+    return this;
+  }
+
+  mul(value: number): this {
+    this.number *= value;
+    return this;
+  }
+
+  div(value: number): this {
+    this.number /= value;
+    return this;
+  }
+}
+
+const result = new Calc(10).add(10).mul(5).sub(50);
+
+console.log(result);
+```
+
+#### **OVERLOAD**
+
+```typescript
+type Adder = {
+  (x: number): number;
+  (x: number, y: number): number;
+  (...args: number[]): number;
+};
+
+export const sum: Adder = (
+  x: number = 0,
+  y: number = 0,
+  ...args: number[]
+): number => {
+  return x + y + args.reduce((sum, num) => sum + num, 0);
+};
+
+console.log(sum(10));
+console.log(sum(10, 10));
+console.log(sum(10, 10, 10, 10));
+```
+
+#### **GENERICS**
+
+```typescript
+const numberArr = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const stringArr = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+console.log(numberArr.filter((num) => num % 2 != 0));
+console.log(stringArr.filter((str) => Number(str) % 2 != 0));
+```
+
+#### **GENERICS \- ARRAY AND PROMISE**
+
+```typescript
+export function wait(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve(1);
+    }, 1000);
+  });
+}
+
+wait().then((num) => num.toFixed(2)); // => 1.00
+```
+
+#### **GENERICS \- INTERFACE**
+
+```typescript
+export interface User<T = string, U = number> {
+  name: T;
+  lastName: T;
+  age: U;
+}
+
+const user1: User<string, number> = {
+  name: '',
+  lastName: '',
+  age: 0,
+};
+```
+
+#### **GENERICS \- EXTENDS**
+
+```typescript
+export type AttributeOf = <T, U extends keyof T>(obj: T, key: U) => T[U];
+
+const attributeOf: AttributeOf = (obj, key) => obj[key];
+
+const user = { name: '', age: 0 };
+
+attributeOf(user, "name");
+attributeOf(user, "age");
+```
+
+#### **GENERICS \- CLASS**
+
+```typescript
+export class User<T, U> {
+  constructor(public name: T, public age: U) {}
+}
+
+const user1 = new User('name', 20);
+
+user1.name; // string
+user1.age; // number
+```
+
+#### **GENERICS \- INTERSECTION**
+
+```typescript
+export function mergeObjects<O1, O2>(obj1: O1, obj2: O2): O1 & O2 {
+  return { ...obj1, ...obj2 };
+}
+
+const obj1 = { name: 'name1', age: 10 };
+const obj2 = { name: 'name2' };
+
+const union = mergeObjects(obj1, obj2);
+
+console.log(union);
+```
+
+#### **GENERICS \- PREDICATE**
+
+```typescript
+export function isNumber(value: unknown): value is number {
+  return typeof value === 'number';
+}
+
+function sum<T>(...args: T[]): any {
+  return args.reduce((sum, value) => {
+    if (isNumber(value)) return sum + value;
+    return 0;
+  }, 0);
+}
+
+sum(1, 2, 3);
+```
+
+#### **GENERICS \- UTILITY TYPES**
+
+```typescript
+// Record<key, value>
+export const obj: Record<number, string> = {
+  1: 'a',
+  2: 'ab',
+  3: 'abc',
+};
+
+type User = {
+  name?: string;
+  id?: number;
+};
+
+// Required
+const user1: Required<User> = {
+  name: '',
+  id: 1,
+};
+
+// Partial
+const user2: Partial<User> = {};
+
+// Readonly
+const user3: Readonly<User> = {
+  name: '',
+  id: 1,
+};
+
+// Pick
+const user4: Pick<User, 'name'> = {
+  name: '',
+};
+
+// Exclude \- Extract
+type ABC = 'A' | 'B' | 'C';
+type CDE = 'C' | 'D' | 'E';
+type ABCExtract = Exclude<ABC, CDE>; // => "A" | "B"
+type ABCExclude = Extract<ABC, CDE>; // => "C" | "D" | "E"
+```
+
+#### **DECORATOR**
+
+```typescript
+@decorator
+export class Animal {
+  constructor(public color: string) {}
+}
+
+// decorator<T extends new "Constructor">
+function decorator<T extends new (...args: any[])>(target: T): T {
+  // anonymous class
+  return class extends target {
+    color: string;
+
+    constructor(...args: any[]) {
+      super(...args);
+      this.color = `${args[0]} - decorated`;
+    }
+  };
+}
+
+// const AnimalDecorated = decorator(Animal);
+// const cat2 = new AnimalDecorated('white');
+// console.log(cat2.color);
+```
+
+#### **DECORATOR \- FACTORY**
+
+```typescript
+function decorator(sufix: string) {
+  return function<T extends new (...args: any[])>(target: T): T {
+    return class extends target {
+      color: string;
+
+      constructor(...args: any[]) {
+        super(...args);
+        this.color = `${args[0]} ${sufix}`;
+      }
+    };
+  };
+}
+
+@decorator('- has be decorated!')
+export class Animal {
+  constructor(public color: string) {}
+}
+
+const cat = new Animal('white');
+console.log(cat.color);
+```
+
+#### **DECORATOR \- COMPOSITION**
+
+```typescript
+type Contructor = new (...args: any[]) => any;
+
+function decorator(sufix: string) {
+  return function<T extends Contructor>(target: T): T {
+    return class extends target {
+      color: string;
+
+      constructor(...args: any[]) {
+        super(...args);
+        this.color = `${args[0]} ${sufix}`;
+      }
+    };
+  };
+}
+
+function decorator2(param: string) {
+  return function (target: Contructor) {
+    console.log(param);
+    return target;
+  };
+}
+
+@decorator2('decorator 2')
+@decorator('- has be decorated!')
+export class Animal {
+  constructor(public color: string) {}
+}
+
+const cat = new Animal('white');
+console.log(cat.color);
+```
+
+#### **DECORATOR \- METHOD**
+
+```typescript
+function decorator(
+  classPrototype: any,
+  methodName: string,
+  descriptor: PropertyDescriptor,
+): PropertyDescriptor {
+  console.log(classPrototype);
+  console.log(methodName);
+  console.log(descriptor);
+  return {
+    value: () => 'overwrited',
+  };
+}
+
+export class People {
+  name = '';
+  lastName = '';
+  age = 0;
+
+  constructor(name: string, lastName: string, age: number) {
+    this.name = name;
+    this.lastName = lastName;
+    this.age = age;
+  }
+
+  @decorator
+  fullName(): string {
+    return `${this.name} ${this.lastName}`;
+  }
+}
+
+const people1 = new People('a', 'b', 1);
+console.log(people1.fullName());
+```
+
+#### **DECORATOR \- PARAMETER**
+
+```typescript
+function decorator(
+  classPrototype: any,
+  methodName: string,
+  index: number,
+): void {
+  console.log(classPrototype);
+  console.log(methodName);
+  console.log(index);
+}
+
+export class People {
+  name = '';
+  lastName = '';
+  age = 0;
+
+  constructor(
+    @decorator name: string,
+    @decorator lastName: string,
+    @decorator age: number,
+  ) {
+    this.name = name;
+    this.lastName = lastName;
+    this.age = age;
+  }
+
+  fullName(): string {
+    return `${this.name} ${this.lastName}`;
+  }
+}
+```
+
+#### **DECORATOR \- PROPERTIE**
+
+```typescript
+function decorator(classPrototype: any, methodName: string | symbol): any {
+  console.log(classPrototype);
+  console.log(methodName);
+  let propValue: any;
+  return {
+    get: () => propValue + ' - decorated!',
+    set: (value: string) => {
+      propValue = value;
+    },
+  };
+}
+
+export class People {
+  @decorator
+  name = '';
+
+  @decorator
+  lastName = '';
+
+  age = 0;
+
+  constructor(name: string, lastName: string, age: number) {
+    this.name = name;
+    this.lastName = lastName;
+    this.age = age;
+  }
+
+  fullName(): string {
+    return `${this.name} ${this.lastName}`;
+  }
+}
+
+const people1 = new People('A', 'B', 1);
+console.log(people1.name);
+```
+
+#### **OPTIONAL CHAIN**
+
+```typescript
+type Post = {
+  title: string;
+  text: string;
+  date?: Date;
+};
+
+const post1: Post = {
+  title: 'TITLE',
+  text: 'LOREM IPSUM',
+  date: new Date(),
+};
+
+const post2: Post = {
+  title: 'TITLE',
+  text: 'LOREM IPSUM',
+};
+
+const post3: Post = {
+  title: 'TITLE',
+  text: 'LOREM IPSUM',
+};
+
+console.log(post1.date?.toLocaleString());
+console.log(post2.date?.toLocaleString());
+console.log(post3.date?.toLocaleString() ?? 'no data informed');
+```
+
+#### **NAMESPACE**
+
+```typescript
+namespace space1 {
+  export const name = 'space 1';
+
+  export class User {
+    constructor(public readonly id: number, public name: string) {}
+  }
+
+  export namespace space2 {
+    export const name = 'space 2';
+  }
+}
+
+space1.name;
+
+new space1.User(1, 'user1');
+
+space1.space2.name;
+```
+
+#### **NAMESPACE \- REFERENCE PATH**
+
+```typescript
+/// <reference path="namespace.ts" />
+
+const a = space1.space2.name;
+```
+
+#### **DECLARATION FILES**
+
+```typescript
+// declarationfile.d.ts
+declare namespace MYSPACE {
+  interface MYINTERFACE {
+    MYPROP: string;
+  }
+}
+
+export const obj: MYSPACE.MYINTERFACE = {
+  MYPROP: '',
+};
+```

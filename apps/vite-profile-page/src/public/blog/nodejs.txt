@@ -1,0 +1,424 @@
+## NODE.JS
+
+- JavaScript runtime built on Chrome's V8 JavaScript engine.
+- Asynchronous and event-driven.
+- Designed to build scalable network applications.
+
+#### Modules
+
+```javascript
+// Importing a module
+const fs = require("fs"); // File System module
+const path = require("path"); // Path module
+const http = require("http"); // HTTP module
+```
+
+> Custom modules
+
+```javascript
+// file1.js
+const great = () => {
+  console.log("Hello from file1");
+};
+
+module.exports = {
+  key: "someValue",
+  great,
+};
+```
+
+```javascript
+// file2.js
+const moduleFile1 = require("./file1");
+const variable = moduleFile1.key;
+
+moduleFile1.great(); // Calls the function from file1
+```
+
+> ESNext Modules (ESM)
+
+```javascript
+// file1.mjs
+export const great = () => {
+  console.log("Hello from file1");
+};
+export const key = "someValue";
+```
+
+```javascript
+// file2.mjs
+import { great, key } from "./file1.mjs";
+great(); // Calls the function from file1
+console.log(key); // Outputs: someValue
+```
+
+#### Global Objects
+
+```javascript
+console.log(__dirname); // Current directory
+console.log(__filename); // Current file
+console.log(global); // Global object
+console.log(process); // Process object
+```
+
+#### Event Loop
+
+```javascript
+console.log("Start");
+setTimeout(() => console.log("Timeout"), 0);
+console.log("End");
+
+// Output:
+// Start
+// End
+// Timeout
+```
+
+#### REPL (Read-Eval-Print Loop)
+
+```bash
+node
+
+console.log("Hello, REPL!");
+console.log(process.version);
+```
+
+#### Package.json
+
+```bash
+npm init -y # Create package.json with default values
+```
+
+```json
+{
+  "name": "my-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "",
+  "license": "ISC"
+}
+```
+
+#### NPM (Node Package Manager)
+
+> **node_modules**: folder where installed packages are stored.
+
+```bash
+npm install express # Install express package
+npm install express --save # Install and save to dependencies
+npm install express --save-dev # Install and save to devDependencies
+
+npm uninstall express # Uninstall package
+npm update express # Update package
+npm list # List installed packages
+npm list --depth=0 # List top-level packages
+npm outdated # Check for outdated packages
+```
+
+> Version Semantics
+
+- `^`: allows updating (Minor and Patch)
+- `~`: allows updating (Patch)
+
+> NPM Scripts
+
+```json
+"scripts": {
+  "start": "node index.js",
+  "dev": "nodemon index.js"
+}
+```
+
+```bash
+npm run dev # Run the dev script
+```
+
+#### Built-in Modules
+
+```javascript
+const fs = require("fs"); // File System
+const path = require("path"); // Path
+const http = require("http"); // HTTP
+const os = require("os"); // Operating System
+const url = require("url"); // URL
+const events = require("events"); // Events
+const util = require("util"); // Utilities
+const crypto = require("crypto"); // Cryptography
+const stream = require("stream"); // Streams
+const buffer = require("buffer"); // Buffers
+const child_process = require("child_process"); // Child Processes
+const cluster = require("cluster"); // Clustering
+const process = require("process"); // Process
+const timers = require("timers"); // Timers
+```
+
+#### PATH
+
+```javascript
+const path = require("path");
+// Resolves the path, handling OS differences
+path.resolve(__dirname, "..", "..", "folder", "file.js");
+```
+
+#### FS (FileSystem)
+
+```javascript
+const fs = require("fs");
+
+// Read a file
+fs.readFile(path, "utf8", (err, data) => {
+  if (err) throw err;
+  console.log(data);
+});
+
+// Stat a file
+fs.stat(path, (err, stats) => {
+  if (err) throw err;
+  console.log(stats);
+});
+```
+
+#### FS - JSON Operations
+
+```javascript
+const fs = require("fs");
+
+// Write/Append a file
+fs.writeFile(path, text, { flag: "w", encode: "utf8" }, (err) => {
+  if (err) throw err;
+  console.log("File written!");
+});
+
+// Read a file
+fs.readFile(path, "utf8", (err, data) => {
+  if (err) throw err;
+  console.log("File read:", data);
+});
+
+// JSON Stringify / Parse
+const obj = { name: "Test" };
+const jsonString = JSON.stringify(obj); // Returns a JSON string
+const jsonObject = JSON.parse(jsonString); // Returns a JavaScript object
+```
+
+#### Environment Variables
+
+```bash
+export NODE_ENV=development # Set environment variable (Linux/Mac)
+set NODE_ENV=development # Set environment variable (Windows)
+
+PORT=3000 node index.js # Set environment variable for a single command
+```
+
+```javascript
+console.log(process.env.NODE_ENV); // e.g., 'development' or 'production'
+console.log(process.env.PORT); // e.g., '3000'
+```
+
+#### Events
+
+```javascript
+const EventEmitter = require("events");
+const myEmitter = new EventEmitter();
+myEmitter.on("event", () => {
+  console.log("An event occurred!");
+});
+myEmitter.emit("event"); // Triggers the event
+```
+
+#### Streams
+
+- Process data in chunks, useful for large files or network operations.
+
+```javascript
+const fs = require("fs");
+
+// Create a readable stream
+const readableStream = fs.createReadStream("file.txt", { encoding: "utf8" });
+readableStream.on("data", (chunk) => {
+  console.log("Received chunk:", chunk);
+});
+
+// Create a writable stream
+const writableStream = fs.createWriteStream("output.txt");
+writableStream.write("Hello, World!");
+writableStream.end(); // Close the stream
+```
+
+#### Buffers
+
+- Used to handle binary data in Node.js.
+
+```javascript
+const buffer = Buffer.from("Hello, World!", "utf8");
+console.log(buffer); // Outputs the buffer
+console.log(buffer.toString("utf8")); // Converts buffer back to string
+```
+
+#### Crypto
+
+- Provides cryptographic functionality, including hashing and encryption.
+
+```javascript
+const crypto = require("crypto");
+// Create a hash
+const hash = crypto.createHash("sha256");
+hash.update("some data to hash");
+console.log(hash.digest("hex")); // Outputs the hash in hexadecimal format
+```
+
+#### Child Processes
+
+- Allows you to spawn new processes and execute commands.
+
+```javascript
+const { exec } = require("child_process");
+exec("ls -la", (error, stdout, stderr) => {
+  if (error) {
+    console.error(`Error: ${error.message}`);
+    return;
+  }
+  if (stderr) {
+    console.error(`Stderr: ${stderr}`);
+    return;
+  }
+  console.log(`Stdout: ${stdout}`);
+});
+```
+
+#### Workers and Clustering
+
+- Allows you to create multiple processes to take advantage of multi-core systems.
+
+> Workers
+
+```javascript
+const { Worker } = require("worker_threads");
+
+const worker = new Worker("./worker.js");
+worker.on("message", (message) => {
+  console.log("Message from worker:", message);
+});
+worker.postMessage("Hello, Worker!");
+```
+
+> Clustering
+
+```javascript
+const cluster = require("cluster");
+if (cluster.isMaster) {
+  const numCPUs = require("os").cpus().length;
+  for (let i = 0; i < numCPUs; i++) {
+    cluster.fork(); // Create a worker process
+  }
+  cluster.on("exit", (worker, code, signal) => {
+    console.log(`Worker ${worker.process.pid} died`);
+  });
+} else {
+  // Worker process code
+  require("./server.js"); // Start the server in each worker
+}
+```
+
+#### Fetch API (Node.js 18+)
+
+```javascript
+fetch("https://api.example.com/data")
+  .then((response) => response.json())
+  .then((data) => console.log(data))
+  .catch((error) => console.error("Error:", error));
+```
+
+#### Express
+
+> HTTP Concepts
+
+- **CRUD:** CREATE, READ, UPDATE, DELETE
+- **HTTP Methods:** POST, GET, PUT, DELETE
+- **URL Parameters (`req.params`):** Used for dynamic parts of the URL (e.g., `/profile/:userId`). Access via `req.params.userId`.
+- **URL Query Parameters (`req.query`):** Used for filtering or optional parameters (e.g., `?key1=value1&key2=value2`). Access via `{ key1: value1, key2: value2 }`.
+- **Request Body (`req.body`):** Used for data sent in POST requests. Requires middleware like `express.urlencoded(extended: true)`.
+
+> MIDDLEWARES
+
+**Route Middleware:**
+
+```javascript
+const middleware = (req, res, next) => {
+  console.log("intercept by middleware");
+  next();
+};
+
+app.get("/", middleware, (req, res) => {
+  res.send("end");
+});
+```
+
+**Global Middleware:**
+
+```javascript
+const middleware = (req, res, next) => {
+  console.log("intercept by middleware");
+  next();
+};
+
+app.use(middleware);
+```
+
+**Session Middleware Example:**
+
+```javascript
+const alterSession = (req, res, next) => {
+  req.session = { id: 01 };
+  next();
+};
+
+app.get("/", alterSession, (req, res) => {
+  console.log(req.session.id);
+});
+```
+
+#### FLASH MESSAGES Setup Example
+
+This example shows the setup using `express-session`, `connect-mongo` for storage, and `connect-flash`.
+
+```javascript
+const session = require("express-session");
+const mongoStore = require("connect-mongo");
+const flash = require("connect-flash");
+
+const sessionOptions = {
+  secret: "anyfjisjfijsurfuisnfunun",
+  store: mongoStore.create({ mongoUrl: process.env.CONNECTIONSTRING }),
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+    httpOnly: true,
+  },
+};
+
+app.use(sessionOptions);
+app.use(flash());
+
+// Example route usage
+app.get("/", (req, res) => {
+  req.flash("message", "Welcome!");
+  req.session.user = { name: "userName" };
+  res.send("Session data set.");
+});
+```
+
+### EJS Template Syntax
+
+| Syntax                   | Meaning                     |
+| :----------------------- | :-------------------------- |
+| `<% ... %>`              | JavaScript (logic)          |
+| `<%= ... %>`             | Display value               |
+| `<%- ... %>`             | Interpret HTML (raw output) |
+| `<%# ... %>`             | Comment                     |
+| `<%- include("path") %>` | Import EJS file             |
