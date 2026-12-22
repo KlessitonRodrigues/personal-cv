@@ -1,0 +1,223 @@
+### CSS
+
+#### Global Variables and Reset
+```css
+:root {   
+--bg: #fff;   
+--text: #111;   
+--primary: #2563eb;   
+--space: 1rem;   
+}
+
+*, *::before, *::after {   
+box-sizing:border-box;   
+}
+```
+
+#### Base Element Styles
+```css
+html {   
+font-size:16px;   
+scroll-behavior:smooth;   
+}
+
+body {   
+margin:0;   
+font-family:system-ui,sans-serif;   
+line-height:1.5;   
+color:var(--text);   
+background:var(--bg);   
+}
+
+h1, h2, h3, h4, h5, h6 { 
+  margin:0 0 .5em; 
+  line-height:1.2; 
+}
+
+p { 
+  margin:0 0 1em; 
+  max-width:65ch; 
+}
+
+a { 
+  color:var(--primary); 
+  text-decoration:underline; 
+}  
+a:hover { 
+  text-decoration-thickness:2px; 
+}  
+a:focus { 
+  outline:none; 
+}
+
+img, video, svg, canvas { 
+  max-width:100%; 
+  height:auto; 
+}
+
+button, input, select, textarea { 
+  font:inherit; 
+  color:inherit; 
+}
+```
+
+#### Layout and Spacing Utilities
+```css
+.container { 
+  width:min(1100px, 100% - 2rem); 
+  margin-inline:auto;
+}
+
+.grid { 
+  display:grid; 
+  gap:1rem; 
+  grid-template-columns:repeat(12, 1fr); 
+}  
+.col-6 { 
+  grid-column:span 6; 
+}
+
+.stack &gt; * + * { 
+  margin-top:var(--space); 
+}
+```
+
+#### Component Styling (Buttons, Cards, Navigation)
+```css
+.btn {   
+  display:inline-flex;   
+  align-items:center;   
+  gap:.5rem; 
+  padding:.6rem 1rem;   
+  border:1px solid transparent;   
+  border-radius:.5rem;   
+  background:var(--primary);   
+  color:#fff;   
+  cursor:pointer;   
+}  
+.btn:disabled { 
+  opacity:.6; 
+  cursor:not-allowed; 
+}
+
+.card { 
+  padding:1rem; 
+  border:1px solid #e5e7eb; 
+}
+
+.navbar { 
+  display:flex; 
+  align-items:center; 
+}  
+.navbar a { 
+  text-decoration:none; 
+  margin-left:1rem; 
+}
+```
+
+#### Typography and Text Effects
+```css
+.text-center { 
+  text-align:center; 
+}  
+.mt-2 { 
+  margin-top:.5rem; 
+}  
+.hidden { 
+  display:none **!important**; 
+}
+
+/* Table Defaults */
+table { border-collapse:collapse; width:100%; }  
+th, td { 
+  border:1px solid #e5e7eb; 
+  padding:.5rem; 
+}
+```
+
+#### Layout Systems (Flexbox and Grid)
+```css
+/* Flexbox 1D */
+.element {  
+  flex: 1;  
+}
+.flex-direction: row;
+.flex-wrap: wrap;
+.justify-content: center;
+.align-items: center;
+.align-content: center;
+.gap: 1rem;
+
+/* Flexbox 2D (Grid Example) */
+.grid {
+  grid-template-columns: repeat(3, 1fr);  
+  grid-template-rows: auto;  
+  grid-template-areas:  
+    "header header header"  
+    "sidebar content content"  
+    "footer footer footer";  
+}
+
+.grid-column: 1 / 3;
+.grid-row: 1 / 2;
+
+/* Layout Position */
+.position: relative;
+.top: 0;
+.right: 0;
+.bottom: 0;
+.left: 0;
+.z-index: 1;
+.float: none;
+.clear: none;
+```
+
+#### Media and Transitions
+```css
+.element {  
+  object-fit: cover;  
+  object-position: center;  
+}
+
+.transition: all 0.3s ease;
+
+@keyframes fadeIn {   
+  from { opacity:0; }   
+  to { opacity:1; }   
+}
+.modal { animation:fadeIn 150ms ease-out; }
+```
+
+#### Responsive and Theme Rules
+```css
+@media (max-width: 768px) {  
+  .navbar { 
+    flex-direction:column; 
+    align-items:flex-start; 
+    gap:.5rem; 
+  }  
+}
+
+[data-theme="dark"] { 
+  --bg:#0b1220; 
+  --text:#e5e7eb; 
+}
+
+[data-theme="dark"] .card { 
+  background:#0f172a; 
+  border-color:#1f2937; 
+}
+
+@media (prefers-reduced-motion: reduce) {  
+  * {   
+    animation:none **!important**;   
+    transition:none **!important**;   
+    scroll-behavior:auto **!important**; 
+  }  
+}
+
+@media print {  
+  .navbar, .btn { display:none; }  
+  body { color:#000; background:#fff; }  
+}
+```

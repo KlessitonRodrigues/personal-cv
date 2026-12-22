@@ -30,10 +30,10 @@ import {
   PiDotOutlineFill,
   PiFileCSharp,
   PiGithubLogoBold,
-  PiGraph,
   PiOpenAiLogo,
   PiStudentBold,
   PiTranslateBold,
+  PiTreeStructure,
 } from 'react-icons/pi';
 import {
   RiBearSmileLine,
@@ -243,7 +243,7 @@ const iconMap = {
   dotnet: <SiDotnet />,
   django: <SiDjango />,
   flask: <SiFlask />,
-  graph: <PiGraph />,
+  graph: <PiTreeStructure />,
 };
 
 export type IconsType = keyof typeof iconMap;

@@ -23,7 +23,7 @@ export const Container = styled.div(
     }
     h1,
     h2 {
-      color: ${theme.colors.text1};
+      color: ${theme.colors.main};
       line-height: 1.25;
       margin: ${cssSize(4)} 0 ${cssSize(2)};
       padding-bottom: ${cssSize(1.5)};
@@ -33,7 +33,7 @@ export const Container = styled.div(
     h4,
     h5,
     h6 {
-      color: ${theme.colors.text2};
+      color: ${theme.colors.text1};
       line-height: 1.3;
       margin: ${cssSize(3)} 0 ${cssSize(1.5)};
     }

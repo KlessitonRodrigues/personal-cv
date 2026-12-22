@@ -1,0 +1,143 @@
+## Markdown
+### 1. Common Tags
+| Element                | Syntax                         | Description                          |
+| ---------------------- | ------------------------------ | ------------------------------------ |
+| Heading 1              | `# Title`                      | Main document title                  |
+| Heading 2              | `## Section`                   | Major section                        |
+| Heading 3              | `### Subsection`               | Subsection                           |
+| Heading 4              | `#### Subsection`              | Deeper subsection                    |
+| Heading 5              | `##### Subsection`             | Deep heading                         |
+| Heading 6              | `###### Subsection`            | Deepest heading                      |
+| Bold                   | `**text**`                     | Strong emphasis                      |
+| Italic                 | `*text*`                       | Emphasis                             |
+| Bold + italic          | `***text***`                   | Strong emphasis + emphasis           |
+| Strikethrough*         | `~~text~~`                     | Deleted/replaced text                |
+| Inline code            | `` `code` ``                   | Code inside a sentence               |
+| Link                   | `[Google](https://google.com)` | Hyperlink                            |
+| Image                  | `![Alt text](image.png)`       | Embedded image                       |
+| Unordered list         | `- Item`                       | Bullet list                          |
+| Ordered list           | `1. Item`                      | Numbered list                        |
+| Nested list            | `  - Item`                     | List inside another list             |
+| Task list*             | `- [ ] Task`                   | Uncompleted task                     |
+| Completed task*        | `- [x] Task`                   | Completed task                       |
+| Blockquote             | `> Quote`                      | Quoted content                       |
+| Nested quote           | `>> Quote`                     | Nested quotation                     |
+| Horizontal rule        | `---`                          | Visual separator                     |
+| Code block             | ` ``` `                        | Multiline code                       |
+| Fenced code + language | ` ```js `                      | Syntax-highlighted code              |
+| Table*                 | `\| A \| B \|`                 | Tabular information                  |
+| Table alignment*       | `\| :--- \| :---: \| ---: \|`  | Left/center/right alignment          |
+| Escape character       | `\*text\*`                     | Display special characters literally |
+| Line break             | `text  `                       | Explicit line break                  |
+| Paragraph              | Blank line                     | Separates paragraphs                 |
+| HTML                   | `<details>`                    | Raw HTML, when supported             |
+| Footnote*              | `[^1]`                         | Reference/footnote                   |
+| Definition list*       | `Term` + definition            | Definitions, renderer-dependent      |
+
+### 2. Usage Tips
+#### Links
+```markdown
+[OpenAI](https://openai.com)
+
+Links can also point to sections:
+[Installation](#installation)
+
+Or another file:
+[API documentation](./docs/api.md)
+
+Prefer descriptive link text.
+See the [API authentication guide](https://example.com).
+```
+
+#### Images
+```markdown
+The text inside [] is the alt text.
+![Architecture diagram showing API Gateway connected to Lambda and DynamoDB](./images/architecture.png)
+```
+
+#### Lists
+##### 1. Unordered
+```markdown
+- Node.js
+- TypeScript
+- PostgreSQL
+- Docker
+```
+##### 2. Ordered
+```markdown
+1. Install dependencies
+2. Configure environment variables
+3. Start the application
+4. Open the browser
+```
+##### 3. Nested
+```markdown
+- Backend
+  - Node.js
+  - NestJS
+- Frontend
+  - React
+  - Next.js
+```
+
+#### Task lists
+```markdown
+- [ ] Create database
+- [ ] Create API
+- [x] Create authentication
+- [ ] Write tests
+```
+
+#### Code
+```markdown
+```json
+{
+  "name": "my-api",
+  "version": "1.0.0"
+}
+```
+#### Tables
+```markdown
+| Name | Type | Required |
+|---|---|---|
+| `id` | string | Yes |
+| `name` | string | Yes |
+| `email` | string | No |
+
+:--- → left
+:---: → center
+---: → right
+```
+#### Escape 
+```markdown
+\*This is not italic\*
+```
+#### Inner HTML
+```markdown
+<details>
+<summary>Show advanced configuration</summary>
+This section contains advanced configuration options.
+</details>
+```
+#### Comments
+```markdown
+<!-- This will not be displayed -->
+```
+
+#### URLs
+```markdown
+https://example.com
+
+named link:
+[Example](https://example.com)
+```
+
+
+#### URLs
+```markdown
+https://example.com
+
+named link:
+[Example](https://example.com)
+```
+
