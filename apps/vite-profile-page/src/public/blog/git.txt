@@ -1,4 +1,4 @@
-### GIT
+## GIT
 
 ```bash
 git init # start repository
