@@ -65,22 +65,22 @@ export const getThemeColors = (isDark: boolean, color: IThemeColors) => {
     purple: { main: material.purple['700'], mainBg: material.purple['900'] },
     blue: { main: material.blue['700'], mainBg: material.blue['900'] },
     green: { main: material.green['700'], mainBg: material.green['900'] },
-    magenta: { main: material.red['700'], mainBg: material.red['900'] },
+    magenta: { main: material.red['900'], mainBg: material.red['900'] },
     red: { main: material.red['900'], mainBg: material.red['900'] },
-    pink: { main: material.pink['700'], mainBg: material.pink['900'] },
-    yellow: { main: ant.gold['700'], mainBg: ant.gold['900'] },
-    orange: { main: ant.orange['700'], mainBg: ant.orange['900'] },
+    pink: { main: material.pink['900'], mainBg: material.pink['900'] },
+    yellow: { main: ant.gold['900'], mainBg: ant.gold['900'] },
+    orange: { main: ant.orange['900'], mainBg: ant.orange['900'] },
   };
   const darkTheme = {
     indigo: { main: material.indigo['300'], mainBg: material.indigo['400'] },
     purple: { main: material.purple['300'], mainBg: material.purple['400'] },
-    blue: { main: material.blue['300'], mainBg: material.blue['400'] },
-    green: { main: material.green['300'], mainBg: material.green['400'] },
-    magenta: { main: material.red['500'], mainBg: material.red['400'] },
-    red: { main: material.red['500'], mainBg: material.red['400'] },
-    pink: { main: material.pink['500'], mainBg: material.pink['400'] },
-    yellow: { main: ant.gold['500'], mainBg: ant.gold['400'] },
-    orange: { main: ant.orange['500'], mainBg: ant.orange['400'] },
+    blue: { main: material.blue['700'], mainBg: material.blue['400'] },
+    green: { main: material.green['700'], mainBg: material.green['400'] },
+    magenta: { main: material.red['900'], mainBg: material.red['400'] },
+    red: { main: material.red['900'], mainBg: material.red['400'] },
+    pink: { main: material.pink['800'], mainBg: material.pink['400'] },
+    yellow: { main: ant.gold['900'], mainBg: ant.gold['400'] },
+    orange: { main: ant.orange['900'], mainBg: ant.orange['400'] },
   };
 
   return isDark ? darkTheme[color] : lightTheme[color];

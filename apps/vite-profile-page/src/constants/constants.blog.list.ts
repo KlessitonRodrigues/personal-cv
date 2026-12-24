@@ -33,11 +33,25 @@ export const blogList = (t: TFunction): BlogListItem[] => [
     icon: 'react',
   },
   {
+    name: t('blog_nextjs'),
+    category: t('blog_category_framework'),
+    url: 'blog/nextjs',
+    file: 'nextjs.txt',
+    icon: 'nextJS',
+  },
+  {
     name: t('blog_sql'),
     category: t('blog_category_database'),
     url: 'blog/sql',
     file: 'sql.txt',
     icon: 'database',
+  },
+  {
+    name: t('blog_docker'),
+    category: t('blog_category_cloud'),
+    url: 'blog/docker',
+    file: 'docker.txt',
+    icon: 'docker',
   },
   {
     name: t('blog_aws'),
@@ -46,7 +60,6 @@ export const blogList = (t: TFunction): BlogListItem[] => [
     file: 'aws.txt',
     icon: 'aws',
   },
-
   {
     name: t('blog_claude_code'),
     category: t('blog_category_ai'),
@@ -98,14 +111,14 @@ export const blogList = (t: TFunction): BlogListItem[] => [
   },
   {
     name: t('blog_git'),
-    category: t('blog_category_system'),
+    category: t('blog_category_cloud'),
     url: 'blog/git',
     file: 'git.txt',
     icon: 'git',
   },
   {
     name: t('blog_github'),
-    category: t('blog_category_framework'),
+    category: t('blog_category_cloud'),
     url: 'blog/github',
     file: 'github.txt',
     icon: 'github',
@@ -140,7 +153,7 @@ export const blogList = (t: TFunction): BlogListItem[] => [
   },
   {
     name: t('blog_regex'),
-    category: t('blog_category_language'),
+    category: t('blog_category_general'),
     url: 'blog/regex',
     file: 'regex.txt',
     icon: 'textDocument',
@@ -157,6 +170,13 @@ export const blogList = (t: TFunction): BlogListItem[] => [
     category: t('blog_category_language'),
     url: 'blog/css',
     file: 'css.txt',
+    icon: 'css',
+  },
+  {
+    name: t('blog_colors'),
+    category: t('blog_category_general'),
+    url: 'blog/colors',
+    file: 'colors.txt',
     icon: 'css',
   },
   {
