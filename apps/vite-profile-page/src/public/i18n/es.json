@@ -220,7 +220,7 @@
   "extraworks_browser_screen_recorder_tech": "Next.js, React, TailwindCSS, DaisyUI.",
   "blog": "Blog",
   "blog_category_cloud": "Nube",
-  "blog_category_framework": "Framework",
+  "blog_category_framework": "Framework y Bibliotecas",
   "blog_category_language": "Lenguaje",
   "blog_category_system": "Sistema",
   "blog_category_database": "Base de Datos",
@@ -234,7 +234,7 @@
   "blog_aws": "Introducción a Amazon Web Services (AWS) y aplicaciones Serverless",
   "blog_react": "Introducción a aplicaciones ReactJS con Gestión de Estado y Cache de Datos",
   "blog_nestjs": "Fundamentos de NestJS y Construcción de APIs REST con Microservicios",
-  "blog_docker": "Introducción a Docker",
+  "blog_docker": "Introducción a Docker y Gestión de Docker Machines",
   "blog_agile": "Desarrollo Ágil de Software",
   "blog_clojure": "Introducción al lenguaje Clojure",
   "blog_english": "Inglés Paso a Paso",
@@ -255,5 +255,8 @@
   "blog_css": "Introducción a CSS y Estilización de Páginas Web",
   "blog_markdown": "Introducción a Markdown y Formato de Texto",
   "blog_data_cience": "Introducción a Ciencia de Datos y Aprendizaje de Máquina",
-  "blog_claude_code": "Introducción a Claude Code y Modelos de IA de Anthropic"
+  "blog_claude_code": "Introducción a Claude Code y Modelos de IA de Anthropic",
+  "blog_category_general": "General",
+  "blog_nextjs": "Introducción a NextJS y aplicaciones SSR/SSG",
+  "blog_colors": "Paleta de colores"
 }

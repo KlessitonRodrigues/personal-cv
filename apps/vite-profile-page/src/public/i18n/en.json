@@ -220,7 +220,7 @@
   "extraworks_browser_screen_recorder_tech": "Next.js, React, TailwindCSS, DaisyUI.",
   "blog": "Blog",
   "blog_category_cloud": "Cloud",
-  "blog_category_framework": "Framework",
+  "blog_category_framework": "Framework & Libraries",
   "blog_category_language": "Language",
   "blog_category_system": "System",
   "blog_category_database": "Database",
@@ -234,7 +234,7 @@
   "blog_aws": "Introduction to Amazon Web Services (AWS) and serverless applications",
   "blog_react": "Introduction to ReactJS applications with State Management and Data Caching",
   "blog_nestjs": "Fundamentals of NestJS and Building REST APIs with Microservices",
-  "blog_docker": "Introduction to Docker",
+  "blog_docker": "Introduction to Docker and Docker Machine Management",
   "blog_agile": "Agile Software Development",
   "blog_clojure": "Introduction to the Clojure language",
   "blog_english": "English Step by Step",
@@ -255,5 +255,8 @@
   "blog_css": "Introduction to CSS and Web Page Styling",
   "blog_markdown": "Introduction to Markdown and Text Formatting",
   "blog_data_cience": "Introduction to Data Science and Machine Learning",
-  "blog_claude_code": "Introduction to Claude Code and Anthropic AI Models"
+  "blog_claude_code": "Introduction to Claude Code and Anthropic AI Models",
+  "blog_category_general": "General",
+  "blog_nextjs": "Introduction to NextJS and SSR/SSG Applications",
+  "blog_colors": "Color Palette"
 }

@@ -1,0 +1,253 @@
+## NEXTJS
+
+#### CLIENT SIDE - USE ROUTER
+
+```javascript
+"use client";
+import { useRouter } from "next/navigation";
+
+export default function Page() {
+  const router = useRouter();
+
+  return (
+    <button onClick={() => router.push("/dashboard")}>
+      Go to dashboard
+    </button>
+  );
+}
+```
+
+#### CLIENT SIDE - USE PATHNAME
+
+```javascript
+"use client";
+import { usePathname } from "next/navigation";
+
+export default function Component() {
+  const pathname = usePathname();
+
+  return <p>Current path: {pathname}</p>;
+}
+```
+
+#### CLIENT SIDE - USE SEARCH PARAMS
+
+```javascript
+"use client";
+import { useSearchParams } from "next/navigation";
+
+export default function Page() {
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+
+  return <div>ID: {id}</div>;
+}
+```
+
+#### CLIENT SIDE - USE PARAMS
+
+```javascript
+"use client";
+import { useParams } from "next/navigation";
+
+export default function Product() {
+  const params = useParams(); // ...app/products/[id]/page.tsx
+
+  return <p>Product ID: {params.id}</p>;
+}
+```
+
+#### CLIENT SIDE - USE SELECTED LAYOUT SEGMENT
+
+```javascript
+"use client";
+import { useSelectedLayoutSegment } from "next/navigation";
+
+export default function Layout() {
+  const segment = useSelectedLayoutSegment();
+
+  return <div>Active: {segment}</div>;
+}
+```
+
+#### CLIENT SIDE - USE SELECTED LAYOUT SEGMENTS
+
+```javascript
+"use client";
+import { useSelectedLayoutSegments } from "next/navigation";
+
+export default function Layout() {
+  const segments = useSelectedLayoutSegments();
+
+  return <div>{segments.join("/")}</div>;
+}
+```
+
+#### SERVER SIDE - REDIRECT
+
+```javascript
+import { redirect } from "next/navigation";
+
+export default async function Page() {
+  const isLogged = false;
+  if (!isLogged) redirect("/login"); // Redirects immediately.
+
+  return <div>Dashboard</div>;
+}
+```
+
+#### SERVER SIDE - NOT FOUND
+
+```javascript
+import { notFound } from "next/navigation";
+
+export default async function Page() {
+  const data = null;
+  if (!data) notFound(); // Triggers a 404 page.
+
+  return <div>Data found</div>;
+}
+```
+
+#### SERVER SIDE - HEADERS
+
+```javascript
+import { headers } from "next/headers";
+
+export default function Page() {
+  const headersList = headers();
+  const userAgent = headersList.get("user-agent");
+
+  return <div>{userAgent}</div>;
+}
+```
+
+#### SERVER SIDE - COOKIES
+
+```javascript
+import { cookies } from "next/headers";
+
+export default function Page() {
+  const cookieStore = cookies();
+  const token = cookieStore.get("token");
+
+  return <div>{token?.value}</div>;
+}
+```
+
+#### DATA - FETCH (WITH CACHE)
+
+```javascript
+async function getUsers() {
+  const res = await fetch("https://api.com/users", {
+    cache: "force-cache",
+    cache: "no-store",
+    next: { revalidate: 60 }
+  });
+
+  return res.json();
+}
+```
+
+#### DATA - REVALIDATE PATH
+
+```javascript
+import { revalidatePath } from "next/cache";
+
+export async function updateData() {
+  revalidatePath("/dashboard");
+}
+```
+
+#### DATA - REVALIDATE TAG
+
+```javascript
+import { revalidateTag } from "next/cache";
+
+revalidateTag("users");
+```
+
+#### NAVIGATION - LINK
+
+```javascript
+import Link from "next/link";
+
+export default function Page() {
+  return <Link href="/dashboard">Dashboard</Link>;
+}
+```
+
+#### SEO - DYNAMIC METADATA
+
+```javascript
+export async function generateMetadata({ params }) {
+  return {
+    title: `Product ${params.id}`,
+    description: "Product page",
+  };
+}
+```
+
+#### SERVER ACTION
+
+**Server File (`.js` or `.ts`):**
+```javascript
+"use server";
+export async function createUser(data) {
+  // server code logic here
+}
+```
+
+**Client File:**
+```javascript
+export default function Page() {
+  return (
+    <form action={createUser}>
+      <button>Create</button>
+    </form>
+  )
+}
+```
+
+#### LEGACY - GET SERVER SIDE PROPS
+
+```javascript
+export async function getServerSideProps() {
+  return {
+    props: { data: "hello" },
+  };
+}
+```
+
+#### LEGACY - GET STATIC PROPS
+
+```javascript
+export async function getStaticProps() {
+  return {
+    props: { data: "hello" },
+  };
+}
+```
+
+#### LEGACY - GET STATIC PATHS
+
+```javascript
+export async function getStaticPaths() {
+  return {
+    paths: [{ params: { id: "1" } }],
+    fallback: false,
+  };
+}
+```
+
+#### MIDDLEWARE
+
+```javascript
+import { NextResponse } from "next/server";
+
+export function middleware(req) {
+  if (!req.cookies.get("token")) {
+    return NextResponse.redirect(new URL("/login", req.url));
+  }
+}
+```
