@@ -61,26 +61,26 @@ export type IThemeProps = {
 
 export const getThemeColors = (isDark: boolean, color: IThemeColors) => {
   const lightTheme = {
-    indigo: { main: material.indigo['400'], mainBg: material.indigo['900'] },
-    purple: { main: material.purple['700'], mainBg: material.purple['900'] },
-    blue: { main: material.blue['700'], mainBg: material.blue['900'] },
-    green: { main: material.green['700'], mainBg: material.green['900'] },
-    magenta: { main: material.red['900'], mainBg: material.red['900'] },
+    indigo: { main: material.indigo['800'], mainBg: material.indigo['900'] },
+    purple: { main: material.purple['800'], mainBg: material.purple['900'] },
+    blue: { main: material.blue['900'], mainBg: material.blue['900'] },
+    green: { main: material.green['800'], mainBg: material.green['900'] },
+    magenta: { main: material.red['800'], mainBg: material.red['900'] },
     red: { main: material.red['900'], mainBg: material.red['900'] },
-    pink: { main: material.pink['900'], mainBg: material.pink['900'] },
-    yellow: { main: ant.gold['900'], mainBg: ant.gold['900'] },
-    orange: { main: ant.orange['900'], mainBg: ant.orange['900'] },
+    pink: { main: material.pink['800'], mainBg: material.pink['900'] },
+    yellow: { main: ant.gold['800'], mainBg: ant.gold['900'] },
+    orange: { main: ant.orange['800'], mainBg: ant.orange['900'] },
   };
   const darkTheme = {
-    indigo: { main: material.indigo['300'], mainBg: material.indigo['400'] },
-    purple: { main: material.purple['300'], mainBg: material.purple['400'] },
-    blue: { main: material.blue['700'], mainBg: material.blue['400'] },
-    green: { main: material.green['700'], mainBg: material.green['400'] },
-    magenta: { main: material.red['900'], mainBg: material.red['400'] },
-    red: { main: material.red['900'], mainBg: material.red['400'] },
-    pink: { main: material.pink['800'], mainBg: material.pink['400'] },
-    yellow: { main: ant.gold['900'], mainBg: ant.gold['400'] },
-    orange: { main: ant.orange['900'], mainBg: ant.orange['400'] },
+    indigo: { main: material.indigo['300'], mainBg: material.indigo['500'] },
+    purple: { main: material.purple['300'], mainBg: material.purple['500'] },
+    blue: { main: material.blue['300'], mainBg: material.blue['500'] },
+    green: { main: material.green['300'], mainBg: material.green['500'] },
+    magenta: { main: material.red['300'], mainBg: material.red['500'] },
+    red: { main: material.red['300'], mainBg: material.red['500'] },
+    pink: { main: material.pink['300'], mainBg: material.pink['500'] },
+    yellow: { main: ant.gold['900'], mainBg: ant.gold['500'] },
+    orange: { main: ant.orange['900'], mainBg: ant.orange['500'] },
   };
 
   return isDark ? darkTheme[color] : lightTheme[color];
@@ -167,7 +167,7 @@ export const getTheme = (dark: boolean, color: IThemeColors) => {
 
 export const getLocalTheme = () => {
   const mode = localStorage.getItem('theme_mode') || 'light';
-  const color = localStorage.getItem('theme_color') || 'indigo';
+  const color = localStorage.getItem('theme_color') || 'pink';
   return { mode, color } as { mode: 'light' | 'dark'; color: IThemeColors };
 };
 

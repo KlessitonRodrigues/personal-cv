@@ -1,4 +1,6 @@
-## **TYPESCRIPT**
+# **TYPESCRIPT**
+
+Introduction to Typescript's static types and OOP.
 
 #### **COMMON**
 

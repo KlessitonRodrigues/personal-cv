@@ -4,17 +4,17 @@ import { fileURLToPath } from 'node:url';
 
 const WIDTH = 3840;
 const HEIGHT = 1080;
-const DEFAULT_LINE_HEIGHT = 0.9;
+const DEFAULT_LINE_HEIGHT = 0.8;
 const DEFAULT_INCLINATION = 0.08;
 const DEFAULT_INVERT_INCLINATION = false;
-const DEFAULT_LINE_RADIUS = 80;
+const DEFAULT_LINE_RADIUS = 240;
 const DEFAULT_SEED = '409';
 const CIRCLE_MIN = 7;
 const CIRCLE_MAX = 7;
 const MAIN_COLOR = '#7986cb';
 const BASE_COLOR = '#F4F4F4';
 const DEFAULT_CIRCLE = {
-  size: 0.22,
+  size: 0.21,
   opacity: { min: 0.4, max: 0.7 },
 };
 
