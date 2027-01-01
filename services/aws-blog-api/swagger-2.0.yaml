@@ -258,14 +258,10 @@ definitions:
     properties:
       message:
         type: string
-      code:
-        type: string
 
   ErrorResponse:
     type: object
     properties:
       message:
-        type: string
-      code:
         type: string
       details: {}

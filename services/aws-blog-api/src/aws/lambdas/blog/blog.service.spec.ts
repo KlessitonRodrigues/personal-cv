@@ -238,7 +238,7 @@ describe('Blog service', () => {
       const response = await deleteBlogService(event({ pathParameters: { id: post.id } }));
 
       expect(response.statusCode).toBe(200);
-      expect(parseBody(response)).toMatchObject({ code: 'deleted_successfully' });
+      expect(parseBody(response)).toMatchObject({ message: 'Deleted successfully' });
     });
   });
 });

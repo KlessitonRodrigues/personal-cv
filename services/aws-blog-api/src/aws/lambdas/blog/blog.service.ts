@@ -21,7 +21,8 @@ const hasValidPassKey = (event: any, body: any) => {
   return Boolean(dotenv.PASS_KEY && providedKey && providedKey === dotenv.PASS_KEY);
 };
 
-const unauthorized = () => createResponse(401, ErrorDto.create({ ...apiMessage.UNAUTHORIZED }));
+const unauthorized = () =>
+  createResponse(401, ErrorDto.create({ message: apiMessage.UNAUTHORIZED }));
 
 export const getBlogsService: APIGatewayHandler = async event => {
   try {
@@ -75,7 +76,7 @@ export const getBlogService: APIGatewayHandler = async event => {
     if (!id) return badRequest({ message: 'Missing id' });
 
     const post = await blogModel.findById(id);
-    if (!post) return createResponse(404, ErrorDto.create({ ...apiMessage.NOT_FOUND }));
+    if (!post) return createResponse(404, ErrorDto.create({ message: apiMessage.NOT_FOUND }));
 
     return createResponse(200, post);
   } catch (err: any) {
@@ -98,7 +99,7 @@ export const updateBlogService: APIGatewayHandler = async event => {
     }
 
     const post = await blogModel.update(id, dtoResult.data);
-    if (!post) return createResponse(404, ErrorDto.create({ ...apiMessage.NOT_FOUND }));
+    if (!post) return createResponse(404, ErrorDto.create({ message: apiMessage.NOT_FOUND }));
 
     return createResponse(200, post);
   } catch (err: any) {
@@ -112,9 +113,9 @@ export const deleteBlogService: APIGatewayHandler = async event => {
     if (!id) return badRequest({ message: 'Missing id' });
 
     const deleted = await blogModel.delete(id);
-    if (!deleted) return createResponse(404, ErrorDto.create({ ...apiMessage.NOT_FOUND }));
+    if (!deleted) return createResponse(404, ErrorDto.create({ message: apiMessage.NOT_FOUND }));
 
-    return createResponse(200, SuccessDto.create({ ...apiMessage.DELETED_SUCCESSFULLY }));
+    return createResponse(200, SuccessDto.create({ message: apiMessage.DELETED_SUCCESSFULLY }));
   } catch (err: any) {
     return internalError(err);
   }

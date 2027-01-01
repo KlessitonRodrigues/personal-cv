@@ -1,0 +1,51 @@
+name: Deploy Blog API
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'services/aws-blog-api/**'
+      - 'yarn.lock'
+      - '.github/workflows/deploy-blog-api.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-blog-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Deploy Blog API CDK stack
+        run: yarn cdk-deploy --require-approval never
+        working-directory: services/aws-blog-api
+        env:
+          STACK_NAME: personal-page-blog
+          BLOG_TABLE_NAME: personal-page-blog-table
+          AWS_REGION: us-east-1
+          PASS_KEY: ${{ secrets.PASS_KEY }}

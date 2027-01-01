@@ -60,13 +60,13 @@ export const createResponseWithOrigin: CreateResponseWithCookiesOptions = (
 };
 
 export const badRequest = (details: unknown) => {
-  return createResponse(400, ErrorDto.create({ ...apiMessage.INVALID_REQUEST, details }));
+  return createResponse(400, ErrorDto.create({ message: apiMessage.INVALID_REQUEST, details }));
 };
 
 export const internalError = (err: any) => {
   console.error(err);
   return createResponse(
     500,
-    ErrorDto.create({ details: err.message, ...apiMessage.INTERNAL_SERVER_ERROR }),
+    ErrorDto.create({ details: err.message, message: apiMessage.INTERNAL_SERVER_ERROR }),
   );
 };

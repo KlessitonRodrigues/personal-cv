@@ -95,7 +95,7 @@ describe('Blog API integration', () => {
     const response = await api.delete(`/blog/${postId}`);
 
     expect(response.status).toBe(200);
-    expect(response.data.code).toBe('deleted_successfully');
+    expect(response.data.message).toBe('Deleted successfully');
     postId = undefined;
 
     const deletedResponse = await api.get(`/blog/${deletedId}`);
