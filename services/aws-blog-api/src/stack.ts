@@ -9,6 +9,7 @@ import { resourceNames } from './constants/resources';
 import dotenv from './constants/dotenv';
 import { BlogAPIGateway } from './aws/gateway/blog.gateway';
 import { BlogTable } from './aws/dynamodb/blog.table';
+import { SwaggerCloudFront } from './aws/cloudfront/swagger.cloudfront';
 import { addCorsPreflight } from './utils/aws';
 import { environment } from './utils/lambda';
 
@@ -63,6 +64,9 @@ export class NodeTemplateStack extends cdk.Stack {
     // API Preflight
     addCorsPreflight(blogRoute);
     addCorsPreflight(blogIdRoute);
+
+    // Swagger CloudFront
+    new SwaggerCloudFront(this);
   }
 }
 

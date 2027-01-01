@@ -9,6 +9,10 @@ export const resourceNames = {
   getBlogLambda: `${dotenv.STACK_NAME}-get-blog-lambda`,
   updateBlogLambda: `${dotenv.STACK_NAME}-update-blog-lambda`,
   deleteBlogLambda: `${dotenv.STACK_NAME}-delete-blog-lambda`,
+  swaggerCloudFront: `${dotenv.STACK_NAME}-swagger-cloudfront`,
+  swaggerBucket: `${dotenv.STACK_NAME}-swagger-bucket`,
+  swaggerOriginAccessIdentity: `${dotenv.STACK_NAME}-swagger-origin-access-identity`,
+  swaggerBucketDeployment: `${dotenv.STACK_NAME}-swagger-bucket-deployment`,
 };
 
 export const lambdaPackages = ['zod'];

@@ -1,4 +1,4 @@
-## General Instructons
+# General Instructons
 
 ### Core Rules
 
@@ -64,6 +64,44 @@ export const CurrencyCard = (props: CurrencyCardProps) => {
   const { total } = props;
   return <Card className="w-full lg:max-w-70">{total}</Card>;
 };
+```
+
+### AWS
+
+```typescript
+import "./config/dotenv"; // sort-imports-ignore
+
+import * as cdk from "aws-cdk-lib";
+
+import * as authLambdas from "./aws/lambdas/auth/auth.lambda";
+
+import { resourceNames } from "./constants/resources";
+import dotenv from "./constants/dotenv";
+import { AuthTable } from "./aws/dynamodb/auth.table";
+import { environment } from "./utils/lambda";
+
+export class NodeTemplateStack extends cdk.Stack {
+  constructor(scope: cdk.App, props?: cdk.StackProps) {
+    super(scope, dotenv.STACK_NAME, props);
+
+    // DynamoDB
+    const authTable = new AuthTable(this);
+
+    // Log Group
+    const logGroup = new cdk.aws_logs.LogGroup(this, resourceNames.logGroup, {
+      logGroupName: resourceNames.logGroup,
+      retention: cdk.aws_logs.RetentionDays.ONE_WEEK,
+      removalPolicy: cdk.RemovalPolicy.DESTROY,
+    });
+
+    // Lambda Functions
+    const env: environment = {
+      STACK_NAME: dotenv.STACK_NAME,
+    };
+
+    const signInLambda = new authLambdas.SignInLambda(this, env, logGroup);
+  }
+}
 ```
 
 ### Javascript/Typescript Structure

@@ -76,4 +76,6 @@ yarn cdk-deploy # deploy stack
 yarn format     # format source
 ```
 
-The complete API contract lives in [`swagger-2.0.yaml`](./swagger-2.0.yaml).
+The local API runs from `src/local.api.ts`.
+
+The complete API contract lives in [`swagger-2.0.yaml`](./swagger-2.0.yaml). Deployment publishes a Swagger UI page through CloudFront, exposed as the stack's `SwaggerUrl` output.
