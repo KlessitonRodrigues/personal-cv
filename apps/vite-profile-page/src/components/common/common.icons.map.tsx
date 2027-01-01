@@ -12,6 +12,7 @@ import {
   LuMoon,
   LuPaintbrush,
   LuPrinter,
+  LuSearch,
   LuSun,
   LuTreePalm,
   LuX,
@@ -185,6 +186,7 @@ const iconMap = {
   django: <SiDjango />,
   flask: <SiFlask />,
   graph: <PiTreeStructure />,
+  search: <LuSearch />,
 };
 
 export type IconsType = keyof typeof iconMap;
