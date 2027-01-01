@@ -15,7 +15,7 @@ export const SvgBackground = styled.div<{ isDark: boolean }>(
     pointer-events: none;
     will-change: opacity;
     animation: 0.7s ${animations.fadeIn} ease-in-out;
-    filter: brightness(${isDark ? 0.45 : 0.85});
+    filter: brightness(${isDark ? 0.3 : 0.85});
 
     svg {
       display: block;

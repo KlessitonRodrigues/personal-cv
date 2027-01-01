@@ -26,7 +26,7 @@ export const Container = styled.div(
       color: ${theme.colors.main};
       line-height: 1.25;
       margin: ${cssSize(4)} 0 ${cssSize(2)};
-      padding-bottom: ${cssSize(1.5)};
+      padding-bottom: ${cssSize(1)};
       border-bottom: ${theme.border.md};
     }
     h3,
