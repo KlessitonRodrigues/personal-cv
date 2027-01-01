@@ -1,6 +1,40 @@
-## JAVASCRIPT
+# JavaScript
 
-#### OBJECTS
+Introduction to Javascript's functions, variables, and main concepts.
+
+## Variables
+
+```javascript
+var old = "function scope";
+let mutable = "block scope";
+const immutable = "cannot be reassigned";
+```
+
+#### Data Types
+
+```javascript
+const string = "text";
+const number = 10;
+const boolean = true;
+const nullValue = null;
+const undefinedValue = undefined;
+const symbol = Symbol("id");
+const bigInt = 10n;
+const array = [];
+const object = {};
+```
+
+#### Scope
+
+```javascript
+{
+  var functionScoped = "visible outside the block";
+  let blockScoped = "visible only inside the block";
+  const alsoBlockScoped = "visible only inside the block";
+}
+```
+
+## Objects
 
 ```javascript
 const pessoa = {
@@ -9,20 +43,20 @@ const pessoa = {
 };
 ```
 
-#### ACCESS VALUES
+#### Access Values
 
 ```javascript
 pessoa.nome / pessoa["nome"];
 pessoa.sobrenome / pessoa["sobrenome"];
 ```
 
-#### DELETE PROPERTIES
+#### Delete Properties
 
 ```javascript
 delete pessoa.sobrenome;
 ```
 
-#### "FOR IN" IN OBJECT (KEYS)
+#### "For In" In Object (Keys)
 
 ```javascript
 for (key in pessoa) {
@@ -30,7 +64,7 @@ for (key in pessoa) {
 }
 ```
 
-#### "FOR IN" IN OBJECT (VALUES)
+#### "For In" In Object (Values)
 
 ```javascript
 for (key in pessoa) {
@@ -38,7 +72,7 @@ for (key in pessoa) {
 }
 ```
 
-#### FACTORY / CONSTRUCTOR
+#### Factory / Constructor
 
 **Factory function:**
 
@@ -71,7 +105,7 @@ function Pessoa(name, lastName) {
 }
 ```
 
-#### CONSTRUCTOR + OBJECT.FREEZE()
+#### Constructor + Object.freeze()
 
 ```javascript
 function Pessoa(name, lastName) {
@@ -81,7 +115,7 @@ function Pessoa(name, lastName) {
 }
 ```
 
-#### DEFINE PROPERTY / DEFINE PROPERTIES
+#### Define Property / Define Properties
 
 **Using `Object.defineProperty()`:**
 
@@ -109,7 +143,7 @@ function Produto(name, value) {
 }
 ```
 
-#### GETTERS / SETTERS
+#### Getters / Setters
 
 ```javascript
 function Produto(name, value) {
@@ -128,39 +162,17 @@ function Produto(name, value) {
 }
 ```
 
-#### OBJECTS (Utility Methods)
-
-**`Object.assign(target, obj1, obj2 ...)`:**
+#### Objects (Utility Methods)
 
 ```javascript
 Object.assign({}, obj1, obj2); // Merge or copy an object
-```
-
-**`Object.keys(obj)`:**
-
-```javascript
 Object.keys(obj); // returns the "keys" of the object in an array
-```
-
-**`Object.values(obj)`:**
-
-```javascript
 Object.values(obj); // returns the "values" of the object in an array
-```
-
-**`Object.entries(obj)`:**
-
-```javascript
 Object.entries(obj); // returns an array with sub-arrays: [[key, value], [key, value], ...]
-```
-
-**`Object.getOwnPropertyDescriptor(obj, key)`:**
-
-```javascript
 Object.getOwnPropertyDescriptor(obj, key); // returns the property descriptors of a "key"
 ```
 
-#### PROTOTYPES
+#### Prototypes
 
 ```javascript
 // methods and attributes belonging to the prototype of the CLASS/CONSTRUCTOR
@@ -168,24 +180,24 @@ Object.getOwnPropertyDescriptor(obj, key); // returns the property descriptors o
 `CLASS.prototype` === `CLASS_INSTANCE.__proto__`;
 ```
 
-#### OBJECT.SETPROTOTYPEOF( )
+#### Object.setPrototypeOf( )
 
-````javascript
+```javascript
 // assigns a prototype to an object
 const objA = {a: "objA"};
 const objB = {b: "objB"};
-``
 
 Object.setPrototypeOf(objB, objA);
 objB.a //=> "objA"
+```
 
-#### OBJECT.GETPROTOTYPEOF( );
+#### Object.getPrototypeOf( );
 
 ```javascript
 Object.getPrototypeOf(); // returns the prototype of an object
-````
+```
 
-#### INHERITANCE + PROTOTYPE (Classical Inheritance)
+#### Inheritance + Prototype (Classical Inheritance)
 
 ```javascript
 function ConstructorA(prop1, prop2) {
@@ -203,7 +215,7 @@ ConstructorAB.prototype = Object.create(ConstructorA.prototype);
 ConstructorAB.prototype.constructor = ConstructorAB;
 ```
 
-#### FACTORY FUNCTION + PROTOTYPE (Mixins)
+#### Factory Function + Prototype (Mixins)
 
 ```javascript
 function createObj() {
@@ -250,7 +262,7 @@ function createObj() {
 }
 ```
 
-#### OBJECT.MAP( )
+#### Object.map( )
 
 ```javascript
 // Allows creating a simple map of the type key/value being "key" of map not restricted to
@@ -267,7 +279,7 @@ myMap.get(key);
 myMap.size;
 ```
 
-#### CLASSES
+## Classes
 
 **Basic Class:**
 
@@ -343,7 +355,7 @@ obj1.method();
 // obj1.staticMethod() //=> Error: staticMethod is not a function (or similar error depending on strictness)
 ```
 
-#### PROMISES
+## Promises
 
 **Basic Promise:**
 
@@ -423,9 +435,9 @@ asyncFunc()
   .catch((err) => console.log(err));
 ```
 
-### ES6 (Modules)
+## ES6 (Modules)
 
-#### IMPORT / EXPORT
+#### Import / Export
 
 **Exporting Multiple Items:**
 
@@ -445,7 +457,7 @@ export { A, B, C };
 import { A, B, C } from "./file1";
 ```
 
-#### ALIAS - EXPORT (Renaming exports)
+#### Alias - Export (Renaming Exports)
 
 ```javascript
 // file1.js
@@ -456,7 +468,7 @@ export { A as numberA };
 import { numberA } from "./file1"; // Imports the value aliased as numberA
 ```
 
-#### ALIAS - IMPORT (Renaming imports)
+#### Alias - Import (Renaming Imports)
 
 ```javascript
 // file1.js
@@ -467,7 +479,7 @@ export { A };
 import { A as numberA } from "./file1"; // Imports A and names it numberA
 ```
 
-#### DIRECT EXPORT
+#### Direct Export
 
 ```javascript
 // file1.js
@@ -477,7 +489,7 @@ export const A = 10;
 import { A } from "./file1";
 ```
 
-#### IMPORT ALL ( \* ) (Namespace Import)
+#### Import All ( \* ) (Namespace Import)
 
 ```javascript
 // file1.js
@@ -491,7 +503,7 @@ const A = numbers.A;
 const B = numbers.B;
 ```
 
-#### EXPORT FUNCTION AS DEFAULT (Default Export)
+#### Export Function As Default (Default Export)
 
 ```javascript
 // file1.js
@@ -503,7 +515,7 @@ export default function sum(a, b) {
 import sum from "./file1"; // Default export is imported into the default variable name 'sum'
 ```
 
-#### EXPORT DEFAULT VARIABLE/FUNCTION (Mixed Export)
+#### Export Default Variable/Function (Mixed Export)
 
 ```javascript
 // file1.js
