@@ -14,7 +14,7 @@ const payload = {
   name: `test_${testId}`,
   category: 'test_category',
   url: `blog/test-${testId}`,
-  file: `${testId}.txt`,
+  content: `# Test ${testId}`,
   icon: 'notebook',
 };
 

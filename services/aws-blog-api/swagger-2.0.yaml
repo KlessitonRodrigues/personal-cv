@@ -181,7 +181,7 @@ definitions:
       - name
       - category
       - url
-      - file
+      - content
       - icon
     properties:
       name:
@@ -193,9 +193,9 @@ definitions:
       url:
         type: string
         example: blog/javascript
-      file:
+      content:
         type: string
-        example: javascript.txt
+        example: "# JavaScript"
       icon:
         type: string
         example: javascript
@@ -209,7 +209,7 @@ definitions:
         type: string
       url:
         type: string
-      file:
+      content:
         type: string
       icon:
         type: string
@@ -226,7 +226,7 @@ definitions:
         type: string
       url:
         type: string
-      file:
+      content:
         type: string
       icon:
         type: string

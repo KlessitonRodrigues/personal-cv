@@ -15,13 +15,13 @@ export type BlogPost = {
   name: string;
   category: string;
   url: string;
-  file: string;
+  content: string;
   icon: string;
   createdAt: string;
   updatedAt: string;
 };
 
-export type BlogPostInput = Pick<BlogPost, 'name' | 'category' | 'url' | 'file' | 'icon'>;
+export type BlogPostInput = Pick<BlogPost, 'name' | 'category' | 'url' | 'content' | 'icon'>;
 export type BlogPostUpdate = Partial<BlogPostInput>;
 
 export class BlogModel {

@@ -14,7 +14,7 @@ const post: BlogPost = {
   name: 'blog_javascript',
   category: 'blog_category_language',
   url: 'blog/javascript',
-  file: 'javascript.txt',
+  content: '# JavaScript',
   icon: 'javascript',
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -60,7 +60,7 @@ describe('BlogModel', () => {
       name: post.name,
       category: post.category,
       url: post.url,
-      file: post.file,
+      content: post.content,
       icon: post.icon,
     });
 

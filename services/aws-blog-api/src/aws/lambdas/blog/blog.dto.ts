@@ -6,7 +6,7 @@ export const blogSchema = {
   name: z.string().min(1).max(200),
   category: z.string().min(1).max(100),
   url: z.string().min(1).max(200),
-  file: z.string().min(1).max(200),
+  content: z.string().min(1).max(350000),
   icon: z.string().min(1).max(100),
 };
 
@@ -17,7 +17,7 @@ export class UpdateBlogDto extends createZodDto(
     name: blogSchema.name.optional(),
     category: blogSchema.category.optional(),
     url: blogSchema.url.optional(),
-    file: blogSchema.file.optional(),
+    content: blogSchema.content.optional(),
     icon: blogSchema.icon.optional(),
   }),
 ) {}
