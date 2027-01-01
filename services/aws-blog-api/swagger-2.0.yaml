@@ -1,0 +1,271 @@
+swagger: '2.0'
+info:
+  title: Personal Page Blog API
+  description: CRUD API for the personal page blog metadata stored in DynamoDB.
+  version: '1.0.0'
+host: localhost:3005
+basePath: /
+schemes:
+  - http
+consumes:
+  - application/json
+produces:
+  - application/json
+
+paths:
+  /blog:
+    get:
+      tags:
+        - Blog
+      summary: List blog entries
+      operationId: getBlogs
+      parameters:
+        - in: query
+          name: search
+          required: false
+          type: string
+          description: Search by name, category, or url.
+        - in: query
+          name: page
+          required: false
+          type: integer
+          minimum: 1
+          default: 1
+        - in: query
+          name: pageSize
+          required: false
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 10
+      responses:
+        '200':
+          description: Paginated list of blog entries.
+          schema:
+            $ref: '#/definitions/BlogListResponse'
+        '400':
+          description: Invalid query parameters.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        '500':
+          description: Internal server error.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+    post:
+      tags:
+        - Blog
+      summary: Create a blog entry
+      operationId: createBlog
+      parameters:
+        - in: header
+          name: x-pass-key
+          required: true
+          type: string
+          description: Pass key configured through PASS_KEY.
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/BlogInput'
+      responses:
+        '201':
+          description: Blog entry created.
+          schema:
+            $ref: '#/definitions/Blog'
+        '400':
+          description: Invalid request body.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        '401':
+          description: Missing or invalid pass key.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        '500':
+          description: Internal server error.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+
+  /blog/{id}:
+    get:
+      tags:
+        - Blog
+      summary: Get a blog entry by ID
+      operationId: getBlog
+      parameters:
+        - in: path
+          name: id
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Blog entry found.
+          schema:
+            $ref: '#/definitions/Blog'
+        '404':
+          description: Blog entry not found.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        '500':
+          description: Internal server error.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+    put:
+      tags:
+        - Blog
+      summary: Update a blog entry by ID
+      operationId: updateBlog
+      parameters:
+        - in: path
+          name: id
+          required: true
+          type: string
+        - in: header
+          name: x-pass-key
+          required: true
+          type: string
+          description: Pass key configured through PASS_KEY.
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/BlogUpdateInput'
+      responses:
+        '200':
+          description: Blog entry updated.
+          schema:
+            $ref: '#/definitions/Blog'
+        '400':
+          description: Invalid request body.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        '401':
+          description: Missing or invalid pass key.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        '404':
+          description: Blog entry not found.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        '500':
+          description: Internal server error.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+    delete:
+      tags:
+        - Blog
+      summary: Delete a blog entry by ID
+      operationId: deleteBlog
+      parameters:
+        - in: path
+          name: id
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Blog entry deleted.
+          schema:
+            $ref: '#/definitions/SuccessResponse'
+        '404':
+          description: Blog entry not found.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        '500':
+          description: Internal server error.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+
+definitions:
+  BlogInput:
+    type: object
+    required:
+      - name
+      - category
+      - url
+      - file
+      - icon
+    properties:
+      name:
+        type: string
+        example: blog_javascript
+      category:
+        type: string
+        example: blog_category_language
+      url:
+        type: string
+        example: blog/javascript
+      file:
+        type: string
+        example: javascript.txt
+      icon:
+        type: string
+        example: javascript
+
+  BlogUpdateInput:
+    type: object
+    properties:
+      name:
+        type: string
+      category:
+        type: string
+      url:
+        type: string
+      file:
+        type: string
+      icon:
+        type: string
+
+  Blog:
+    type: object
+    properties:
+      id:
+        type: string
+        format: uuid
+      name:
+        type: string
+      category:
+        type: string
+      url:
+        type: string
+      file:
+        type: string
+      icon:
+        type: string
+      createdAt:
+        type: string
+        format: date-time
+      updatedAt:
+        type: string
+        format: date-time
+
+  BlogListResponse:
+    type: object
+    properties:
+      items:
+        type: array
+        items:
+          $ref: '#/definitions/Blog'
+      page:
+        type: integer
+      pageSize:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+
+  SuccessResponse:
+    type: object
+    properties:
+      message:
+        type: string
+      code:
+        type: string
+
+  ErrorResponse:
+    type: object
+    properties:
+      message:
+        type: string
+      code:
+        type: string
+      details: {}
