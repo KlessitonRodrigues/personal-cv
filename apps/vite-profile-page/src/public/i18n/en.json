@@ -281,5 +281,10 @@
   "blog_edit_saving": "Saving...",
   "blog_edit_success": "Blog post saved successfully.",
   "blog_edit_error": "Unable to save blog post.",
-  "blog_edit_load_error": "Unable to load blog post."
+  "blog_edit_load_error": "Unable to load blog post.",
+  "blog_edit_delete": "Delete",
+  "blog_edit_deleting": "Deleting...",
+  "blog_edit_delete_confirm": "Are you sure you want to delete this blog post?",
+  "blog_edit_delete_pass_key_prompt": "Enter the pass key to delete this blog post:",
+  "blog_edit_delete_error": "Unable to delete blog post."
 }

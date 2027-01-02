@@ -29,7 +29,7 @@ TEST_API_URL=http://localhost:3005
 | PUT | `/blog/{id}` | Update a blog entry by ID |
 | DELETE | `/blog/{id}` | Delete a blog entry by ID |
 
-`POST /blog` and `PUT /blog/{id}` require the `PASS_KEY` value in the `x-pass-key` header (or as `passKey` in the request body).
+`POST /blog`, `PUT /blog/{id}` and `DELETE /blog/{id}` require the `PASS_KEY` value in the `x-pass-key` header (or as `passKey` in the request body).
 
 Blog entries have the following fields:
 

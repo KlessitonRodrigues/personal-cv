@@ -160,11 +160,20 @@ paths:
           name: id
           required: true
           type: string
+        - in: header
+          name: x-pass-key
+          required: true
+          type: string
+          description: Pass key configured through PASS_KEY.
       responses:
         '200':
           description: Blog entry deleted.
           schema:
             $ref: '#/definitions/SuccessResponse'
+        '401':
+          description: Missing or invalid pass key.
+          schema:
+            $ref: '#/definitions/ErrorResponse'
         '404':
           description: Blog entry not found.
           schema:

@@ -150,6 +150,18 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
     },
   });
 
+  const deleteMutation = useMutation<unknown, unknown, { id: string; key: string }>({
+    mutationFn: ({ id, key }) =>
+      axiosClient
+        .delete(`/blog/${id}`, { headers: { 'x-pass-key': key } })
+        .then(response => response.data),
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: ['blog', 'post', slug] });
+      queryClient.invalidateQueries({ queryKey: ['blog', 'list'] });
+      navigate('/blog');
+    },
+  });
+
   const listLoading =
     !isPost && (debouncedQuery === null || listQuery.isPending || listQuery.isFetching);
   const postLoading = isPost && !!slug && (postQuery.isPending || postQuery.isFetching);
@@ -180,6 +192,7 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
     handleSearch,
     setPage: handlePageChange,
     mutation,
+    deleteMutation,
   };
 };
 
