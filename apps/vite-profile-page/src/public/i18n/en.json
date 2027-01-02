@@ -9,8 +9,6 @@
   "sidebar_link_ct": "Certifications",
   "sidebar_link_projects": "Projects",
   "sidebar_link_blog": "Blog",
-  "blog_back": "Back",
-  "blog_search_placeholder": "Search",
   "sidebar_link_settings": "Settings",
   "sidebar_link_code": "Code",
   "sidebar_theme_light": "Light theme",
@@ -259,5 +257,10 @@
   "blog_claude_code": "Introduction to Claude Code and Anthropic AI Models",
   "blog_category_general": "General",
   "blog_nextjs": "Introduction to NextJS and SSR/SSG Applications",
-  "blog_colors": "Color Palette"
+  "blog_colors": "Color Palette",
+  "blog_back": "Back",
+  "blog_search_placeholder": "Search",
+  "blog_title_placeholder": "Reading blog title",
+  "blog_category_placeholder": "Selecting blog category",
+  "blog_content_placeholder": "## Loading blog content\n\nFetching blog details...\n\n- Reading blog sections\n- Rendering markdown content"
 }

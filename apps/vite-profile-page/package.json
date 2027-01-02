@@ -12,6 +12,10 @@
     "generate:background": "node ./src/utils/utils.background.js"
   },
   "dependencies": {
+    "@tanstack/query-sync-storage-persister": "^5.109.0",
+    "@tanstack/react-query": "^5.109.0",
+    "@tanstack/react-query-persist-client": "^5.109.0",
+    "axios": "^1.18.1",
     "i18next": "^26.5.12",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

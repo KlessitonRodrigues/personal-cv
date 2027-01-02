@@ -3,6 +3,7 @@ import { CgWebsite } from 'react-icons/cg';
 import {
   LuChevronLeft,
   LuChevronRight,
+  LuChevronsRight,
   LuDatabase,
   LuDatabaseZap,
   LuDownload,
@@ -142,6 +143,7 @@ const iconMap = {
   certificates: <PiCertificateBold />,
   caretLeft: <LuChevronLeft />,
   caretRight: <LuChevronRight />,
+  caretEnd: <LuChevronsRight />,
   projects: <PiDevicesBold />,
   cypress: <SiCypress />,
   pritter: <LuPrinter />,

@@ -1,11 +1,11 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Icons from 'src/components/common/common.icons';
+import Pagination from 'src/components/common/common.pagination';
 import Text from 'src/components/common/common.text';
 import { Box, Card, Section } from 'src/components/common/styled/styled.containers';
 import { Column, Row } from 'src/components/common/styled/styled.flex';
-import { blogList } from 'src/constants/constants.blog.list';
+import { useBlogAPI } from 'src/hooks/hook.use.blog.api';
 
 import { Hr } from '../common/styled/styled.divisors';
 import { RouterLink } from '../common/styled/styled.link';
@@ -13,12 +13,7 @@ import { SearchBox, SearchInput } from '../common/styled/styled.search';
 
 const BlogList = () => {
   const { t } = useTranslation();
-  const [query, setQuery] = useState('');
-
-  const search = query.trim().toLowerCase();
-  const posts = blogList(t).filter(post =>
-    `${post.name} ${post.category}`.toLowerCase().includes(search),
-  );
+  const { query, page, data, posts, loading, handleSearch, setPage } = useBlogAPI();
 
   return (
     <Section>
@@ -32,26 +27,27 @@ const BlogList = () => {
           <Icons type="search" size={7} />
           <SearchInput
             value={query}
-            onChange={e => setQuery(e.target.value)}
+            onChange={e => handleSearch(e.target.value)}
             placeholder={t('blog_search_placeholder')}
             aria-label={t('blog_search_placeholder')}
           />
         </SearchBox>
         <Column left gap={4}>
           {posts.map(post => (
-            <RouterLink key={post.url} to={`/${post.url}`}>
-              <Box>
+            <RouterLink key={post.id} to={loading ? '#' : `/${post.url}`}>
+              <Box data-loading={loading ? 'true' : 'false'}>
                 <Row left gap={4}>
                   <Icons size={8} type={post.icon} />
                   <Column left gap={1}>
-                    <Text tag="h6">{post.name}</Text>
-                    {post.category && <Text tag="small">{post.category}</Text>}
+                    <Text tag="h6">{t(post.name)}</Text>
+                    {post.category && <Text tag="small">{t(post.category)}</Text>}
                   </Column>
                 </Row>
               </Box>
             </RouterLink>
           ))}
         </Column>
+        <Pagination page={page} totalPages={data.totalPages} onPageChange={setPage} />
       </Card>
     </Section>
   );
