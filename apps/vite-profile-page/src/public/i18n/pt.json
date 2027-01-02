@@ -11,9 +11,6 @@
   "sidebar_link_ct": "Certificações",
   "sidebar_link_projects": "Projetos",
   "sidebar_link_blog": "Blog",
-  "blog_back": "Voltar",
-  "blog_search_placeholder": "Buscar",
-  "sidebar_link_settings": "Configurações",
   "sidebar_link_code": "Código",
   "sidebar_theme_light": "Tema claro",
   "sidebar_theme_dark": "Tema escuro",
@@ -271,6 +268,12 @@
   "blog_claude_code": "Introdução à Claude Code e Modelos de IA da Anthropic",
   "blog_nextjs": "Introdução à NextJS e aplicações SSR/SSG",
   "blog_colors": "Paleta de cores",
+  "blog_back": "Voltar",
+  "blog_search_placeholder": "Buscar",
+  "blog_title_placeholder": "Lendo título do blog",
+  "blog_category_placeholder": "Selecionando categoria do blog",
+  "blog_content_placeholder": "## Carregando conteúdo do blog\n\nBuscando detalhes do blog...\n\n- Lendo seções do blog\n- Renderizando conteúdo markdown",
+  "sidebar_link_settings": "Configurações",
 
   "see_more": "Ver Mais"
 }

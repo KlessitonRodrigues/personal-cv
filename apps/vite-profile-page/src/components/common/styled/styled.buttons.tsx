@@ -13,11 +13,16 @@ export const RoundedBtn = styled.button<IStyledProps>(
     color: ${theme.colors.text1};
     border-radius: ${theme.radius.sm};
     border: ${theme.border.sm};
-    box-shadow: ${theme.shadow.sm};
     transition: opacity 0.1s;
 
     &:hover {
       opacity: 0.6;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+      pointer-events: none;
     }
   `,
 );
