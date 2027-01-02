@@ -1,6 +1,7 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 import type { IconsType } from 'src/components/common/common.icons.map';
 import axiosClient from 'src/config/config.axios';
@@ -22,14 +23,32 @@ export type BlogListResponse = {
   totalPages: number;
 };
 
+export type BlogForm = {
+  name: string;
+  category: string;
+  url: string;
+  content: string;
+  icon: string;
+};
+
 type UseBlogAPIProps = {
   slug?: string;
+};
+
+type UseBlogMutationProps = {
+  isEdit: boolean;
+  postId?: string;
+  slug?: string;
+  onSuccess?: (post: BlogItem) => void;
+  onError?: (error: unknown) => void;
 };
 
 const pageSize = 10;
 const searchDelay = 500;
 const minSearchLength = 3;
 const cacheTime = 10 * 60 * 1000;
+
+const getPostSlug = (url: string) => url.split('/').filter(Boolean).pop() ?? url;
 
 const emptyResponse: BlogListResponse = {
   items: [],
@@ -131,6 +150,43 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
     handleSearch,
     setPage: handlePageChange,
   };
+};
+
+export const useBlogMutation = (props: UseBlogMutationProps) => {
+  const { isEdit, postId, slug, onSuccess, onError } = props;
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  return useMutation<BlogItem, unknown, { values: BlogForm; key: string }>({
+    mutationFn: ({ values, key }) => {
+      const config = { headers: { 'x-pass-key': key } };
+
+      if (isEdit) {
+        if (!postId) throw new Error(t('blog_edit_load_error'));
+
+        return axiosClient
+          .put<BlogItem>(`/blog/${postId}`, values, config)
+          .then(response => response.data);
+      }
+
+      return axiosClient
+        .post<BlogItem>('/blog', values, config)
+        .then(response => response.data);
+    },
+    onSuccess: post => {
+      const postSlug = getPostSlug(post.url) || post.id;
+      queryClient.setQueryData(['blog', 'post', postSlug], post);
+      queryClient.invalidateQueries({ queryKey: ['blog', 'list'] });
+      queryClient.invalidateQueries({ queryKey: ['blog', 'post'] });
+      onSuccess?.(post);
+
+      if (!isEdit || postSlug !== slug) {
+        navigate(`/blog/edit/${postSlug}`, { replace: isEdit });
+      }
+    },
+    onError,
+  });
 };
 
 export default useBlogAPI;

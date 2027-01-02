@@ -167,7 +167,7 @@ export const getTheme = (dark: boolean, color: IThemeColors) => {
 
 export const getLocalTheme = () => {
   const mode = localStorage.getItem('theme_mode') || 'light';
-  const color = localStorage.getItem('theme_color') || 'pink';
+  const color = localStorage.getItem('theme_color') || 'indigo';
   return { mode, color } as { mode: 'light' | 'dark'; color: IThemeColors };
 };
 

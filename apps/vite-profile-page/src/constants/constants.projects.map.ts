@@ -28,6 +28,7 @@ const projectsMap = [
     category: 'experience_category_app',
     websiteUrl: urls.personalPage,
     githubUrl: urls.personalPageRep,
+    swaggerUrl: urls.personalPageBlogSwagger,
     imageSrc: profileImg,
   },
   {
