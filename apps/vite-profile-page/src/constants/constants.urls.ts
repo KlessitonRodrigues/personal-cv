@@ -9,6 +9,7 @@ export const urls = {
   personalPageProjects: 'https://profile.klessitonrds.com/projects',
   personalPageCertificates: 'https://profile.klessitonrds.com/certification',
   personalPageRep: 'https://github.com/KlessitonRodrigues/personal-cv',
+  personalPageBlogSwagger: 'https://d1v9hxls0v2c7u.cloudfront.net/',
   jsBackupRepo: 'https://github.com/KlessitonRodrigues/javascript-krds/',
   gameFinderPage: 'https://klessitonrodrigues.github.io/game-finder/',
   gameFinderRepo: 'https://github.com/KlessitonRodrigues/game-finder',

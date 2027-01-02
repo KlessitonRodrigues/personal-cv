@@ -5,19 +5,14 @@ import { cssSize } from 'src/styles/styles.utils';
 export const SelectBox = styled.label(
   ({ theme }) => css`
     position: relative;
+    width: 100%;
     display: flex;
-    align-items: center;
-    gap: ${cssSize(2)};
-    padding: 0 ${cssSize(2)};
-    font-size: ${theme.fontSize.label};
-    background-color: ${theme.colors.bg1};
-    color: ${theme.colors.text1};
-    border-radius: ${theme.radius.sm};
-    box-shadow: ${theme.shadow.md};
-
-    &:hover {
-      background-color: ${theme.colors.bg2};
-    }
+    flex-direction: column;
+    align-items: stretch;
+    gap: ${cssSize(1.5)};
+    color: ${theme.colors.text2};
+    font-size: ${theme.fontSize.sm};
+    font-weight: 600;
   `,
 );
 
@@ -55,7 +50,7 @@ export const Select = styled.select(
 
 export const SelectTitle = styled.div(
   () => css`
-    min-width: max-content;
+    width: 100%;
   `,
 );
 
@@ -71,18 +66,31 @@ export const SelectItem = styled.option(
 export const SelectTrigger = styled.button(
   ({ theme }) => css`
     width: 100%;
+    min-height: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: ${cssSize(2)};
-    padding: ${cssSize(3)} ${cssSize(2)};
-    color: ${theme.colors.text2};
+    padding: ${cssSize(2.5)} ${cssSize(3)};
+    color: ${theme.colors.text1};
     font-size: ${theme.fontSize.sm};
-    font-weight: 600;
-    background: transparent;
-    border: 0;
+    font-weight: 500;
+    background-color: ${theme.colors.bg2};
+    border: ${theme.border.sm};
+    border-radius: ${theme.radius.sm};
     outline: 0;
     cursor: pointer;
+    transition: border-color 0.2s;
+
+    &:focus-visible,
+    &:hover {
+      border-color: ${theme.colors.main};
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
   `,
 );
 
@@ -97,6 +105,7 @@ export const SelectItemsList = styled.ul<{ open: boolean }>(
     padding: ${cssSize(1)};
     list-style: none;
     overflow: auto;
+    border: ${theme.border.sm};
     border-radius: ${theme.radius.sm};
     box-shadow: ${theme.shadow.md};
     background-color: ${theme.colors.bg1};

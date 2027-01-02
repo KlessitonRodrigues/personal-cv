@@ -137,22 +137,20 @@ export default createGlobalStyle(
     }
 
     [data-loading][data-loading='true'] {
-      position: relative;
-      overflow: hidden;
       user-select: none;
       pointer-events: none;
       background: linear-gradient(
         90deg,
-        ${theme.colors.bg3} 0%,
+        ${theme.colors.bg4} 0%,
         ${theme.colors.bg1} 50%,
-        ${theme.colors.bg3} 100%
+        ${theme.colors.bg4} 100%
       );
       background-size: 200% 100%;
       animation: skeleton-shimmer 2s linear infinite;
-    }
-
-    [data-loading][data-loading='true'] * {
-      opacity: 0.5;
+      opacity: 0.8;
+      & > * {
+        opacity: 0.5;
+      }
     }
   `,
 );

@@ -27,10 +27,10 @@ const Pagination = (props: PaginationProps) => {
   const isLast = page >= safeTotalPages;
 
   return (
-    <StickyRow left gap={4}>
+    <StickyRow left gap={6}>
       <RoundedBtnMain
-        w={14}
-        h={11}
+        w={12}
+        h={12}
         type="button"
         onClick={() => onPageChange(Math.max(1, page - 1))}
         disabled={isFirst}
@@ -38,12 +38,12 @@ const Pagination = (props: PaginationProps) => {
       >
         <Icons type="caretLeft" size={8} />
       </RoundedBtnMain>
-      <Text tag="small">
-        {page}/{safeTotalPages}
+      <Text tag="strong">
+        {page} - {safeTotalPages}
       </Text>
       <RoundedBtnMain
-        w={14}
-        h={11}
+        w={12}
+        h={12}
         type="button"
         onClick={() => onPageChange(Math.min(safeTotalPages, page + 1))}
         disabled={isLast}
@@ -52,8 +52,8 @@ const Pagination = (props: PaginationProps) => {
         <Icons type="caretRight" size={8} />
       </RoundedBtnMain>
       <RoundedBtnMain
-        w={14}
-        h={11}
+        w={12}
+        h={12}
         type="button"
         onClick={() => onPageChange(safeTotalPages)}
         disabled={isLast}

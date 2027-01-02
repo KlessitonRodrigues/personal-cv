@@ -27,14 +27,7 @@
 - Identify the framework, language, and conventions.
 - Check nearby implementations, follow existing architecture and coding patterns.
 - Reuse existing utilities, components, and dependencies.
-
-### Development
-
-- File convention: <parent_folder>.<file_name>.ts
-- New branchs should by default target updated main/master branch.
-- Commit changes using "feat/update/fix/refactor/remove: <short_description>"
-  - Avoid commits on main/master branch.
-- Use **gh cli** to create/update draft pull requests.
+- Place React components in `components/common` and styled components in `components/common/styled`.
 
 ## Code Patterns
 
@@ -127,4 +120,8 @@ export class NodeTemplateStack extends cdk.Stack {
 
 ## Project Intructions
 
-<!-- Add important instructions here -->
+- File convention: <parent_folder>.<file_name>.ts
+- New branchs should by default target updated main/master branch.
+- Commit changes using "feat/update/fix/refactor/remove: <short_description>"
+  - Avoid commits on main/master branch.
+- Use **gh cli** to create/update draft pull requests.
