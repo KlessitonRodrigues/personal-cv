@@ -286,5 +286,6 @@
   "blog_edit_deleting": "Deleting...",
   "blog_edit_delete_confirm": "Are you sure you want to delete this blog post?",
   "blog_edit_delete_pass_key_prompt": "Enter the pass key to delete this blog post:",
-  "blog_edit_delete_error": "Unable to delete blog post."
+  "blog_edit_delete_error": "Unable to delete blog post.",
+  "blog_edit_required_field": "This field is required."
 }

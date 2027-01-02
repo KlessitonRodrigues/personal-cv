@@ -286,5 +286,6 @@
   "blog_edit_deleting": "Eliminando...",
   "blog_edit_delete_confirm": "¿Estás seguro de que deseas eliminar esta publicación del blog?",
   "blog_edit_delete_pass_key_prompt": "Ingresa la clave de acceso para eliminar esta publicación del blog:",
-  "blog_edit_delete_error": "No se pudo eliminar la publicación del blog."
+  "blog_edit_delete_error": "No se pudo eliminar la publicación del blog.",
+  "blog_edit_required_field": "Este campo es obligatorio."
 }

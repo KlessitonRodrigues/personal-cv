@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Icons from 'src/components/common/common.icons';
@@ -14,6 +15,24 @@ import { SearchBox, SearchInput } from '../common/styled/styled.search';
 const BlogList = () => {
   const { t } = useTranslation();
   const { query, page, data, posts, loading, handleSearch, setPage } = useBlogAPI();
+
+  const postList = useMemo(
+    () =>
+      posts.map(post => (
+        <RouterLink key={post.id} to={loading ? '#' : `/${post.url}`}>
+          <Box data-loading={loading ? 'true' : 'false'}>
+            <Row left gap={4}>
+              <Icons size={8} type={post.icon} />
+              <Column left gap={1}>
+                <Text tag="h6">{t(post.name)}</Text>
+                {post.category && <Text tag="small">{t(post.category)}</Text>}
+              </Column>
+            </Row>
+          </Box>
+        </RouterLink>
+      )),
+    [posts, loading, t],
+  );
 
   return (
     <Section>
@@ -33,19 +52,7 @@ const BlogList = () => {
           />
         </SearchBox>
         <Column left gap={4}>
-          {posts.map(post => (
-            <RouterLink key={post.id} to={loading ? '#' : `/${post.url}`}>
-              <Box data-loading={loading ? 'true' : 'false'}>
-                <Row left gap={4}>
-                  <Icons size={8} type={post.icon} />
-                  <Column left gap={1}>
-                    <Text tag="h6">{t(post.name)}</Text>
-                    {post.category && <Text tag="small">{t(post.category)}</Text>}
-                  </Column>
-                </Row>
-              </Box>
-            </RouterLink>
-          ))}
+          {postList}
         </Column>
         <Pagination page={page} totalPages={data.totalPages} onPageChange={setPage} />
       </Card>
