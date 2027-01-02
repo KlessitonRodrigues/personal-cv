@@ -2898,6 +2898,40 @@
   dependencies:
     tslib "^2.6.2"
 
+"@tanstack/query-core@5.109.0":
+  version "5.109.0"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-5.109.0.tgz#d74da7f6abb4a2fd6db22da808184b7e08db9e3e"
+  integrity sha512-D4HU6uqb2+PQfew0sr2nPJNrN3r10DNohrrlRoqaPXu8UznIt0VlIpfVRAlihfnmt3J0clIc/inD5qja5c2Weg==
+
+"@tanstack/query-persist-client-core@5.109.0":
+  version "5.109.0"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-persist-client-core/-/query-persist-client-core-5.109.0.tgz#68f5b72bdfa5926750fe04682ef7b63d6955393a"
+  integrity sha512-cZppOZ2tHLUyCcHFX0jlPI+brMmmFF5fx3+R0hJn3UEmyg9jUvpef/qIhjBv2obtbh+UdU7iMepAmQimd/fkBw==
+  dependencies:
+    "@tanstack/query-core" "5.109.0"
+
+"@tanstack/query-sync-storage-persister@^5.109.0":
+  version "5.109.0"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-sync-storage-persister/-/query-sync-storage-persister-5.109.0.tgz#9ae515c0616e3981d7719d5fda25133deac79ae8"
+  integrity sha512-0zZDMj5k4WYGwAtjYSK7OZadU2eiTkV/DLTgow8rOU/iL3RYp5QL/abiayjC+6Vtti/yDVng1wIu0uJv3wm6aw==
+  dependencies:
+    "@tanstack/query-core" "5.109.0"
+    "@tanstack/query-persist-client-core" "5.109.0"
+
+"@tanstack/react-query-persist-client@^5.109.0":
+  version "5.109.0"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-query-persist-client/-/react-query-persist-client-5.109.0.tgz#19e0daca3ab43e808fefdc7868a60bd9c15fa9ed"
+  integrity sha512-32lZAwJPVxD6SJT3sXWhKRVCd4a424ncLIEvwwYIjJd2omGx/yFoCTe5AX/ZQyWtefLCr8IAhdtNiTkCvBqytw==
+  dependencies:
+    "@tanstack/query-persist-client-core" "5.109.0"
+
+"@tanstack/react-query@^5.109.0":
+  version "5.109.0"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-query/-/react-query-5.109.0.tgz#c52412f98200006ba125d2b2c7da73012da8243e"
+  integrity sha512-qjyRLMe2kAm2yfoKdj+epKcQ/OcFggVDvDAr1MHxrOnoRKTx9oHqdynnVXjuIG8NsP861td1QvwD4OTesUSdwg==
+  dependencies:
+    "@tanstack/query-core" "5.109.0"
+
 "@trivago/prettier-plugin-sort-imports@^6.0.2":
   version "6.0.2"
   resolved "https://registry.npmjs.org/@trivago/prettier-plugin-sort-imports/-/prettier-plugin-sort-imports-6.0.2.tgz"
@@ -7580,7 +7614,7 @@ react-devtools-core@^6.1.5:
     shell-quote "^1.6.1"
     ws "^7"
 
-react-dom@19.3.1, react-dom@^19.2.4, react-dom@^19.2.7:
+react-dom@^19.2.4, react-dom@^19.2.7:
   version "19.3.1"
   resolved "https://registry.yarnpkg.com/react-dom/-/react-dom-19.3.1.tgz#b384c53cfcbe9c2a5d09d863b98455de9d68afe2"
   integrity sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==
@@ -7708,7 +7742,7 @@ react-router@7.18.1:
     cookie "^1.0.1"
     set-cookie-parser "^2.6.0"
 
-react@19.3.1, react@^19.2.4, react@^19.2.7:
+react@^19.2.4, react@^19.2.7:
   version "19.3.1"
   resolved "https://registry.yarnpkg.com/react/-/react-19.3.1.tgz#26e9523fc36ea06be5050ebb780249a133260ad7"
   integrity sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==

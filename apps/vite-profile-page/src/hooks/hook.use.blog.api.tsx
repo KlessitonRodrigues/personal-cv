@@ -1,3 +1,4 @@
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -28,6 +29,7 @@ type UseBlogAPIProps = {
 const pageSize = 10;
 const searchDelay = 500;
 const minSearchLength = 3;
+const cacheTime = 5 * 60 * 1000;
 
 const emptyResponse: BlogListResponse = {
   items: [],
@@ -62,75 +64,53 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
 
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
-  const [data, setData] = useState<BlogListResponse>(emptyResponse);
-  const [post, setPost] = useState<BlogItem | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [debouncedQuery, setDebouncedQuery] = useState<string | null>(null);
 
   useEffect(() => {
-    if (isPost) return;
+    const timeout = setTimeout(() => setDebouncedQuery(query), searchDelay);
+    return () => clearTimeout(timeout);
+  }, [query]);
 
-    let active = true;
-    const trimmedQuery = query.trim();
-    const search = trimmedQuery.length >= minSearchLength ? trimmedQuery : '';
+  const trimmedQuery = (debouncedQuery ?? '').trim();
+  const search = trimmedQuery.length >= minSearchLength ? trimmedQuery : '';
+  const listReady = !isPost && debouncedQuery === query;
 
-    const timeout = setTimeout(() => {
-      setLoading(true);
+  const listQuery = useQuery<BlogListResponse>({
+    queryKey: ['blog', 'list', { search, page, pageSize }],
+    queryFn: () =>
       axiosClient
         .get<BlogListResponse>('/blog', {
           params: { search, page, pageSize },
         })
-        .then(response => {
-          if (active) setData(response.data);
-        })
-        .catch(() => {
-          if (active) setData(emptyResponse);
-        })
-        .finally(() => {
-          if (active) setLoading(false);
-        });
-    }, searchDelay);
+        .then(response => response.data),
+    enabled: listReady,
+    staleTime: cacheTime,
+    placeholderData: keepPreviousData,
+  });
 
-    return () => {
-      active = false;
-      clearTimeout(timeout);
-    };
-  }, [isPost, query, page]);
+  const postQuery = useQuery<BlogItem | null>({
+    queryKey: ['blog', 'post', slug],
+    queryFn: async () => {
+      if (!slug) return null;
 
-  useEffect(() => {
-    if (!isPost) return;
+      const listResponse = await axiosClient.get<BlogListResponse>('/blog', {
+        params: { search: slug, pageSize: 100 },
+      });
+      const match = listResponse.data.items.find(item => item.url.split('/').pop() === slug);
+      if (!match) return null;
 
-    let active = true;
-    setLoading(true);
-    setPost(null);
+      const postResponse = await axiosClient.get<BlogItem>(`/blog/${match.id}`);
+      return postResponse.data;
+    },
+    enabled: isPost && !!slug,
+    staleTime: cacheTime,
+  });
 
-    if (!slug) {
-      setLoading(false);
-      return;
-    }
-
-    const loadPost = async () => {
-      try {
-        const listResponse = await axiosClient.get<BlogListResponse>('/blog', {
-          params: { search: slug, pageSize: 100 },
-        });
-        const match = listResponse.data.items.find(item => item.url.split('/').pop() === slug);
-        if (!match) return;
-
-        const postResponse = await axiosClient.get<BlogItem>(`/blog/${match.id}`);
-        if (active) setPost(postResponse.data);
-      } catch {
-        if (active) setPost(null);
-      } finally {
-        if (active) setLoading(false);
-      }
-    };
-
-    loadPost();
-
-    return () => {
-      active = false;
-    };
-  }, [isPost, slug]);
+  const listLoading =
+    !isPost && (debouncedQuery === null || listQuery.isPending || listQuery.isFetching);
+  const postLoading = isPost && !!slug && (postQuery.isPending || postQuery.isFetching);
+  const loading = isPost ? postLoading : listLoading;
+  const data = listQuery.data ?? emptyResponse;
 
   const handleSearch = (value: string) => {
     setQuery(value);
@@ -138,7 +118,6 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
   };
 
   const handlePageChange = (value: number) => {
-    setLoading(true);
     setPage(value);
   };
 
@@ -146,8 +125,8 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
     query,
     page,
     data,
-    posts: loading ? mockPosts : data.items,
-    post: isPost && loading && slug ? mockPost : post,
+    posts: listLoading ? mockPosts : data.items,
+    post: postLoading ? mockPost : (postQuery.data ?? null),
     loading,
     handleSearch,
     setPage: handlePageChange,
