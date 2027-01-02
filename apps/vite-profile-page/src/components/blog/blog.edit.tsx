@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,14 +19,15 @@ import {
   FormPreview,
   FormTextArea,
 } from 'src/components/common/styled/styled.form';
-import axiosClient from 'src/config/config.axios';
 import { blogCategories } from 'src/constants/constants.blog.categories';
-import { type BlogForm, type BlogListResponse, useBlogMutation } from 'src/hooks/hook.use.blog.api';
+import { useBlogAPI } from 'src/hooks/hook.use.blog.api';
 
-type BlogResponse = BlogForm & {
-  id: string;
-  createdAt: string;
-  updatedAt: string;
+type BlogForm = {
+  name: string;
+  category: string;
+  url: string;
+  content: string;
+  icon: string;
 };
 
 type Feedback = {
@@ -60,23 +60,7 @@ const BlogEdit = () => {
     label: t(category),
   }));
 
-  const postQuery = useQuery<BlogResponse | null>({
-    queryKey: ['blog', 'post', slug],
-    queryFn: async () => {
-      if (!slug) return null;
-
-      const listResponse = await axiosClient.get<BlogListResponse>('/blog', {
-        params: { search: slug, pageSize: 100 },
-      });
-      const match = listResponse.data.items.find(item => item.url.split('/').pop() === slug);
-      if (!match) return null;
-
-      const postResponse = await axiosClient.get<BlogResponse>(`/blog/${match.id}`);
-      return postResponse.data;
-    },
-    enabled: isEdit,
-    staleTime: 0,
-  });
+  const { post, loading, mutation } = useBlogAPI({ slug, edit: true });
 
   useEffect(() => {
     if (!isEdit) {
@@ -84,36 +68,16 @@ const BlogEdit = () => {
       return;
     }
 
-    if (!postQuery.data) return;
+    if (!post) return;
 
     setForm({
-      name: postQuery.data.name,
-      category: postQuery.data.category,
-      url: postQuery.data.url,
-      content: postQuery.data.content,
-      icon: postQuery.data.icon,
+      name: post.name,
+      category: post.category,
+      url: post.url,
+      content: post.content,
+      icon: post.icon,
     });
-  }, [isEdit, postQuery.data]);
-
-  const mutation = useBlogMutation({
-    isEdit,
-    postId: postQuery.data?.id,
-    slug,
-    onSuccess: () => {
-      setFeedback({ type: 'success', message: t('blog_edit_success') });
-    },
-    onError: error => {
-      const apiMessage =
-        axios.isAxiosError(error) && typeof error.response?.data?.message === 'string'
-          ? error.response.data.message
-          : '';
-
-      setFeedback({
-        type: 'error',
-        message: apiMessage || t('blog_edit_error'),
-      });
-    },
-  });
+  }, [isEdit, post]);
 
   const updateField =
     (field: keyof BlogForm) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -127,13 +91,30 @@ const BlogEdit = () => {
     if (!key) return;
 
     setFeedback(null);
-    mutation.mutate({ values: form, key });
+    mutation.mutate(
+      { values: form, key },
+      {
+        onSuccess: () => {
+          setFeedback({ type: 'success', message: t('blog_edit_success') });
+        },
+        onError: error => {
+          const apiMessage =
+            axios.isAxiosError(error) && typeof error.response?.data?.message === 'string'
+              ? error.response.data.message
+              : '';
+
+          setFeedback({
+            type: 'error',
+            message: apiMessage || t('blog_edit_error'),
+          });
+        },
+      },
+    );
   };
 
-  const loading = isEdit && postQuery.isPending;
   const canSubmit =
     !loading &&
-    (!isEdit || Boolean(postQuery.data?.id)) &&
+    (!isEdit || Boolean(post?.id)) &&
     !mutation.isPending &&
     Boolean(form.name.trim()) &&
     Boolean(form.category.trim()) &&
@@ -157,7 +138,7 @@ const BlogEdit = () => {
           <Hr />
         </Column>
 
-        {(postQuery.isError || (isEdit && !loading && !postQuery.data)) && (
+        {isEdit && !loading && !post && (
           <FormFeedback $error>{t('blog_edit_load_error')}</FormFeedback>
         )}
 

@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import type { IconsType } from 'src/components/common/common.icons.map';
 import axiosClient from 'src/config/config.axios';
 
-export type BlogItem = {
+type BlogItem = {
   id: string;
   name: string;
   category: string;
@@ -15,7 +15,7 @@ export type BlogItem = {
   content: string;
 };
 
-export type BlogListResponse = {
+type BlogListResponse = {
   items: BlogItem[];
   page: number;
   pageSize: number;
@@ -23,7 +23,7 @@ export type BlogListResponse = {
   totalPages: number;
 };
 
-export type BlogForm = {
+type BlogForm = {
   name: string;
   category: string;
   url: string;
@@ -33,17 +33,10 @@ export type BlogForm = {
 
 type UseBlogAPIProps = {
   slug?: string;
+  edit?: boolean;
 };
 
-type UseBlogMutationProps = {
-  isEdit: boolean;
-  postId?: string;
-  slug?: string;
-  onSuccess?: (post: BlogItem) => void;
-  onError?: (error: unknown) => void;
-};
-
-const pageSize = 10;
+const pageSize = 8;
 const searchDelay = 500;
 const minSearchLength = 3;
 const cacheTime = 10 * 60 * 1000;
@@ -69,7 +62,10 @@ const mockPosts: BlogItem[] = Array.from({ length: pageSize }, (_, index) => ({
 
 export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
   const { t } = useTranslation();
-  const isPost = 'slug' in props;
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const isEdit = Boolean(props.edit);
+  const isPost = 'slug' in props || isEdit;
   const { slug } = props;
 
   const mockPost: BlogItem = {
@@ -122,47 +118,15 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
       return postResponse.data;
     },
     enabled: isPost && !!slug,
-    staleTime: cacheTime,
+    staleTime: isEdit ? 0 : cacheTime,
   });
 
-  const listLoading =
-    !isPost && (debouncedQuery === null || listQuery.isPending || listQuery.isFetching);
-  const postLoading = isPost && !!slug && (postQuery.isPending || postQuery.isFetching);
-  const loading = isPost ? postLoading : listLoading;
-  const data = listQuery.data ?? emptyResponse;
-
-  const handleSearch = (value: string) => {
-    setQuery(value);
-    setPage(1);
-  };
-
-  const handlePageChange = (value: number) => {
-    setPage(value);
-  };
-
-  return {
-    query,
-    page,
-    data,
-    posts: listLoading ? mockPosts : data.items,
-    post: postLoading ? mockPost : (postQuery.data ?? null),
-    loading,
-    handleSearch,
-    setPage: handlePageChange,
-  };
-};
-
-export const useBlogMutation = (props: UseBlogMutationProps) => {
-  const { isEdit, postId, slug, onSuccess, onError } = props;
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
-
-  return useMutation<BlogItem, unknown, { values: BlogForm; key: string }>({
+  const mutation = useMutation<BlogItem, unknown, { values: BlogForm; key: string }>({
     mutationFn: ({ values, key }) => {
       const config = { headers: { 'x-pass-key': key } };
 
-      if (isEdit) {
+      if (slug) {
+        const postId = postQuery.data?.id;
         if (!postId) throw new Error(t('blog_edit_load_error'));
 
         return axiosClient
@@ -179,14 +143,44 @@ export const useBlogMutation = (props: UseBlogMutationProps) => {
       queryClient.setQueryData(['blog', 'post', postSlug], post);
       queryClient.invalidateQueries({ queryKey: ['blog', 'list'] });
       queryClient.invalidateQueries({ queryKey: ['blog', 'post'] });
-      onSuccess?.(post);
 
-      if (!isEdit || postSlug !== slug) {
-        navigate(`/blog/edit/${postSlug}`, { replace: isEdit });
+      if (!slug || postSlug !== slug) {
+        navigate(`/blog/edit/${postSlug}`, { replace: Boolean(slug) });
       }
     },
-    onError,
   });
+
+  const listLoading =
+    !isPost && (debouncedQuery === null || listQuery.isPending || listQuery.isFetching);
+  const postLoading = isPost && !!slug && (postQuery.isPending || postQuery.isFetching);
+  const loading = isPost ? postLoading : listLoading;
+  const data = listQuery.data ?? emptyResponse;
+  const post = postLoading
+    ? isEdit
+      ? (postQuery.data ?? null)
+      : mockPost
+    : (postQuery.data ?? null);
+
+  const handleSearch = (value: string) => {
+    setQuery(value);
+    setPage(1);
+  };
+
+  const handlePageChange = (value: number) => {
+    setPage(value);
+  };
+
+  return {
+    query,
+    page,
+    data,
+    posts: listLoading ? mockPosts : data.items,
+    post,
+    loading,
+    handleSearch,
+    setPage: handlePageChange,
+    mutation,
+  };
 };
 
 export default useBlogAPI;
