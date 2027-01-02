@@ -29,7 +29,7 @@ type UseBlogAPIProps = {
 const pageSize = 10;
 const searchDelay = 500;
 const minSearchLength = 3;
-const cacheTime = 5 * 60 * 1000;
+const cacheTime = 10 * 60 * 1000;
 
 const emptyResponse: BlogListResponse = {
   items: [],
