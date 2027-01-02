@@ -25,7 +25,7 @@ const copyBlogPlugin = (): Plugin => {
 export default defineConfig({
   plugins: [react(), copyBlogPlugin()],
   appType: 'spa',
-  base: '',
+  base: '/',
   resolve: {
     tsconfigPaths: true,
   },
