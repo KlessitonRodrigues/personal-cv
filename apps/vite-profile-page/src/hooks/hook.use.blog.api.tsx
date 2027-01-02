@@ -39,7 +39,7 @@ type UseBlogAPIProps = {
 const pageSize = 8;
 const searchDelay = 500;
 const minSearchLength = 3;
-const cacheTime = 10 * 60 * 1000;
+const cacheTime = 24 * 60 * 60 * 1000;
 
 const getPostSlug = (url: string) => url.split('/').filter(Boolean).pop() ?? url;
 
@@ -134,9 +134,7 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
           .then(response => response.data);
       }
 
-      return axiosClient
-        .post<BlogItem>('/blog', values, config)
-        .then(response => response.data);
+      return axiosClient.post<BlogItem>('/blog', values, config).then(response => response.data);
     },
     onSuccess: post => {
       const postSlug = getPostSlug(post.url) || post.id;
