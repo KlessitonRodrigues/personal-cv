@@ -83,6 +83,13 @@ export const FormActionButton = styled(RoundedBtnMain)(
   `,
 );
 
+export const FormDeleteButton = styled(FormActionButton)(
+  ({ theme }) => css`
+    background-color: ${theme.colors.red};
+    color: ${theme.colors.mainText};
+  `,
+);
+
 export const FormFeedback = styled.p<{ $error?: boolean }>(
   ({ theme, $error }) => css`
     color: ${$error ? theme.colors.red : theme.colors.green};

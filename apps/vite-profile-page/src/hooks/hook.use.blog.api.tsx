@@ -39,7 +39,7 @@ type UseBlogAPIProps = {
 const pageSize = 8;
 const searchDelay = 500;
 const minSearchLength = 3;
-const cacheTime = 10 * 60 * 1000;
+const cacheTime = 24 * 60 * 60 * 1000;
 
 const getPostSlug = (url: string) => url.split('/').filter(Boolean).pop() ?? url;
 
@@ -134,9 +134,7 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
           .then(response => response.data);
       }
 
-      return axiosClient
-        .post<BlogItem>('/blog', values, config)
-        .then(response => response.data);
+      return axiosClient.post<BlogItem>('/blog', values, config).then(response => response.data);
     },
     onSuccess: post => {
       const postSlug = getPostSlug(post.url) || post.id;
@@ -147,6 +145,18 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
       if (!slug || postSlug !== slug) {
         navigate(`/blog/edit/${postSlug}`, { replace: Boolean(slug) });
       }
+    },
+  });
+
+  const deleteMutation = useMutation<unknown, unknown, { id: string; key: string }>({
+    mutationFn: ({ id, key }) =>
+      axiosClient
+        .delete(`/blog/${id}`, { headers: { 'x-pass-key': key } })
+        .then(response => response.data),
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: ['blog', 'post', slug] });
+      queryClient.invalidateQueries({ queryKey: ['blog', 'list'] });
+      navigate('/blog');
     },
   });
 
@@ -180,6 +190,7 @@ export const useBlogAPI = (props: UseBlogAPIProps = {}) => {
     handleSearch,
     setPage: handlePageChange,
     mutation,
+    deleteMutation,
   };
 };
 

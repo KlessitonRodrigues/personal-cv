@@ -10,9 +10,10 @@ import DropdownSelector from 'src/components/common/common.selectors.dropdown';
 import Text from 'src/components/common/common.text';
 import { Card, Section } from 'src/components/common/styled/styled.containers';
 import { Hr } from 'src/components/common/styled/styled.divisors';
-import { Column } from 'src/components/common/styled/styled.flex';
+import { Column, Row } from 'src/components/common/styled/styled.flex';
 import {
   FormActionButton,
+  FormDeleteButton,
   FormFeedback,
   FormField,
   FormInput,
@@ -48,6 +49,15 @@ const iconOptions = (Object.keys(iconMap) as IconsType[]).map(icon => ({
   label: icon,
 }));
 
+const getErrorMessage = (error: unknown, fallback: string) => {
+  const apiMessage =
+    axios.isAxiosError(error) && typeof error.response?.data?.message === 'string'
+      ? error.response.data.message
+      : '';
+
+  return apiMessage || fallback;
+};
+
 const BlogEdit = () => {
   const { t } = useTranslation();
   const { slug } = useParams();
@@ -60,7 +70,7 @@ const BlogEdit = () => {
     label: t(category),
   }));
 
-  const { post, loading, mutation } = useBlogAPI({ slug, edit: true });
+  const { post, loading, mutation, deleteMutation } = useBlogAPI({ slug, edit: true });
 
   useEffect(() => {
     if (!isEdit) {
@@ -98,24 +108,41 @@ const BlogEdit = () => {
           setFeedback({ type: 'success', message: t('blog_edit_success') });
         },
         onError: error => {
-          const apiMessage =
-            axios.isAxiosError(error) && typeof error.response?.data?.message === 'string'
-              ? error.response.data.message
-              : '';
-
           setFeedback({
             type: 'error',
-            message: apiMessage || t('blog_edit_error'),
+            message: getErrorMessage(error, t('blog_edit_error')),
           });
         },
       },
     );
   };
 
+  const handleDelete = () => {
+    if (!post?.id) return;
+    if (!window.confirm(t('blog_edit_delete_confirm'))) return;
+
+    const key = window.prompt(t('blog_edit_delete_pass_key_prompt'))?.trim();
+    if (!key) return;
+
+    setFeedback(null);
+    deleteMutation.mutate(
+      { id: post.id, key },
+      {
+        onError: error => {
+          setFeedback({
+            type: 'error',
+            message: getErrorMessage(error, t('blog_edit_delete_error')),
+          });
+        },
+      },
+    );
+  };
+
+  const busy = mutation.isPending || deleteMutation.isPending;
   const canSubmit =
     !loading &&
     (!isEdit || Boolean(post?.id)) &&
-    !mutation.isPending &&
+    !busy &&
     Boolean(form.name.trim()) &&
     Boolean(form.category.trim()) &&
     Boolean(form.url.trim()) &&
@@ -150,7 +177,7 @@ const BlogEdit = () => {
                 value={form.name}
                 onChange={updateField('name')}
                 placeholder={t('blog_edit_name_placeholder')}
-                disabled={loading}
+                disabled={loading || busy}
                 required
               />
             </FormField>
@@ -160,7 +187,7 @@ const BlogEdit = () => {
               value={form.category}
               items={categoryOptions}
               onChange={item => setForm(current => ({ ...current, category: item.value }))}
-              disabled={loading || mutation.isPending}
+              disabled={loading || busy}
             />
 
             <FormField>
@@ -169,7 +196,7 @@ const BlogEdit = () => {
                 value={form.url}
                 onChange={updateField('url')}
                 placeholder={t('blog_edit_url_placeholder')}
-                disabled={loading}
+                disabled={loading || busy}
                 required
               />
             </FormField>
@@ -179,7 +206,7 @@ const BlogEdit = () => {
               value={form.icon}
               items={iconOptions}
               onChange={item => setForm(current => ({ ...current, icon: item.value }))}
-              disabled={loading || mutation.isPending}
+              disabled={loading || busy}
             />
 
             <FormField>
@@ -188,7 +215,7 @@ const BlogEdit = () => {
                 value={form.content}
                 onChange={updateField('content')}
                 placeholder={t('blog_edit_content_placeholder')}
-                disabled={loading}
+                disabled={loading || busy}
                 required
               />
             </FormField>
@@ -208,13 +235,25 @@ const BlogEdit = () => {
               <FormFeedback $error={feedback.type === 'error'}>{feedback.message}</FormFeedback>
             )}
 
-            <FormActionButton type="submit" disabled={!canSubmit}>
-              {mutation.isPending
-                ? t('blog_edit_saving')
-                : isEdit
-                  ? t('blog_edit_save')
-                  : t('blog_edit_create')}
-            </FormActionButton>
+            <Row left gap={3} wrap>
+              <FormActionButton type="submit" disabled={!canSubmit}>
+                {mutation.isPending
+                  ? t('blog_edit_saving')
+                  : isEdit
+                    ? t('blog_edit_save')
+                    : t('blog_edit_create')}
+              </FormActionButton>
+
+              {isEdit && (
+                <FormDeleteButton
+                  type="button"
+                  onClick={handleDelete}
+                  disabled={loading || busy || !post?.id}
+                >
+                  {deleteMutation.isPending ? t('blog_edit_deleting') : t('blog_edit_delete')}
+                </FormDeleteButton>
+              )}
+            </Row>
           </Column>
         </form>
       </Card>

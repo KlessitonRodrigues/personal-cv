@@ -23,7 +23,7 @@ let postId: string | undefined;
 describe('Blog API integration', () => {
   afterAll(async () => {
     if (postId) {
-      await api.delete(`/blog/${postId}`);
+      await api.delete(`/blog/${postId}`, { headers: { 'x-pass-key': passKey } });
     }
   });
 
@@ -90,9 +90,17 @@ describe('Blog API integration', () => {
     expect(response.data.name).toBe('Updated name');
   });
 
+  it('DELETE /blog/{id} requires a pass key', async () => {
+    const response = await api.delete(`/blog/${postId}`);
+
+    expect(response.status).toBe(401);
+  });
+
   it('DELETE /blog/{id} removes the post', async () => {
     const deletedId = postId;
-    const response = await api.delete(`/blog/${postId}`);
+    const response = await api.delete(`/blog/${postId}`, {
+      headers: { 'x-pass-key': passKey },
+    });
 
     expect(response.status).toBe(200);
     expect(response.data.message).toBe('Deleted successfully');

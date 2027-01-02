@@ -292,6 +292,11 @@
   "blog_edit_success": "Post do blog salvo com sucesso.",
   "blog_edit_error": "Não foi possível salvar o post do blog.",
   "blog_edit_load_error": "Não foi possível carregar o post do blog.",
+  "blog_edit_delete": "Excluir",
+  "blog_edit_deleting": "Excluindo...",
+  "blog_edit_delete_confirm": "Tem certeza que deseja excluir este post do blog?",
+  "blog_edit_delete_pass_key_prompt": "Digite a chave de acesso para excluir este post do blog:",
+  "blog_edit_delete_error": "Não foi possível excluir o post do blog.",
   "sidebar_link_settings": "Configurações",
 
   "see_more": "Ver Mais"

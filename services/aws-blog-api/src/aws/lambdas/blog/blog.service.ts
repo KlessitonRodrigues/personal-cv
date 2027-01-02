@@ -112,6 +112,9 @@ export const deleteBlogService: APIGatewayHandler = async event => {
     const id = getId(event);
     if (!id) return badRequest({ message: 'Missing id' });
 
+    const body = JSON.parse(event.body || '{}');
+    if (!hasValidPassKey(event, body)) return unauthorized();
+
     const deleted = await blogModel.delete(id);
     if (!deleted) return createResponse(404, ErrorDto.create({ message: apiMessage.NOT_FOUND }));
 

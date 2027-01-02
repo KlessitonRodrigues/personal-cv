@@ -226,8 +226,30 @@ describe('Blog service', () => {
   });
 
   describe('deleteBlogService', () => {
-    it('returns 404 when post does not exist', async () => {
+    it('returns 401 without a pass key', async () => {
       const response = await deleteBlogService(event({ pathParameters: { id: post.id } }));
+
+      expect(response.statusCode).toBe(401);
+    });
+
+    it('returns 401 with an invalid pass key', async () => {
+      const response = await deleteBlogService(
+        event({
+          pathParameters: { id: post.id },
+          headers: { 'x-pass-key': 'wrong' },
+        }),
+      );
+
+      expect(response.statusCode).toBe(401);
+    });
+
+    it('returns 404 when post does not exist', async () => {
+      const response = await deleteBlogService(
+        event({
+          pathParameters: { id: post.id },
+          headers: { 'x-pass-key': dotenv.PASS_KEY },
+        }),
+      );
 
       expect(response.statusCode).toBe(404);
     });
@@ -235,7 +257,12 @@ describe('Blog service', () => {
     it('returns 200 when post is deleted', async () => {
       jest.spyOn(BlogModel.prototype, 'delete').mockResolvedValue(true);
 
-      const response = await deleteBlogService(event({ pathParameters: { id: post.id } }));
+      const response = await deleteBlogService(
+        event({
+          pathParameters: { id: post.id },
+          headers: { 'x-pass-key': dotenv.PASS_KEY },
+        }),
+      );
 
       expect(response.statusCode).toBe(200);
       expect(parseBody(response)).toMatchObject({ message: 'Deleted successfully' });
