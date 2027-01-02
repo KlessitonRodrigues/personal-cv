@@ -90,6 +90,14 @@ export const FormDeleteButton = styled(FormActionButton)(
   `,
 );
 
+export const FormError = styled.span(
+  ({ theme }) => css`
+    color: ${theme.colors.red};
+    font-size: ${theme.fontSize.xs};
+    font-weight: 500;
+  `,
+);
+
 export const FormFeedback = styled.p<{ $error?: boolean }>(
   ({ theme, $error }) => css`
     color: ${$error ? theme.colors.red : theme.colors.green};

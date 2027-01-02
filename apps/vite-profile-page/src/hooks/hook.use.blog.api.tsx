@@ -37,7 +37,7 @@ type UseBlogAPIProps = {
 };
 
 const pageSize = 8;
-const searchDelay = 500;
+const searchDelay = 1500;
 const minSearchLength = 3;
 const cacheTime = 24 * 60 * 60 * 1000;
 

@@ -297,6 +297,7 @@
   "blog_edit_delete_confirm": "Tem certeza que deseja excluir este post do blog?",
   "blog_edit_delete_pass_key_prompt": "Digite a chave de acesso para excluir este post do blog:",
   "blog_edit_delete_error": "Não foi possível excluir o post do blog.",
+  "blog_edit_required_field": "Este campo é obrigatório.",
   "sidebar_link_settings": "Configurações",
 
   "see_more": "Ver Mais"

@@ -1,7 +1,8 @@
 import axios from 'axios';
-import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
+import { z } from 'zod';
 
 import MarkdownView from 'src/components/blog/blog.markdown';
 import Breadcrumb from 'src/components/common/common.breadcrumb';
@@ -14,6 +15,7 @@ import { Column, Row } from 'src/components/common/styled/styled.flex';
 import {
   FormActionButton,
   FormDeleteButton,
+  FormError,
   FormFeedback,
   FormField,
   FormInput,
@@ -22,6 +24,7 @@ import {
 } from 'src/components/common/styled/styled.form';
 import { blogCategories } from 'src/constants/constants.blog.categories';
 import { useBlogAPI } from 'src/hooks/hook.use.blog.api';
+import { useFormSchema } from 'src/hooks/hook.use.form.schema';
 
 type BlogForm = {
   name: string;
@@ -44,6 +47,14 @@ const emptyForm: BlogForm = {
   icon: 'notebook',
 };
 
+const blogFormSchema = z.object({
+  name: z.string().trim().min(1),
+  category: z.string().trim().min(1),
+  url: z.string().trim().min(1),
+  content: z.string().trim().min(1),
+  icon: z.string().trim().min(1),
+});
+
 const iconOptions = (Object.keys(iconMap) as IconsType[]).map(icon => ({
   value: icon,
   label: icon,
@@ -63,7 +74,6 @@ const BlogEdit = () => {
   const { slug } = useParams();
   const isEdit = Boolean(slug);
 
-  const [form, setForm] = useState<BlogForm>(emptyForm);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const categoryOptions = blogCategories.map(category => ({
     value: category,
@@ -72,37 +82,41 @@ const BlogEdit = () => {
 
   const { post, loading, mutation, deleteMutation } = useBlogAPI({ slug, edit: true });
 
+  const {
+    errors,
+    setValue,
+    watchValue,
+    register,
+    handleSubmit: submitForm,
+  } = useFormSchema(blogFormSchema, emptyForm);
+  const form = watchValue() as BlogForm;
+
   useEffect(() => {
     if (!isEdit) {
-      setForm(emptyForm);
+      setValue('name', emptyForm.name);
+      setValue('category', emptyForm.category);
+      setValue('url', emptyForm.url);
+      setValue('content', emptyForm.content);
+      setValue('icon', emptyForm.icon);
       return;
     }
 
     if (!post) return;
 
-    setForm({
-      name: post.name,
-      category: post.category,
-      url: post.url,
-      content: post.content,
-      icon: post.icon,
-    });
-  }, [isEdit, post]);
+    setValue('name', post.name);
+    setValue('category', post.category);
+    setValue('url', post.url);
+    setValue('content', post.content);
+    setValue('icon', post.icon);
+  }, [isEdit, post, setValue]);
 
-  const updateField =
-    (field: keyof BlogForm) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const value = event.target.value;
-      setForm(current => ({ ...current, [field]: value }));
-    };
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleSubmit = submitForm(values => {
     const key = window.prompt(t('blog_edit_pass_key_prompt'))?.trim();
     if (!key) return;
 
     setFeedback(null);
     mutation.mutate(
-      { values: form, key },
+      { values: values as BlogForm, key },
       {
         onSuccess: () => {
           setFeedback({ type: 'success', message: t('blog_edit_success') });
@@ -115,7 +129,7 @@ const BlogEdit = () => {
         },
       },
     );
-  };
+  });
 
   const handleDelete = () => {
     if (!post?.id) return;
@@ -139,15 +153,8 @@ const BlogEdit = () => {
   };
 
   const busy = mutation.isPending || deleteMutation.isPending;
-  const canSubmit =
-    !loading &&
-    (!isEdit || Boolean(post?.id)) &&
-    !busy &&
-    Boolean(form.name.trim()) &&
-    Boolean(form.category.trim()) &&
-    Boolean(form.url.trim()) &&
-    Boolean(form.content.trim()) &&
-    Boolean(form.icon.trim());
+  const canSubmit = !loading && (!isEdit || Boolean(post?.id)) && !busy;
+  const requiredError = t('blog_edit_required_field');
 
   return (
     <Section>
@@ -174,50 +181,56 @@ const BlogEdit = () => {
             <FormField>
               {t('blog_edit_name')}
               <FormInput
-                value={form.name}
-                onChange={updateField('name')}
+                {...register('name')}
                 placeholder={t('blog_edit_name_placeholder')}
                 disabled={loading || busy}
-                required
+                aria-invalid={Boolean(errors.name)}
               />
+              {errors.name && <FormError>{requiredError}</FormError>}
             </FormField>
 
-            <DropdownSelector
-              title={t('blog_edit_category')}
-              value={form.category}
-              items={categoryOptions}
-              onChange={item => setForm(current => ({ ...current, category: item.value }))}
-              disabled={loading || busy}
-            />
+            <Column left gap={1}>
+              <DropdownSelector
+                title={t('blog_edit_category')}
+                value={form.category}
+                items={categoryOptions}
+                onChange={item => setValue('category', item.value, { shouldValidate: true })}
+                disabled={loading || busy}
+              />
+              {errors.category && <FormError>{requiredError}</FormError>}
+            </Column>
 
             <FormField>
               {t('blog_edit_url')}
               <FormInput
-                value={form.url}
-                onChange={updateField('url')}
+                {...register('url')}
                 placeholder={t('blog_edit_url_placeholder')}
                 disabled={loading || busy}
-                required
+                aria-invalid={Boolean(errors.url)}
               />
+              {errors.url && <FormError>{requiredError}</FormError>}
             </FormField>
 
-            <DropdownSelector
-              title={t('blog_edit_icon')}
-              value={form.icon}
-              items={iconOptions}
-              onChange={item => setForm(current => ({ ...current, icon: item.value }))}
-              disabled={loading || busy}
-            />
+            <Column left gap={1}>
+              <DropdownSelector
+                title={t('blog_edit_icon')}
+                value={form.icon}
+                items={iconOptions}
+                onChange={item => setValue('icon', item.value, { shouldValidate: true })}
+                disabled={loading || busy}
+              />
+              {errors.icon && <FormError>{requiredError}</FormError>}
+            </Column>
 
             <FormField>
               {t('blog_edit_content')}
               <FormTextArea
-                value={form.content}
-                onChange={updateField('content')}
+                {...register('content')}
                 placeholder={t('blog_edit_content_placeholder')}
                 disabled={loading || busy}
-                required
+                aria-invalid={Boolean(errors.content)}
               />
+              {errors.content && <FormError>{requiredError}</FormError>}
             </FormField>
 
             <Column left gap={2}>
